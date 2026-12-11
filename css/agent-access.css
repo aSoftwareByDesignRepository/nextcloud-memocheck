@@ -1,0 +1,593 @@
+/* "AI access (MCP)" section — pack styles.
+ * Token scales only (design-system mandate): spacing/type/radii come from
+ * the app's mmc-token block; colors are NC --color-* vars + color-mix.
+ * Mobile-first: token list renders as labelled cards, becoming a real
+ * table at ≥768px.
+ */
+
+.mmc-agent {
+	margin-bottom: var(--mmc-space-6, 32px);
+}
+
+.mmc-agent-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--mmc-space-3, 12px);
+	padding: var(--mmc-space-5, 24px);
+	border: 1px dashed var(--color-border-maxcontrast, var(--mmc-border));
+	border-radius: var(--mmc-radius-md, 8px);
+	background: color-mix(in srgb, var(--color-main-background) 96%, var(--color-primary-element));
+}
+.mmc-agent-empty__text {
+	margin: 0;
+	color: var(--color-text-maxcontrast, var(--mmc-muted));
+}
+
+/* Token table — stacked card rows below 769px via the mmc-table--cards
+ * markup contract (td data-cell labels); on desktop the modifier changes
+ * nothing. The card rules must stay INSIDE @media (max-width: 768.98px) —
+ * view-components.css canon. Writing them unscoped plus a min-width revert
+ * on the bare table class loses: mmc-agent-table.mmc-table--cards selectors
+ * (0,2,x) always outrank mmc-agent-table reverts (0,1,x), which is exactly
+ * how this block once shipped the card layout to desktop. */
+.mmc-agent-tablewrap { overflow: visible; }
+.mmc-agent-table { width: 100%; border-collapse: collapse; }
+@media (max-width: 768.98px) {
+	.mmc-agent-table.mmc-table--cards thead {
+		position: absolute;
+		width: 1px; height: 1px;
+		margin: -1px; padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap; border: 0;
+	}
+	.mmc-agent-table.mmc-table--cards,
+	.mmc-agent-table.mmc-table--cards tbody,
+	.mmc-agent-table.mmc-table--cards tr,
+	.mmc-agent-table.mmc-table--cards td { display: block; width: 100%; }
+	.mmc-agent-table.mmc-table--cards tbody tr {
+		display: grid;
+		gap: var(--mmc-space-1, 4px);
+		padding: var(--mmc-space-3, 12px) var(--mmc-space-4, 16px);
+		margin-bottom: var(--mmc-space-3, 12px);
+		border: 1px solid var(--color-border-dark, var(--mmc-border));
+		border-radius: var(--mmc-radius-md, 8px);
+		background: var(--color-main-background, var(--mmc-bg-card));
+	}
+	.mmc-agent-table.mmc-table--cards td { border: 0; padding: 0; }
+	.mmc-agent-table.mmc-table--cards td[data-cell]::before {
+		content: attr(data-cell);
+		display: block;
+		font-size: var(--mmc-fs-xs, 0.75rem);
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--color-text-maxcontrast, var(--mmc-muted));
+		margin-bottom: 2px;
+	}
+	.mmc-agent-table.mmc-table--cards .mmc-row-actions {
+		display: flex;
+		gap: var(--mmc-space-2, 8px);
+		flex-wrap: wrap;
+		padding-top: var(--mmc-space-2, 8px);
+	}
+}
+.mmc-agent-row--inactive .mmc-agent-label,
+.mmc-agent-row--inactive .mmc-agent-owner {
+	opacity: 0.6;
+}
+
+@media (min-width: 769px) {
+	.mmc-agent-table tbody tr {
+		border-bottom: 1px solid var(--color-border-dark, var(--mmc-border));
+	}
+	.mmc-agent-table td,
+	.mmc-agent-table th {
+		padding: var(--mmc-space-2, 8px) var(--mmc-space-3, 12px);
+		vertical-align: top;
+		text-align: left;
+	}
+	/* clipped_control_text_at_screen_edge / cardless_form_table_hidden_mobile:
+	   a real-width actions column plus unbounded elastic cells pushed the
+	   table past the wrap at 1280px (~107px dutycheck, ~172px inventorycheck
+	   where the card affords only ~620px) — actions clipped at rest, labels
+	   clipped when scrolled (DS: row actions never force sideways scrolling).
+	   Bound the two elastic cells tighter so summed min-contents fit: the
+	   label ellipsizes with a title fallback, scope pills wrap between whole
+	   badges inside the capped cell, and the date cells reflow to two lines
+	   instead of pinning a max-content date column. Buttons keep normal
+	   wrapping: nowrap made the column's min-content the combined
+	   Rotate+Revoke width, which alone overran the wrap in long-action
+	   locales (de 'Widerrufen' clipped mid-glyph @1280px); with normal
+	   wrapping auto layout keeps both buttons on one line when space allows
+	   and stacks them when squeezed, so the table's summed min-content never
+	   exceeds the card. */
+	.mmc-agent-table td.mmc-row-actions {
+		white-space: normal;
+		text-align: end;
+	}
+	.mmc-agent-table td.mmc-agent-label-cell { max-width: 10rem; }
+	.mmc-agent-table .mmc-agent-label {
+		display: inline-block;
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		vertical-align: bottom;
+	}
+	/* meta_pill_overlap (ivc-vis-r44): the bound only decides how much
+	   room the Scopes column may claim — it can NEVER hold back paint.
+	   A nowrap pill contributes its full label as min-content (~166px
+	   measured for 21-char labels), so at 8rem the painted box was capped
+	   while the badge laid out at max-content and its tail painted over
+	   the Created column's glyphs. Now that pills wrap at word
+	   boundaries (below), the column shrinks to what the card affords;
+	   11rem is the generous ceiling — the wrap + overflow:hidden pair is
+	   the actual collision guard, and the badge-bbox probe fails CI if
+	   any pill ever escapes its td. */
+	.mmc-agent-table td.mmc-agent-scopes-cell { max-width: 11rem; }
+	/* Date cells carry '30 Nov 2026'-style medium dates — nowrap pinned each
+	   to ~110px max-content; letting the three tokens break to a second line
+	   drops the column to its longest word without losing information. */
+	.mmc-agent-table td[data-ts] {
+		white-space: normal;
+	}
+	/* Header cells inherit NC core's th nowrap: 'Last used'/'Created' labels
+	   pinned their columns to full header width (~90px each) even after the
+	   data cells wrapped — the residual ~13px that still pushed Rotate+Revoke
+	   past a ~620px settings card (ivc-vis-r43). Header wrap is free space:
+	   two-line labels keep full meaning. */
+	.mmc-agent-table th {
+		white-space: normal;
+	}
+}
+
+/* Family app sheets blanket-hide .mmc-table-wrap at ≤640px expecting a
+   .mmc-list-cards mirror sibling; this pack transforms the table into
+   labelled cards IN PLACE, so the wrap must stay painted — otherwise the
+   token list AND the Connect CTA are display:none on phones (dead end).
+   The (1,3,0) selector beats the family's (1,2,0) blanket rule regardless
+   of sheet order. */
+@media (max-width: 639.98px) {
+	#app-content.mmc-app .mmc-agent-tablewrap.mmc-table-wrap { display: block; }
+}
+
+.mmc-agent-label { font-weight: 600; margin-right: var(--mmc-space-2, 8px); }
+/* meta_pill_overlap: max-width on the td caps the painted box, but Blink
+   still lays the cell's inline content out at max-content width — under
+   the 14rem cap label+badge+owner ran ~390px and the scopes cell's opaque
+   pills painted over badge + owner chip. A flex-wrap inner wrapper
+   resolves against the clamped cell width and breaks lines BETWEEN items
+   (same idiom as .mmc-agent-scopes), so badge/owner wrap below the label
+   instead of overflowing under the pills. Whitespace-only text inside a
+   flex container is not rendered (no anonymous items) — the label's
+   margin-right and owner's margin-left carry the real spacing. */
+.mmc-agent-labelcell {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+}
+.mmc-agent-owner {
+	margin-left: var(--mmc-space-2, 8px);
+	font-size: var(--mmc-fs-xs, 0.75rem);
+	color: var(--color-text-maxcontrast, var(--mmc-muted));
+}
+.mmc-agent-scopes {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-1, 4px);
+}
+/* Scope pills wrap BETWEEN badges first and at word boundaries inside
+ * one only when the 11rem cell cannot host the badge. nowrap keeps the
+ * whole label atomic for table min-content sizing, so the capped column
+ * still overruns the settings card even though overflow:hidden hides the
+ * paint (meta_pill_overlap, ivc-vis-r44). white-space:normal drops the
+ * cell's min-content to the longest word; break-word — NOT 'anywhere' —
+ * splits only genuinely unbreakable compounds and never collapses the
+ * pill to char-per-line (clipped_chips). overflow:hidden remains the
+ * last-resort paint guard. The two-class selector is load-order-proof:
+ * a bare .mmc-agent-scope ties .mmc-badge's (0,1,0) and loses whenever
+ * the app sheet is served after this pack. */
+.mmc-agent-scopes .mmc-agent-scope {
+	white-space: normal;
+	overflow-wrap: break-word;
+	min-width: 0;
+	max-width: 100%;
+	overflow: hidden;
+}
+.mmc-agent-never {
+	color: var(--color-text-maxcontrast, var(--mmc-muted));
+	font-style: italic;
+}
+
+/* Badge fallback — apps whose shell lacks a pill+dot badge get the recipe
+ * locally so scope badges never render as bare text (no color-only state).
+ * Scoped under .mmc-agent: an unscoped .mmc-badge redefines the app's own
+ * badge recipe wherever this file loads, leaking pack chrome (dot + pill
+ * radius + --neutral variant) into app chrome like the scope-strip role
+ * badge — the strip then renders differently on agent pages vs everywhere
+ * else, and picks up a variant it never owned. */
+.mmc-agent .mmc-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--mmc-space-1, 4px);
+	padding: 1px var(--mmc-space-2, 8px);
+	margin: 0 var(--mmc-space-1, 4px) var(--mmc-space-1, 4px) 0;
+	border-radius: 999px;
+	font-size: var(--mmc-fs-xs, 0.75rem);
+	font-weight: 600;
+	line-height: 1.6;
+	border: 1px solid transparent;
+}
+.mmc-agent .mmc-badge::before {
+	content: '';
+	width: 6px; height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+	flex-shrink: 0;
+}
+.mmc-agent .mmc-badge--neutral {
+	/* Muted ink must still clear AA on the tint: text-maxcontrast alone
+	 * measured ~3.4:1 on the 15% badge tint (axe color-contrast serious on
+	 * the populated /settings/agent cells). Pull the surviving token 62%
+	 * toward main-text — the family scheduled-badge recipe — keeps the
+	 * muted read and restores >=4.5:1 in light and dark. */
+	color: color-mix(in srgb, var(--color-text-maxcontrast) 62%, var(--color-main-text));
+	background: color-mix(in srgb, var(--color-main-background) 85%, var(--color-text-maxcontrast));
+	border-color: color-mix(in srgb, var(--color-main-background) 70%, var(--color-text-maxcontrast));
+}
+.mmc-agent .mmc-badge--info {
+	color: var(--color-primary-element-text);
+	background: var(--color-primary-element);
+}
+
+/* Scope chips (custom preset) — multi-select per design-system chips recipe. */
+.mmc-agent-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-2, 8px);
+}
+.mmc-agent-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--mmc-space-1, 4px);
+	padding: var(--mmc-space-1, 4px) var(--mmc-space-3, 12px);
+	border: 1px solid var(--color-border-dark, var(--mmc-border));
+	border-radius: 999px;
+	cursor: pointer;
+	font-size: var(--mmc-fs-sm, 0.875rem);
+	min-height: 44px;
+	background: var(--color-main-background);
+}
+.mmc-agent-chip:has(:checked) {
+	border-color: var(--color-primary-element);
+	background: color-mix(in srgb, var(--color-main-background) 88%, var(--color-primary-element));
+}
+.mmc-agent-chip input { accent-color: var(--color-primary-element); }
+.mmc-agent-chip:focus-within {
+	outline: 2px solid var(--color-primary-element);
+	outline-offset: 2px;
+}
+
+/* ── Field chrome (pack self-containment) ───────────────────────────
+   The mint/secret dialogs emit mmc-form-row / mmc-fieldset /
+   mmc-input-group / mmc-form-row__hint / mmc-actions — this sheet must
+   style every class it emits; no co-loaded sheet may be assumed
+   (unstyled_emitted_class). Recipes mirror the family donor in
+   _shared/config-transfer/css/transfer.css.tpl. */
+.mmc-form-row { margin: 0 0 var(--mmc-space-4, 16px); }
+.mmc-form-row > label,
+.mmc-form-row legend { display: block; font-weight: 600; margin-bottom: var(--mmc-space-1, 4px); }
+.mmc-form-row input[type="password"],
+.mmc-form-row input[type="text"] {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	min-height: 44px;
+	padding: 8px 12px;
+	border: 1px solid var(--mmc-form-border, var(--color-border-maxcontrast, #767676));
+	border-radius: var(--mmc-radius-md, 8px);
+	background: var(--color-main-background, #fff);
+	color: var(--color-main-text, #222);
+	box-sizing: border-box;
+}
+.mmc-form-row input:focus-visible {
+	outline: 2px solid var(--color-primary-element, #0082c9);
+	outline-offset: 1px;
+}
+.mmc-form-row__hint { color: var(--color-text-maxcontrast, #6b6b6b); font-size: .92em; margin: var(--mmc-space-1, 4px) 0 0; }
+.mmc-fieldset { border: 0; padding: 0; margin: 0 0 var(--mmc-space-3, 12px); min-width: 0; }
+.mmc-fieldset legend { font-weight: 600; padding: 0 0 var(--mmc-space-2, 8px); }
+.mmc-input-group {
+	display: flex;
+	gap: var(--mmc-space-2, 8px);
+	align-items: center;
+	flex-wrap: wrap;
+}
+.mmc-input-group input[type="password"],
+.mmc-input-group input[type="text"] {
+	flex: 1 1 18rem;
+	min-height: 44px;
+}
+.mmc-actions { margin-top: var(--mmc-space-3, 12px); }
+/* The mint form owns a flex stack — rows inside it get their rhythm from
+   the gap, so a stray form-row/fieldset margin must not double it. */
+.mmc-form-stack > .mmc-form-row,
+.mmc-form-stack > .mmc-fieldset { margin-bottom: 0; }
+
+/* Scope preset picker — DESIGN-SYSTEM §3.6.5a choice-cards recipe: one
+   labelled card per option, title + hint copy, checked = primary border +
+   tint. The whole card is the hit target; bare radio rows are banned.
+   Donor: _shared/config-transfer/css/transfer.css.tpl. */
+.mmc-choice-cards {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--mmc-space-3, 12px);
+	width: 100%;
+	min-width: 0;
+}
+@media (min-width: 520px) {
+	.mmc-choice-cards { grid-template-columns: 1fr 1fr; }
+}
+.mmc-choice-card {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--mmc-space-3, 12px);
+	width: 100%;
+	min-width: 0;
+	min-height: 48px;
+	margin: 0;
+	padding: var(--mmc-space-4, 16px);
+	border: 2px solid var(--mmc-form-border, var(--color-border-maxcontrast, #767676));
+	border-radius: var(--mmc-radius-md, 8px);
+	background: var(--color-main-background, #fff);
+	box-sizing: border-box;
+	cursor: pointer;
+	user-select: none;
+	text-align: start;
+}
+.mmc-choice-card > input[type="radio"] {
+	/* Beat NC core input width/min-height clickable-area defaults */
+	flex: 0 0 1.25rem;
+	width: 1.25rem;
+	height: 1.25rem;
+	min-width: 1.25rem;
+	min-height: 1.25rem;
+	max-width: 1.25rem;
+	max-height: 1.25rem;
+	/* Optical align with the first title line */
+	margin: calc((1.125rem * 1.3 - 1.25rem) / 2) 0 0;
+	padding: 0;
+	accent-color: var(--color-primary-element, #0082c9);
+}
+.mmc-choice-card__copy {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	min-width: 0;
+	flex: 1 1 auto;
+	line-height: 1.3;
+}
+.mmc-choice-card__title {
+	font-size: 1.05em;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--color-main-text, #222);
+}
+.mmc-choice-card__hint {
+	font-size: .92em;
+	line-height: 1.4;
+	color: var(--color-text-maxcontrast, #6b6b6b);
+}
+.mmc-choice-card:not(:has(> input[type="radio"]:disabled)):hover {
+	border-color: var(--color-primary-element, #0082c9);
+}
+.mmc-choice-card:focus-within {
+	outline: 2px solid var(--color-primary-element, #0082c9);
+	outline-offset: 2px;
+}
+.mmc-choice-card:has(> input[type="radio"]:checked) {
+	border-color: var(--color-primary-element, #0082c9);
+	background: color-mix(in srgb, var(--color-primary-element, #0082c9) 8%, var(--color-main-background, #fff));
+}
+.mmc-choice-card:has(> input[type="radio"]:checked) .mmc-choice-card__hint {
+	color: var(--color-main-text, #222);
+}
+.mmc-choice-card:has(> input[type="radio"]:disabled) {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+.mmc-choice-card:has(> input[type="radio"]:disabled) input { cursor: not-allowed; }
+
+/* ── Dialog chrome (pack self-containment) ──────────────────────────
+   The pack emits dialog.mmc-dialog markup (mint/secret/revoke). NC core's
+   reset 'html,body,…,dialog,…{margin:0}' collapses the UA 'margin:auto'
+   that centers a top-layer <dialog>; without the re-declared auto margin
+   every pack dialog anchors to the viewport top-left
+   (native_dialog_margin_reset_uncentered). Donor: transfer.css.tpl —
+   same semantics, pack-local so no co-loaded sheet is required. */
+.mmc-dialog {
+	border: 1px solid var(--color-border, #c8c8c8);
+	border-radius: var(--mmc-radius-lg, 12px);
+	padding: 0;
+	margin: auto;
+	max-width: min(40rem, calc(100vw - 2rem));
+	width: 100%;
+	box-sizing: border-box;
+	background: var(--color-main-background, #fff);
+	color: var(--color-main-text, #222);
+	/* Column flex so the footer is a layout child pinned inside the
+	   dialog's own client box — never scrollable shell overflow (apply
+	   action must always paint). Body absorbs the overflow; overflow:auto
+	   on the shell stays as last-resort fallback. */
+	display: flex;
+	flex-direction: column;
+	overflow: auto;
+}
+.mmc-dialog::backdrop { background: color-mix(in srgb, var(--color-main-text, #222) 45%, transparent); }
+/* min-height:0 lets the body shrink below its content height so it
+   becomes the scroller; 65vh stays the body's own cap. */
+.mmc-dialog__body {
+	flex: 1 1 auto;
+	min-height: 0;
+	padding: var(--mmc-space-5, 20px);
+	max-height: 65vh;
+	overflow: auto;
+}
+.mmc-dialog__footer {
+	flex: 0 0 auto;
+	padding: var(--mmc-space-4, 16px) var(--mmc-space-5, 20px);
+	border-top: 1px solid var(--color-border, #c8c8c8);
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-3, 12px);
+}
+.mmc-dialog__footer .mmc-actions { display: flex; gap: var(--mmc-space-3, 12px); justify-content: flex-end; }
+
+/* One-time secret + config block */
+.mmc-agent-secret-dialog { max-width: min(92vw, 560px); }
+
+/* NC core ships an HTML5 shim (server.css: dialog{display:block}) at
+   AUTHOR origin — it beats the UA stylesheet's dialog:not([open]) rule,
+   so closed pack dialogs render inline in the page flow unless the
+   closed state is re-hidden here (same lesson as transfer.css
+   native_dialog_margin_reset_uncentered). */
+dialog.mmc-dialog:not([open]),
+dialog.mmc-agent-mint-dialog:not([open]),
+dialog.mmc-agent-secret-dialog:not([open]),
+dialog.mmc-agent-revoke-dialog:not([open]) {
+	display: none !important;
+}
+.mmc-agent-config {
+	width: 100%;
+	font-family: var(--mmc-mono, monospace);
+	font-size: var(--mmc-fs-sm, 0.8125rem);
+	padding: var(--mmc-space-2, 8px);
+	border: 1px solid var(--color-border-dark, var(--mmc-border));
+	border-radius: var(--mmc-radius-md, 8px);
+	background: color-mix(in srgb, var(--color-main-background) 94%, var(--color-text-maxcontrast));
+	color: var(--color-main-text);
+	resize: vertical;
+}
+#mmc-agent-secret {
+	font-family: var(--mmc-mono, monospace);
+}
+
+.mmc-agent-actions {
+	margin-top: var(--mmc-space-3, 12px);
+}
+
+.mmc-agent-selfmint {
+	margin-top: var(--mmc-space-5, 24px);
+}
+.mmc-checkbox-label {
+	display: flex;
+	align-items: center;
+	gap: var(--mmc-space-2, 8px);
+	min-height: 44px;
+	cursor: pointer;
+}
+
+.mmc-visually-hidden {
+	position: absolute;
+	width: 1px; height: 1px;
+	margin: -1px; padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap; border: 0;
+}
+
+/* Section chrome the pack template emits (mmc-section-title/-intro) —
+   styled home mirrors the family section header/sub recipe so the emitted
+   classes resolve to real rules (emitted_class_coverage). */
+.mmc-agent .mmc-section-title {
+	margin: 0;
+	font-size: var(--mmc-fs-xl);
+	line-height: var(--mmc-line-tight);
+	overflow-wrap: anywhere;
+}
+.mmc-agent .mmc-section-intro {
+	margin: var(--mmc-space-1) 0 0;
+	color: var(--mmc-muted);
+	font-size: var(--mmc-fs-sm);
+	line-height: var(--mmc-line-base);
+}
+.mmc-agent-sub-h {
+	margin: var(--mmc-space-6, 32px) 0 var(--mmc-space-1, 4px);
+	font-size: var(--mmc-fs-lg, 1.125rem);
+	line-height: var(--mmc-line-tight, 1.25);
+}
+.mmc-agent-webhooks > .mmc-form-row__hint {
+	margin-bottom: var(--mmc-space-3, 12px);
+}
+
+/* Danger button variant — the pack emits mmc-btn--danger on revoke
+   actions (token-row button + confirm dialog). Self-containment: an app
+   may ship no --danger recipe at all (budgetcheck had none pre-pack —
+   emitted_class_coverage). Scoped to pack surfaces so an app's own
+   --danger recipe is never redefined outside them; !important mirrors
+   the family recipe — NC core button chrome is high-specificity. */
+.mmc-agent .mmc-btn--danger,
+.mmc-dialog .mmc-btn--danger {
+	background: var(--mmc-danger-fill, var(--color-element-error, #ba1b1b)) !important;
+	border-color: var(--mmc-danger-fill, var(--color-element-error, #ba1b1b)) !important;
+	color: var(--mmc-danger-on-fill, var(--color-primary-element-text, #fff)) !important;
+}
+.mmc-agent .mmc-btn--danger:hover,
+.mmc-dialog .mmc-btn--danger:hover {
+	background: color-mix(in srgb, var(--mmc-danger-fill, var(--color-element-error, #ba1b1b)) 85%, var(--color-main-text)) !important;
+	border-color: color-mix(in srgb, var(--mmc-danger-fill, var(--color-element-error, #ba1b1b)) 85%, var(--color-main-text)) !important;
+}
+
+/* Inline field error (mint dialog) — family field-errors recipe: danger
+   ink, small type; next-step copy lives in the text the server fields-map
+   or client validation writes here. */
+.mmc-agent .mmc-field-error {
+	margin: var(--mmc-space-1) 0 0;
+	color: var(--color-error-text, var(--color-element-error, #e9322d));
+	font-size: var(--mmc-fs-sm);
+	line-height: var(--mmc-line-base);
+}
+/* Mint dialog form stack — the rows inside carry mmc-form-row markup,
+   the form owns the vertical rhythm. */
+.mmc-agent-mint-dialog .mmc-form-stack {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-3, 12px);
+	min-width: 0;
+}
+
+@media (max-width: 480px) {
+	/* Element+class+[open]: app stylesheets commonly pin unified-dialog
+	   rules at (0,1,1) and shell packs center with 'dialog.mmc-dialog[open]
+	   { margin:auto }' at (0,2,1) — a bare element+class here could never
+	   override either, so the [open] selector wins the margin; width must
+	   reset too — the card rule pins max-width/width above. */
+	dialog.mmc-dialog[open] { width: 100%; max-width: 100vw; margin: 0; border-radius: 0; }
+	.mmc-dialog__body { padding: var(--mmc-space-4, 16px); }
+	.mmc-dialog__footer .mmc-actions { flex-direction: column; }
+	.mmc-dialog__footer .mmc-btn { width: 100%; min-height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mmc-agent *,
+	.mmc-agent *::before,
+	.mmc-agent *::after,
+	.mmc-dialog {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+
+@media (forced-colors: active) {
+	.mmc-badge,
+	.mmc-agent-chip {
+		border: 1px solid CanvasText;
+	}
+	.mmc-badge::before {
+		background: CanvasText;
+	}
+	.mmc-choice-card { border-color: ButtonBorder; }
+	.mmc-choice-card:has(> input[type="radio"]:checked) { outline: 2px solid Highlight; }
+}

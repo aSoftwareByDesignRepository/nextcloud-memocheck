@@ -1,0 +1,292 @@
+/* Auto-adapted from arbeitszeitcheck/css/common/tokens.css for the Check-family shell. Do not invent divergent layout rules here. */
+/*
+ * MemoCheck design tokens (--mmc-*).
+ * Colors derive from Nextcloud theme variables; no raw hex in feature CSS.
+ * Spacing/typography on :root; theme colors on body + themed app surfaces
+ * (NC sets --color-* on body [data-theme-*]).
+ */
+:root {
+	--mmc-space-1: 4px;
+	--mmc-space-2: 8px;
+	--mmc-space-3: 12px;
+	--mmc-space-4: 16px;
+	--mmc-space-5: 24px;
+	--mmc-space-6: 32px;
+	--mmc-space-7: 48px;
+	--mmc-space-8: 64px;
+
+	/* Legacy --space-* aliases used by ported AZC layout/dialog sheets */
+	--space-1: var(--mmc-space-1);
+	--space-2: var(--mmc-space-2);
+	--space-3: var(--mmc-space-3);
+	--space-4: var(--mmc-space-4);
+	--space-5: var(--mmc-space-5);
+	--space-6: var(--mmc-space-6);
+	--space-7: var(--mmc-space-7);
+	--space-8: var(--mmc-space-8);
+	--space-10: 80px;
+	--space-12: 96px;
+
+	/* Radii — design-system scale, bound to NC --border-radius-* when present */
+	--mmc-radius-sm: var(--border-radius, 6px);
+	--mmc-radius-md: var(--border-radius-element, var(--border-radius-large, 12px));
+	--mmc-radius-lg: var(--border-radius-large, 16px);
+	--mmc-radius-pill: var(--border-radius-pill, 999px);
+
+	/* Legacy --radius-* used by ported app-layout / dialogs sheets */
+	--radius-base: var(--mmc-radius-sm);
+	--radius-lg: var(--mmc-radius-md);
+	--radius-xl: var(--mmc-radius-lg);
+	--radius-2xl: var(--mmc-radius-lg);
+	--radius-full: var(--mmc-radius-pill);
+
+	/* Floor 0.875rem (14px) — no type below 14px on mobile (responsive directive) */
+	--mmc-fs-xs: 0.875rem;
+	--mmc-fs-sm: 0.875rem;
+	--mmc-fs-md: 1rem;
+	--mmc-fs-lg: 1.125rem;
+	--mmc-fs-xl: 1.5rem;
+	--mmc-fs-2xl: 1.875rem;
+
+	--mmc-line-tight: 1.2;
+	--mmc-line-base: 1.45;
+
+	--mmc-breakpoint-sm: 480px;
+	--mmc-breakpoint-md: 768px;
+	--mmc-breakpoint-lg: 1024px;
+
+	/* Inline SVG catalogue (IconCatalog / AzcCatalog) */
+	--mmc-icon-sm: 1rem;
+	--mmc-icon-md: 1.125rem;
+	--mmc-icon-lg: 1.375rem;
+	--mmc-icon-well: 2.25rem;
+	--mmc-icon-stroke: 2;
+
+	--mmc-tab-num: tabular-nums;
+	/* Touch targets (WCAG 2.5.5 / design-system) */
+	--mmc-touch: 44px;
+	--mmc-touch-lg: 48px;
+
+	/*
+	 * QR / barcode canvas must stay light for scannability in every theme.
+	 * This is the only intentional non-theme surface in MemoCheck feature CSS.
+	 */
+	--mmc-qr-canvas: #ffffff;
+}
+
+/*
+ * Theme-dependent tokens MUST resolve where Nextcloud sets --color-* (body /
+ * [data-theme-*]) and on themed app surfaces. Resolving color-mix only on
+ * :root can fall back to light surfaces while text inherits dark-theme ink.
+ */
+body,
+#content.app-memocheck,
+#app-content.mmc-app,
+.mmc-app,
+.mmc-dialog,
+.mmc-modal,
+.mmc-toast-region,
+.mmc-toasts,
+.mmc-license-modal {
+	/* Fixed overlays (panels, backdrops, mobile nav) sit below NC #header */
+	--mmc-overlay-top: var(--header-height, 50px);
+	--mmc-overlay-height: calc(100dvh - var(--header-height, 50px));
+
+	--mmc-bg-soft: color-mix(in srgb, var(--color-main-background) 96%, var(--color-main-text) 4%);
+	--mmc-bg-card: var(--color-main-background);
+	--mmc-bg-stripe: color-mix(in srgb, var(--color-main-background) 92%, var(--color-main-text) 8%);
+	--mmc-bg-hover: var(--color-background-hover);
+	--mmc-text: var(--color-main-text);
+	--mmc-muted: var(--color-text-maxcontrast);
+	/* Muted ink on tinted surfaces (callouts/badges): main-text keeps it
+	   readable where pure maxcontrast washes out on the tint fill. */
+	--mmc-muted-on-tint: color-mix(in srgb, var(--color-text-maxcontrast) 55%, var(--color-main-text));
+	/* Monospace for codes/refs (claim numbers, payment refs): NC ships no mono
+	   var, so pin a platform-native stack. */
+	--mmc-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', 'Liberation Mono', Menlo, Consolas, monospace;
+	--mmc-border: color-mix(in srgb, var(--color-main-text) 12%, transparent);
+	/* Boundaries of cards/controls/callouts/dialogs need >=3:1 vs the adjacent
+	   surface (WCAG 1.4.11): NC's --color-border-maxcontrast is theme-tuned for
+	   exactly that (dark + high-contrast themes included). The faint 24% mix
+	   measured ~1.3:1 — below the floor in every theme. */
+	--mmc-border-strong: var(--color-border-maxcontrast, color-mix(in srgb, var(--color-main-text) 24%, transparent));
+	/* Interactive controls need >=3:1 (WCAG 1.4.11): maxcontrast is NC's own
+	   input border; --color-border / --mmc-border stay surface-only. */
+	--mmc-form-border: var(--color-border-maxcontrast, var(--mmc-border-strong));
+	/* Filled controls (secondary/ghost/summary buttons): the border sits on a
+	   mid-gray fill, so it must read against BOTH fill and page — maxcontrast
+	   lands ~2.9:1 on the 18%-ink secondary fill. Ink-tuned maxcontrast text
+	   token clears 3:1 against both in every theme. */
+	--mmc-control-border: var(--color-text-maxcontrast, var(--color-border-maxcontrast, var(--mmc-border-strong)));
+
+	/* Primary / focus — track NC accent for custom branding */
+	--mmc-primary: var(--color-primary-element);
+	--mmc-primary-text: var(--color-primary-element-text);
+	/* Accent used as text/icon ink on surfaces: pure --color-primary-element
+	   drops below WCAG AA 4.5:1 on dark themes (~4.3:1); the dark override
+	   below blends it toward main-text. Fills keep --mmc-primary. */
+	--mmc-accent-ink: var(--color-primary-element);
+	--mmc-focus: 3px solid var(--color-primary-element);
+	--mmc-focus-offset: 2px;
+
+	/* Mix with main background — not transparent — so callouts stay visible on all NC themes */
+	--mmc-tint-success: color-mix(in srgb, var(--color-success-text, var(--color-success)) 18%, var(--color-main-background));
+	--mmc-tint-warning: color-mix(in srgb, var(--color-warning-text, var(--color-warning)) 22%, var(--color-main-background));
+	--mmc-tint-danger: color-mix(in srgb, var(--color-error-text, var(--color-error)) 18%, var(--color-main-background));
+	/* Alias used by badges/callouts/toasts — mix into main-bg (never transparent) so dark themes stay visible */
+	--mmc-tint-critical: var(--mmc-tint-danger);
+	--mmc-tint-info: color-mix(in srgb, var(--color-primary-element) 16%, var(--color-main-background));
+
+	/*
+	 * Solid danger CTA fill (design-system §3.3 / WCAG 1.4.3).
+	 * NC 30+ maps --color-error to a pale tint — never put on-fill text on that.
+	 */
+	--mmc-danger-fill: var(--color-element-error, var(--color-error));
+	--mmc-danger-on-fill: var(--color-primary-element-text, var(--color-primary-text));
+	--mmc-danger-ink: var(--color-error-text, var(--color-error));
+
+	/*
+	 * Notification icon wells — pale tint + semantic stroke (see .mmc-page-header__icon).
+	 * NC *-text tokens are tuned per theme for contrast on main-background.
+	 */
+	--mmc-notif-fg-info: var(--color-primary-element);
+	--mmc-notif-fg-warning: var(--color-warning-text, var(--color-warning));
+	--mmc-notif-fg-success: var(--color-success-text, var(--color-success));
+	--mmc-notif-fg-danger: var(--color-error-text, var(--color-error));
+
+	--mmc-shadow-sm: 0 1px 2px color-mix(in srgb, var(--color-main-text) 8%, transparent);
+	--mmc-shadow-md: 0 8px 24px color-mix(in srgb, var(--color-main-text) 12%, transparent);
+	--mmc-shadow-lg: 0 1rem 3rem color-mix(in srgb, var(--color-main-text) 28%, transparent);
+
+	/* Overlay scrims — theme ink, never hardcoded #000 */
+	--mmc-scrim: color-mix(in srgb, var(--color-main-text) 45%, transparent);
+	--mmc-scrim-strong: color-mix(in srgb, var(--color-main-text) 55%, transparent);
+
+	/*
+	 * Legacy --memocheck-* aliases (shell dialogs / app-layout ported from AZC).
+	 * Feature CSS should prefer --mmc-*; every alias maps to NC/--mmc-* so
+	 * undefined custom properties never blank out surfaces in any theme.
+	 */
+	--memocheck-color-modal-background: var(--mmc-bg-card);
+	--memocheck-color-modal-border: var(--mmc-border);
+	--memocheck-color-modal-footer-background: var(--mmc-bg-soft);
+	--memocheck-color-background: var(--color-main-background);
+	--memocheck-color-background-elevated: var(--mmc-bg-card);
+	--memocheck-color-background-secondary: var(--mmc-bg-soft);
+	--memocheck-color-background-tertiary: var(--mmc-bg-soft);
+	--memocheck-color-text: var(--mmc-text);
+	--memocheck-color-text-muted: var(--mmc-muted);
+	--memocheck-color-text-maxcontrast: var(--mmc-muted);
+	--memocheck-color-text-secondary: var(--mmc-muted);
+	--memocheck-color-text-tertiary: var(--mmc-muted);
+	--memocheck-color-primary: var(--color-primary-element);
+	--memocheck-color-primary-element: var(--color-primary-element);
+	--memocheck-color-primary-light: color-mix(in srgb, var(--color-primary-element) 28%, transparent);
+	--memocheck-color-border: var(--mmc-border);
+	--memocheck-color-border-focus: var(--color-primary-element);
+	--memocheck-color-border-warning: var(--color-warning-text, var(--color-warning));
+	--memocheck-color-error: var(--mmc-danger-ink);
+	--memocheck-color-error-light: color-mix(in srgb, var(--mmc-danger-ink) 28%, transparent);
+	--memocheck-color-success-light: color-mix(in srgb, var(--color-success-text, var(--color-success)) 28%, transparent);
+	--memocheck-color-warning-light: color-mix(in srgb, var(--color-warning-text, var(--color-warning)) 28%, transparent);
+	--memocheck-color-form-required: var(--mmc-danger-ink);
+	--memocheck-color-form-label: var(--mmc-text);
+	--memocheck-color-form-background: var(--color-main-background);
+	--memocheck-color-form-border: var(--color-border-maxcontrast, var(--mmc-border-strong));
+	--memocheck-color-form-border-focus: var(--color-primary-element);
+	--memocheck-color-form-border-error: var(--mmc-danger-ink);
+	--memocheck-color-form-border-success: var(--color-success-text, var(--color-success));
+	--memocheck-color-table-border: var(--mmc-border);
+	--memocheck-color-table-header-background: var(--color-background-dark, var(--mmc-bg-stripe));
+	--memocheck-font-family-sans: var(--font-face, inherit);
+	--memocheck-font-size-sm: var(--mmc-fs-sm);
+	--memocheck-font-size-base: var(--mmc-fs-md);
+	--memocheck-font-size-lg: var(--mmc-fs-lg);
+	--memocheck-font-size-xl: var(--mmc-fs-xl);
+	--memocheck-font-size-3xl: var(--mmc-fs-2xl);
+	--memocheck-font-weight-medium: 500;
+	--memocheck-font-weight-semibold: 600;
+	--memocheck-font-weight-bold: 700;
+	--memocheck-letter-spacing-tight: -0.02em;
+	--memocheck-line-height-tight: var(--mmc-line-tight);
+	--memocheck-line-height-normal: var(--mmc-line-base);
+	--memocheck-line-height-relaxed: 1.6;
+}
+
+/* Bright accent fills on dark themes fail AA with white ink — darken fill + use main-text. */
+body[data-theme-dark],
+body[data-theme-dark-highcontrast],
+body[data-theme-dark] #content.app-memocheck,
+body[data-theme-dark-highcontrast] #content.app-memocheck {
+	--mmc-danger-fill: color-mix(
+		in srgb,
+		var(--color-element-error, var(--color-error)) 40%,
+		var(--color-main-background)
+	);
+	--mmc-danger-on-fill: var(--color-main-text);
+	--mmc-accent-ink: color-mix(in srgb, var(--color-primary-element) 70%, var(--color-main-text));
+}
+
+/* NC high-contrast themes: stronger borders / shadows for 3:1 UI chrome */
+body[data-theme-light-highcontrast],
+body[data-theme-dark-highcontrast],
+body[data-theme-light-highcontrast] #content.app-memocheck,
+body[data-theme-dark-highcontrast] #content.app-memocheck {
+	--mmc-border: color-mix(in srgb, var(--color-main-text) 32%, transparent);
+	/* HC themes push --color-border-maxcontrast to near-ink — keep it first so
+	   boundary chrome stays >=3:1 against HC surfaces. */
+	--mmc-border-strong: var(--color-border-maxcontrast, color-mix(in srgb, var(--color-main-text) 48%, transparent));
+	--mmc-shadow-sm: 0 0 0 1px var(--mmc-border-strong);
+	--mmc-shadow-md: 0 0 0 2px var(--mmc-border-strong);
+	--memocheck-color-border: var(--mmc-border);
+	--memocheck-color-modal-border: var(--mmc-border);
+}
+
+@media (prefers-contrast: more) {
+	:root {
+		--mmc-icon-stroke: 2.25;
+	}
+
+	body,
+	#content.app-memocheck,
+	#app-content.mmc-app,
+	.mmc-app,
+	.mmc-dialog,
+	.mmc-modal,
+	.mmc-toast-region,
+	.mmc-toasts,
+	.mmc-license-modal {
+		--mmc-border: color-mix(in srgb, var(--color-main-text) 28%, transparent);
+		--mmc-border-strong: var(--color-border-maxcontrast, color-mix(in srgb, var(--color-main-text) 40%, transparent));
+		--mmc-shadow-sm: 0 0 0 1px var(--mmc-border-strong);
+		--mmc-shadow-md: 0 0 0 1px var(--mmc-border-strong);
+	}
+}
+
+/* Alias for dead-name ref (literal fallback masked it). */
+body {
+	--mmc-bg: var(--mmc-bg-card);
+}
+
+/*
+ * Native checkboxes, radios, and other UA widgets inherit color-scheme.
+ * Without this they follow the operating system, so a light Nextcloud on a
+ * dark Mac paints dark boxes. Explicit light/dark themes win; "system default"
+ * is left alone so it can still follow the OS.
+ * (NC also emits a color-scheme meta for forced themes — this is the
+ * belt-and-suspenders CSS pin for themes/contexts where it does not reach.)
+ */
+body[data-theme-light],
+body[data-theme-light-highcontrast],
+body.theme--light,
+body.theme--light-highcontrast {
+	color-scheme: light;
+}
+
+body[data-theme-dark],
+body[data-theme-dark-highcontrast],
+body.theme--dark,
+body.theme--dark-highcontrast,
+html[data-theme="dark"] {
+	color-scheme: dark;
+}

@@ -1,0 +1,65 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>memocheck</id>
+	<name>MemoCheck</name>
+	<summary>File-native second-brain notebooks for Nextcloud — canvas, ink, links, and AI, with a mobile companion</summary>
+	<summary lang="de">Dateibasierte Second-Brain-Notizbücher für Nextcloud — Canvas, Handschrift, Verknüpfungen und KI, mit mobiler Begleit-App</summary>
+	<description><![CDATA[
+# MemoCheck: your second brain in Nextcloud
+
+MemoCheck is a file-native notebook for Nextcloud: notebook → sections → pages, with a positioned canvas for text, checklists, tables, ink, images, files, and audio.
+
+It is built for second-brain workflows: wikilinks and backlinks, tags/properties, daily notes, fast search/command launcher, and safe sync across web and mobile. Canonical content stays as ordinary files in Nextcloud Files (portable, backup-friendly, uninstall-safe). Database tables are rebuildable indexes only.
+
+AI works through Nextcloud's provider-neutral TaskProcessing and the suite's scoped agent/MCP contract (off by default, fail-closed, no vendor lock-in).
+
+Web app is AGPL-3.0-or-later. Mobile companion is planned as a licensed add-on (Android first).
+]]></description>
+	<version>0.1.6</version>
+	<licence>agpl</licence>
+	<author>Software by Design</author>
+	<namespace>MemoCheck</namespace>
+	<category>office</category>
+	<category>organization</category>
+	<bugs>https://github.com/aSoftwareByDesignRepository/nextcloud-memocheck/issues</bugs>
+	<background-jobs>
+		<job>OCA\MemoCheck\BackgroundJob\SnapshotJob</job>
+		<job>OCA\MemoCheck\BackgroundJob\RetentionJob</job>
+		<job>OCA\MemoCheck\BackgroundJob\IndexerJob</job>
+		<job>OCA\MemoCheck\BackgroundJob\ReminderJob</job>
+	</background-jobs>
+	<activity>
+		<providers>
+			<provider>OCA\MemoCheck\Activity\Provider</provider>
+		</providers>
+	</activity>
+	<dependencies>
+		<php min-version="8.2" max-version="8.5"/>
+		<nextcloud min-version="32" max-version="35"/>
+		<!-- Must live under <dependencies>: MigrationService only reads these for migration naming checks -->
+		<database>mysql</database>
+		<database>pgsql</database>
+	</dependencies>	<commands>
+		<command>OCA\MemoCheck\Command\UpgradeBackupCommand</command>
+	</commands>
+
+	<repair-steps>
+		<install>
+			<step>OCA\MemoCheck\Repair\EnsureAgentTables</step>
+			<step>OCA\MemoCheck\Repair\EnsureAiTables</step>
+			<step>OCA\MemoCheck\Repair\EnsureImportTables</step>
+		</install>
+		<post-migration>
+			<step>OCA\MemoCheck\Repair\EnsureAgentTables</step>
+			<step>OCA\MemoCheck\Repair\EnsureAiTables</step>
+			<step>OCA\MemoCheck\Repair\EnsureImportTables</step>
+		</post-migration>
+		<uninstall>
+			<step>OCA\MemoCheck\Repair\UninstallDropTables</step>
+			<step>OCA\MemoCheck\Repair\UninstallAgentTables</step>
+		</uninstall>
+		<pre-migration>
+			<step>OCA\MemoCheck\Repair\BackupBeforeUpdate</step>
+		</pre-migration>
+</repair-steps>
+</info>

@@ -1,0 +1,156 @@
+/**
+ * Accessible switch (checkbox + visual track) — design-system / AZC parity.
+ * Selectors use #content.app-memocheck #app-content so they beat form-controls
+ * checkbox sizing (2 IDs) and .mmc-form label display:block.
+ */
+:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field,
+.mmc-nc-admin-settings .mmc-switch-field {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--mmc-space-3, 0.75rem);
+	margin: var(--mmc-space-3) 0;
+	position: relative;
+	list-style: none;
+}
+
+:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__input,
+.mmc-nc-admin-settings .mmc-switch-field__input {
+	/* The native input is visually replaced by the track, so its geometry
+	   must cover the whole control — not a 1px dot at the corner. AT and
+	   geometry checks (atlas-ui-invariants label-band rule) then see the
+	   real control bounds; clip/opacity keep it invisible, pointer-events
+	   stays off so the label owns all interaction. */
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	max-width: none;
+	max-height: none;
+	padding: 0;
+	margin: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+	opacity: 0;
+	appearance: none;
+	-webkit-appearance: none;
+	background: transparent;
+	pointer-events: none;
+}
+
+:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__input:focus-visible + .mmc-switch-field__label .mmc-switch-field__track,
+.mmc-nc-admin-settings .mmc-switch-field__input:focus-visible + .mmc-switch-field__label .mmc-switch-field__track {
+	outline: 3px solid var(--color-primary-element);
+	outline-offset: 2px;
+}
+
+:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__label,
+.mmc-nc-admin-settings .mmc-switch-field__label {
+	display: flex;
+	align-items: center;
+	gap: var(--mmc-space-3, 0.75rem);
+	cursor: pointer;
+	margin: 0;
+	margin-bottom: 0;
+	min-height: var(--mmc-touch, 44px);
+	flex: 1;
+	min-width: 0;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__track,
+.mmc-nc-admin-settings .mmc-switch-field__track {
+	display: inline-block;
+	position: relative;
+	flex: 0 0 3rem;
+	flex-shrink: 0;
+	box-sizing: border-box;
+	width: 3rem;
+	height: 1.625rem;
+	border-radius: var(--mmc-radius-pill, 999px);
+	background: var(--color-background-darker, var(--color-background-dark));
+	border: 1px solid var(--mmc-border-strong, var(--color-border));
+	transition: background 0.15s ease, border-color 0.15s ease;
+	vertical-align: middle;
+}
+
+:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__track::after,
+.mmc-nc-admin-settings .mmc-switch-field__track::after {
+	content: '';
+	position: absolute;
+	top: 2px;
+	inset-inline-start: 2px;
+	width: 1.25rem;
+	height: 1.25rem;
+	border-radius: 50%;
+	background: var(--color-main-background);
+	box-shadow: 0 1px 2px color-mix(in srgb, var(--color-main-text) 25%, transparent);
+	transition: transform 0.15s ease;
+}
+
+:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__input:checked + .mmc-switch-field__label .mmc-switch-field__track,
+.mmc-nc-admin-settings .mmc-switch-field__input:checked + .mmc-switch-field__label .mmc-switch-field__track {
+	background: var(--color-primary-element);
+	border-color: var(--color-primary-element);
+}
+
+:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__input:checked + .mmc-switch-field__label .mmc-switch-field__track::after,
+.mmc-nc-admin-settings .mmc-switch-field__input:checked + .mmc-switch-field__label .mmc-switch-field__track::after {
+	transform: translateX(1.375rem);
+}
+
+:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__input:disabled + .mmc-switch-field__label,
+.mmc-nc-admin-settings .mmc-switch-field__input:disabled + .mmc-switch-field__label {
+	cursor: not-allowed;
+	opacity: 0.72;
+}
+
+:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__text,
+.mmc-nc-admin-settings .mmc-switch-field__text {
+	font-size: var(--mmc-fs-md, 1rem);
+	font-weight: 600;
+	color: var(--color-main-text, var(--mmc-text));
+	line-height: var(--mmc-line-base, 1.45);
+}
+
+/* Helper line under the switch label — DESIGN-SYSTEM §3.6.6 canonical
+   markup (`__text` wraps the title text + a `__hint` child). Block + own
+   top margin or the hint renders inline-jammed against the title. */
+:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__hint,
+.mmc-nc-admin-settings .mmc-switch-field__hint {
+	display: block;
+	margin-block-start: var(--mmc-space-1, 0.25rem);
+	font-size: var(--mmc-fs-sm, 0.875rem);
+	font-weight: 400;
+	color: var(--mmc-muted, var(--color-text-maxcontrast));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__track,
+	:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__track::after,
+	.mmc-nc-admin-settings .mmc-switch-field__track,
+	.mmc-nc-admin-settings .mmc-switch-field__track::after {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__track,
+	.mmc-nc-admin-settings .mmc-switch-field__track {
+		border: 2px solid CanvasText;
+	}
+	:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__input:checked + .mmc-switch-field__label .mmc-switch-field__track,
+	.mmc-nc-admin-settings .mmc-switch-field__input:checked + .mmc-switch-field__label .mmc-switch-field__track {
+		background: Highlight;
+		border-color: Highlight;
+	}
+	:is(#content.app-memocheck #app-content.mmc-app, .mmc-dialog) .mmc-switch-field__track::after,
+	.mmc-nc-admin-settings .mmc-switch-field__track::after {
+		background: Canvas;
+	}
+}

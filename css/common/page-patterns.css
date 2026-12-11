@@ -1,0 +1,1103 @@
+/* Auto-adapted from arbeitszeitcheck/css/common/page-patterns.css for the Check-family shell. Do not invent divergent layout rules here. */
+/**
+ * Shared page layout patterns (stack, grid, filters, empty states).
+ * Shell width modifiers live here; #app-content-wrapper.mmc-shell in
+ * shell-chrome.css sets base padding.
+ */
+
+/* ── Shell width ───────────────────────────────────────────── */
+#app-content.mmc-app #app-content-wrapper.mmc-shell--wide {
+	max-width: none;
+	margin-inline: 0;
+}
+
+#app-content.mmc-app #app-content-wrapper.mmc-shell--constrained {
+	max-width: 72rem;
+	margin-inline: auto;
+}
+
+#app-content.mmc-app #app-content-wrapper.mmc-shell--minimal {
+	max-width: 40rem;
+	margin-inline: auto;
+	/* Compact top/sides, but the space-7 bottom + safe-area contract is the
+	   same as the default shell — shrinking it here re-creates the flush
+	   bottom edge the shell padding exists to prevent. */
+	padding: var(--mmc-space-6) var(--mmc-space-5)
+		max(var(--mmc-space-7), env(safe-area-inset-bottom, 0px));
+}
+
+/* ── Page stack (vertical rhythm inside main) ───────────────── */
+#app-content.mmc-app .mmc-page-stack {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--mmc-space-5);
+	width: 100%;
+	min-width: 0;
+}
+
+/* Reset flow-children margins for the stack rhythm — but never while a
+   child renders :modal: a top-layer <dialog> relies on UA/pack
+   margin:auto centering and this reset at higher specificity would pin
+   it to the viewport top-left (native_dialog_margin_reset_uncentered).
+   :not(:modal) keeps the reset for flow children only — a closed dialog
+   is display:none anyway. */
+#app-content.mmc-app .mmc-page-stack > *:not(:modal) {
+	margin: 0;
+}
+/* Same reset at the card rule's own specificity: shell-chrome carries
+   #content.app-memocheck #app-content .mmc-card { margin-top } (two IDs),
+   which outranks the single-ID universal reset above — cards stacked
+   directly in a page-stack then double-space (row-gap + margin-top,
+   atlas-rendered-surface card-sibling-margin, nachweischeck dashboard
+   2026-12-10). */
+#content.app-memocheck #app-content .mmc-page-stack > .mmc-card,
+#content.app-memocheck #app-content .mmc-page-stack > .mmc-section,
+#content.app-memocheck #app-content .mmc-page-stack > .mmc-filter-panel {
+	margin-top: 0;
+}
+
+/* ── Two-column page grid (admin stats, side-by-side cards) ─── */
+/* Mobile-first: single column; ≥769px restores 2-col desktop grid */
+#app-content.mmc-app .mmc-page-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--mmc-space-5);
+	width: 100%;
+	min-width: 0;
+}
+
+@media (min-width: 769px) {
+	#app-content.mmc-app .mmc-page-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* ── Legacy .section reset inside app shell ─────────────────── */
+#app-content.mmc-app #mmc-main-content .section {
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 0;
+	background-color: transparent;
+	box-shadow: none;
+}
+
+#app-content.mmc-app #mmc-main-content .section::before {
+	display: none;
+}
+
+/* ── Filter panel (list pages — AZC parity, fluid ProjectCheck grid) ── */
+#app-content.mmc-app .mmc-filter-panel {
+	border-left: 4px solid var(--color-primary-element);
+}
+
+#app-content.mmc-app .mmc-filter-panel__head {
+	margin-bottom: 0;
+}
+
+#app-content.mmc-app .mmc-filter-panel__head h2 {
+	margin: 0 0 var(--mmc-space-2);
+	font-size: var(--mmc-fs-lg);
+	font-weight: 600;
+	line-height: var(--mmc-line-tight);
+}
+
+#app-content.mmc-app .mmc-filter-panel__intro {
+	margin: 0;
+	max-width: 65ch;
+	font-size: var(--mmc-fs-sm);
+	line-height: var(--mmc-line-base);
+	color: var(--mmc-muted);
+}
+
+/*
+ * Filter body: padded stack for panel chrome. The form itself is a CSS
+ * grid (not flex column) so nested .mmc-form-grid / field grids keep their
+ * columns — ID-scoped flex on __form used to flatten every child to 1 col.
+ */
+#app-content.mmc-app .mmc-filter-panel__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-4);
+	min-width: 0;
+}
+
+#app-content.mmc-app .mmc-filter-panel__form {
+	display: grid;
+	gap: var(--mmc-space-4);
+	min-width: 0;
+	align-content: start;
+}
+
+/*
+ * Filter field grid — one even responsive grid for every Filters panel
+ * (Claim, Assets, Utilisation, On-site report). ProjectCheck pattern:
+ * auto-fit + minmax(…, 1fr) so columns share the full width with equal
+ * gaps — no capped tracks leaving a dead strip on the right, no empty
+ * auto-fill ghost columns. AZC subgrid keeps labels/controls on one baseline.
+ * Legacy modifiers (--fill/--record/--compact/--extended) resolve to the
+ * same grid so old markup cannot drift into a second layout.
+ * Fallback without subgrid: top-align cells (same as .mmc-fieldset__grid).
+ */
+#app-content.mmc-app .mmc-filter-grid,
+#app-content.mmc-app .mmc-filter-grid--compact,
+#app-content.mmc-app .mmc-filter-grid--extended,
+#app-content.mmc-app .mmc-filter-grid--fill,
+#app-content.mmc-app .mmc-filter-grid--record {
+	display: grid;
+	/* Mobile-first: one field per row (<768); auto-fit from tablet up */
+	grid-template-columns: 1fr;
+	grid-auto-rows: auto minmax(44px, auto);
+	column-gap: var(--mmc-space-3);
+	row-gap: var(--mmc-space-3);
+	justify-content: stretch;
+	align-items: stretch;
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* ≥769px: even auto-fit columns (NC tablet+ / desktop filter panels) */
+@media (min-width: 769px) {
+	#app-content.mmc-app .mmc-filter-grid,
+	#app-content.mmc-app .mmc-filter-grid--compact,
+	#app-content.mmc-app .mmc-filter-grid--extended,
+	#app-content.mmc-app .mmc-filter-grid--fill,
+	#app-content.mmc-app .mmc-filter-grid--record {
+		grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+		column-gap: var(--mmc-space-4);
+		row-gap: var(--mmc-space-4);
+	}
+}
+
+/*
+ * Exact two-field toolbars (Assets Site|Name). auto-fit can still wrap under
+ * ~24rem+gutter and look like a broken stacked form — pin two equal columns
+ * from tablet up; mobile stays 1fr from base rule.
+ */
+#app-content.mmc-app .mmc-filter-grid--pair {
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 769px) {
+	#app-content.mmc-app .mmc-filter-grid--pair {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+#app-content.mmc-app .mmc-filter-field {
+	display: grid;
+	grid-template-rows: subgrid;
+	grid-row: span 2;
+	gap: var(--mmc-space-2);
+	min-width: 0;
+	margin: 0;
+	align-self: stretch;
+}
+
+#app-content.mmc-app .mmc-filter-field__label {
+	display: block;
+	margin: 0;
+	padding: 0;
+	font-size: 0.8125rem;
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--color-text-maxcontrast, var(--mmc-muted));
+	min-height: 1.3em;
+}
+
+#app-content.mmc-app .mmc-filter-field__control {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-1);
+	min-width: 0;
+	min-height: 44px;
+	/* Top of the shared control track — never flex-end (hints would shove siblings down). */
+	justify-content: flex-start;
+}
+
+#app-content.mmc-app .mmc-filter-field__control > .mmc-input,
+#app-content.mmc-app .mmc-filter-field__control > input,
+#app-content.mmc-app .mmc-filter-field__control > select,
+#app-content.mmc-app .mmc-filter-field__control > textarea {
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	min-height: 44px;
+}
+
+#app-content.mmc-app .mmc-filter-field__control > .mmc-form-row__hint {
+	margin: 0;
+	font-size: var(--mmc-fs-xs, 0.75rem);
+	line-height: 1.35;
+	color: var(--mmc-muted);
+}
+
+#app-content.mmc-app .mmc-filter-field.has-error .mmc-form-row__error {
+	display: block;
+}
+
+#app-content.mmc-app .mmc-filter-field.has-error input,
+#app-content.mmc-app .mmc-filter-field.has-error select,
+#app-content.mmc-app .mmc-filter-field.has-error textarea {
+	border-color: var(--color-error-text, var(--color-element-error));
+	box-shadow: 0 0 0 1px var(--color-error-text, var(--color-element-error));
+}
+
+/* Checkbox: spacer label keeps the control on the shared input row */
+#app-content.mmc-app .mmc-filter-field--checkbox .mmc-filter-field__control {
+	min-height: 44px;
+	justify-content: flex-start;
+}
+
+#app-content.mmc-app .mmc-filter-field--checkbox .mmc-checkbox-row {
+	min-height: 44px;
+	align-items: center;
+}
+
+/*
+ * Actions field (Apply + Clear) — §3.6b. The base .mmc-filter-field is a
+ * label/control subgrid pair; the actions field has no label, so it leaves
+ * the subgrid and becomes a bottom-aligned button row in the control
+ * track. Buttons keep touch height, shrink to content on desktop and
+ * stack full-width on narrow screens.
+ */
+#app-content.mmc-app .mmc-filter-field--actions {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-2, 0.5rem);
+	align-items: flex-end;
+	grid-row: span 2;
+}
+
+#app-content.mmc-app .mmc-filter-field--actions > .mmc-btn,
+#app-content.mmc-app .mmc-filter-field--actions > .button {
+	flex: 0 0 auto;
+	min-height: 44px;
+}
+
+@media (max-width: 768.98px) {
+	#app-content.mmc-app .mmc-filter-field--actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	#app-content.mmc-app .mmc-filter-field--actions > * {
+		width: 100%;
+	}
+}
+
+#app-content.mmc-app .mmc-filter-field--wide,
+#app-content.mmc-app .mmc-filter-field--full,
+#app-content.mmc-app .mmc-filter-grid > .mmc-choice-group {
+	grid-column: 1 / -1;
+}
+
+/* Choice groups are not label/control pairs — still occupy one logical field row */
+#app-content.mmc-app .mmc-filter-grid > .mmc-choice-group {
+	grid-row: span 2;
+}
+
+#app-content.mmc-app .mmc-filter-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--mmc-space-3);
+	min-height: 44px;
+	min-width: 0;
+	/* Mobile: full-width action row */
+	width: 100%;
+}
+
+#app-content.mmc-app .mmc-filter-actions .mmc-btn,
+#app-content.mmc-app .mmc-filter-actions .button {
+	min-height: 44px;
+	min-width: 44px;
+	flex: 1 1 auto;
+}
+
+/* ≥769px: actions shrink to content beside filter fields */
+@media (min-width: 769px) {
+	#app-content.mmc-app .mmc-filter-actions {
+		width: auto;
+	}
+
+	#app-content.mmc-app .mmc-filter-actions .mmc-btn,
+	#app-content.mmc-app .mmc-filter-actions .button {
+		flex: 0 0 auto;
+	}
+}
+
+/* Action row under the field grid — even separator, never jammed against inputs */
+#app-content.mmc-app .mmc-filter-panel__form > .mmc-filter-actions {
+	margin-top: var(--mmc-space-2);
+	padding-top: var(--mmc-space-4);
+	border-top: 1px solid var(--mmc-border, var(--color-border));
+}
+
+#app-content.mmc-app .mmc-filter-grid > .mmc-filter-actions {
+	grid-row: span 2;
+	align-self: end;
+	margin-top: 0;
+	padding-top: 0;
+	border-top: 0;
+}
+
+@supports not (grid-template-rows: subgrid) {
+	#app-content.mmc-app .mmc-filter-grid {
+		grid-auto-rows: auto;
+		align-items: start;
+	}
+
+	#app-content.mmc-app .mmc-filter-field {
+		display: flex;
+		flex-direction: column;
+		grid-row: auto;
+		gap: var(--mmc-space-2);
+	}
+
+	#app-content.mmc-app .mmc-filter-grid > .mmc-choice-group,
+	#app-content.mmc-app .mmc-filter-grid > .mmc-filter-actions {
+		grid-row: auto;
+	}
+}
+
+#app-content.mmc-app .mmc-filter-field__control .form-input[aria-invalid='true'],
+#app-content.mmc-app .mmc-filter-field__control .form-select[aria-invalid='true'],
+#app-content.mmc-app .mmc-filter-field__control [aria-invalid='true'] {
+	border-color: var(--color-error-text, var(--color-element-error));
+	outline-color: var(--color-error-text, var(--color-element-error));
+}
+
+/* Claim / multi-section filters: calm fieldsets inside the panel body */
+#app-content.mmc-app .mmc-filter-panel__form .mmc-fieldset {
+	border: 0;
+	margin: 0;
+	padding: 0;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-3);
+	background-color: transparent;
+}
+
+#app-content.mmc-app .mmc-filter-panel__form .mmc-fieldset > .mmc-fieldset__legend {
+	font-size: 0.9375rem;
+	font-weight: 700;
+	padding-bottom: var(--mmc-space-2);
+	margin: 0;
+	border-bottom: 1px solid var(--mmc-border);
+	color: var(--mmc-text);
+}
+
+#app-content.mmc-app .mmc-date-range {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--mmc-space-2) var(--mmc-space-3);
+}
+
+#app-content.mmc-app .mmc-date-range__part {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-1);
+	min-width: 0;
+	flex: 1 1 8rem;
+}
+
+#app-content.mmc-app .mmc-date-range__sublabel {
+	font-size: var(--mmc-fs-xs);
+	font-weight: 500;
+	color: var(--mmc-muted);
+}
+
+#app-content.mmc-app .mmc-date-range__sep {
+	align-self: flex-end;
+	padding-bottom: 0.65rem;
+	color: var(--mmc-muted);
+	font-size: var(--mmc-fs-sm);
+}
+
+/* ── Empty / loading states ─────────────────────────────────── */
+#app-content.mmc-app .mmc-empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--mmc-space-3);
+	padding: var(--mmc-space-7) var(--mmc-space-5);
+	text-align: center;
+	color: var(--mmc-muted);
+}
+
+#app-content.mmc-app .mmc-empty-state__title {
+	margin: 0;
+	font-size: var(--mmc-fs-lg);
+	font-weight: 600;
+	color: var(--mmc-text);
+}
+
+#app-content.mmc-app .mmc-empty-state__text {
+	margin: 0;
+	max-width: 42ch;
+	font-size: var(--mmc-fs-sm);
+	line-height: var(--mmc-line-base);
+}
+
+/* Error variant: danger-tinted panel so a failed load never reads as empty data. */
+#app-content.mmc-app .mmc-empty-state--error {
+	color: var(--mmc-text);
+	border: 1px solid var(--mmc-border-strong, var(--color-border-maxcontrast));
+	border-left: 4px solid var(--mmc-danger-fill, var(--color-element-error, var(--color-error)));
+	border-radius: var(--mmc-radius-md, 12px);
+	background: var(--mmc-bg-soft, var(--color-background-dark));
+	align-items: flex-start;
+	text-align: left;
+}
+
+#app-content.mmc-app .mmc-empty-state--error .mmc-empty-state__text {
+	max-width: none;
+}
+
+#app-content.mmc-app .mmc-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--mmc-space-3);
+	padding: var(--mmc-space-6);
+	color: var(--mmc-muted);
+	font-size: var(--mmc-fs-sm);
+}
+
+#app-content.mmc-app .mmc-loading[aria-busy="true"]::before {
+	content: '';
+	width: 1.25rem;
+	height: 1.25rem;
+	border: 2px solid var(--mmc-border);
+	border-top-color: var(--color-primary-element);
+	border-radius: 50%;
+	animation: mmc-spin 0.8s linear infinite;
+}
+
+@keyframes mmc-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#app-content.mmc-app .mmc-loading[aria-busy="true"]::before {
+		animation: none;
+		border-top-color: var(--mmc-border);
+	}
+}
+
+/* Nextcloud personal settings panel (outside app shell) */
+#memocheck-personal-settings.mmc-nc-settings-panel {
+	max-width: 52rem;
+}
+
+#memocheck-personal-settings .settings-hint {
+	max-width: 60ch;
+	line-height: var(--mmc-line-base, 1.5);
+	color: var(--color-text-maxcontrast, var(--mmc-muted));
+}
+
+#memocheck-personal-settings .settings-subheading {
+	margin: var(--mmc-space-5, 1.25rem) 0 var(--mmc-space-2, 0.5rem);
+	font-size: var(--mmc-fs-md, 1rem);
+	font-weight: 600;
+}
+
+#memocheck-personal-settings .mmc-btn + .mmc-btn {
+	margin-inline-start: var(--mmc-space-2, 0.5rem);
+}
+
+/* Filter panel cards use dc-card header/body padding (app.css); accent bar only on .mmc-filter-panel */
+
+/* ── Data tables (single convention app-wide) ─────────────────
+   Markup: .table-container > .table.table--hover
+   Legacy aliases: .table-responsive, .mmc-table-wrap, .grid-table, .memocheck-table
+   Actions column: .mmc-table-actions-col + .mmc-table-actions
+   Matrix tables: .mmc-table--matrix (admin notification grids)
+   Card layout on narrow screens: .mmc-table--responsive + data-label on td
+   ───────────────────────────────────────────────────────────── */
+#app-content.mmc-app .table-container,
+#app-content.mmc-app .table-responsive,
+#app-content.mmc-app .mmc-table-wrap {
+	margin: 0;
+	width: 100%;
+	min-width: 0;
+	max-width: 100%;
+	box-sizing: border-box;
+	overflow-x: auto;
+	overflow-y: visible;
+	-webkit-overflow-scrolling: touch;
+	scroll-padding-inline-end: var(--mmc-space-4, 1rem);
+}
+
+#app-content.mmc-app .mmc-card .table-container,
+#app-content.mmc-app .mmc-card .table-responsive,
+#app-content.mmc-app .mmc-card .mmc-table-wrap,
+#app-content.mmc-app .section .table-container,
+#app-content.mmc-app .section .table-responsive,
+#app-content.mmc-app .section .mmc-table-wrap,
+.mmc-dialog .table-container,
+.mmc-dialog .table-responsive,
+.mmc-dialog .mmc-table-wrap,
+#app-content.mmc-app .mmc-card__body > .table-container,
+#app-content.mmc-app .mmc-card__body > .table-responsive,
+#app-content.mmc-app .mmc-card__body > .mmc-table-wrap {
+	margin-block: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+/* Sole content of the card: sit flush under the header, no inner inset. */
+#app-content.mmc-app .mmc-card__body:has(> .table-container:only-child),
+#app-content.mmc-app .mmc-card__body:has(> .table-responsive:only-child),
+#app-content.mmc-app .mmc-card__body:has(> .mmc-table-wrap:only-child) {
+	padding: 0;
+	gap: 0;
+}
+
+#app-content.mmc-app .table-container .table,
+#app-content.mmc-app .table-container .grid-table,
+#app-content.mmc-app .table-container .memocheck-table,
+#app-content.mmc-app .table-container .mmc-table,
+#app-content.mmc-app .table-container .report-table,
+#app-content.mmc-app .table-responsive .table,
+#app-content.mmc-app .table-responsive .grid-table,
+#app-content.mmc-app .mmc-table-wrap .table,
+#app-content.mmc-app .mmc-table-wrap .grid-table,
+#app-content.mmc-app .mmc-table-wrap .mmc-table {
+	margin-bottom: 0;
+	width: 100%;
+	table-layout: auto;
+}
+
+/* Desktop: tables fill the wrap and free-text cells reflow (white-space:
+   normal below) — a min-width:max-content floor froze every wrapped table at
+   intrinsic width, pushing the actions column behind horizontal scroll at
+   rest (cardless_form_table_hidden_mobile; row actions must paint without
+   sideways scrolling). The wrap's overflow-x:auto stays as the last-resort
+   fallback when summed column min-contents genuinely exceed the card. */
+
+/* Legacy alias tables keep NC core's td { white-space: nowrap } — give
+   their cells an explicit wrap path so long values never clip at the
+   screen edge (WCAG 1.4.10 reflow; the farm's table_actions_fit gate).
+   overflow-wrap:anywhere additionally lowers the min-content floor of
+   unbreakable tokens (SKUs, EANs, URLs) — header cells get the same wrap
+   path so a 'Scan code'-style label cannot pin its column to full width
+   while the data underneath is already wrapping (measured: items table
+   712→690 on th wrap, →686 wrap-fit once anywhere joins). */
+#app-content.mmc-app .grid-table td,
+#app-content.mmc-app .mmc-table td,
+.mmc-pub .mmc-table td {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+#app-content.mmc-app .grid-table th,
+#app-content.mmc-app .mmc-table th,
+.mmc-pub .mmc-table th {
+	white-space: normal;
+}
+
+#app-content.mmc-app .table:not(.mmc-table--matrix) thead,
+#app-content.mmc-app .grid-table:not(.mmc-table--matrix) thead,
+#app-content.mmc-app .mmc-table:not(.mmc-table--matrix) thead,
+.mmc-dialog .table thead {
+	background: transparent;
+}
+
+/* §3.7: header cells use the card surface — never a dark band. */
+#app-content.mmc-app .table:not(.mmc-table--matrix) thead th,
+#app-content.mmc-app .grid-table:not(.mmc-table--matrix) thead th,
+#app-content.mmc-app .mmc-table:not(.mmc-table--matrix) thead th,
+.mmc-dialog .table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 3;
+	background-color: var(--mmc-bg-card, var(--color-main-background));
+	color: var(--mmc-muted, var(--color-text-maxcontrast));
+	font-weight: 600;
+	font-size: var(--mmc-fs-sm, 0.875rem);
+	box-shadow: none;
+	border-bottom: 1px solid var(--mmc-border, var(--color-border));
+}
+
+#app-content.mmc-app .table tbody tr:focus-within,
+#app-content.mmc-app .grid-table tbody tr:focus-within,
+#app-content.mmc-app .mmc-table tbody tr:focus-within {
+	outline: 2px solid var(--color-primary-element);
+	outline-offset: -2px;
+}
+
+#app-content.mmc-app .table td.mmc-table-empty,
+#app-content.mmc-app .table td.mmc-table-loading,
+#app-content.mmc-app .grid-table td.mmc-table-empty,
+#app-content.mmc-app .grid-table td.mmc-table-loading,
+#app-content.mmc-app .mmc-table td.mmc-table-empty,
+#app-content.mmc-app .mmc-table td.mmc-table-loading,
+#app-content.mmc-app .table td.text-center:not(:only-child),
+#app-content.mmc-app .grid-table td.text-center:not(:only-child) {
+	text-align: center;
+	color: var(--mmc-muted, var(--color-text-maxcontrast));
+	font-size: var(--mmc-fs-sm, 0.875rem);
+	padding: var(--mmc-space-5, 1.25rem) var(--mmc-space-4, 1rem);
+}
+
+#app-content.mmc-app .table td .mmc-empty-state,
+#app-content.mmc-app .grid-table td .mmc-empty-state,
+#app-content.mmc-app .mmc-table td .mmc-empty-state {
+	padding: var(--mmc-space-5, 1.25rem) var(--mmc-space-3, 0.75rem);
+}
+
+#app-content.mmc-app .table .mmc-table-actions,
+#app-content.mmc-app .grid-table .mmc-table-actions,
+#app-content.mmc-app .mmc-table .mmc-table-actions,
+#app-content.mmc-app .table .admin-holidays__row-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-2, 0.5rem);
+	align-items: center;
+	justify-content: flex-end;
+}
+
+/* Actions column alignment. Width lives in the two media blocks below:
+   below 769px the column sizes to the button labels; from 769px it
+   collapses and the buttons cover the inline end of the hovered or
+   focused row. That cover is the layout. Do not put min-width:max-content
+   back on these cells at desktop — it reserves a column and the release
+   check treats that as a regression. */
+#app-content.mmc-app .table th.mmc-table-actions-col,
+#app-content.mmc-app .table th.actions-col,
+#app-content.mmc-app .table td.actions-cell,
+#app-content.mmc-app .table td.mmc-table-actions-col,
+#app-content.mmc-app .table td.admin-ot-audit__actions,
+#app-content.mmc-app .table td.admin-tariff-rules__row-actions,
+#app-content.mmc-app .table td.layer-card__history-actions,
+#app-content.mmc-app .grid-table th.mmc-table-actions-col,
+#app-content.mmc-app .grid-table td.actions-cell,
+#app-content.mmc-app .grid-table td.mmc-table-actions-col,
+#app-content.mmc-app .mmc-table th.mmc-table-actions-col,
+#app-content.mmc-app .mmc-table td.actions-cell,
+#app-content.mmc-app .mmc-table td.mmc-table-actions-col {
+	text-align: right;
+	vertical-align: middle;
+	white-space: nowrap;
+	overflow: visible;
+}
+
+/* Narrow tables: size the actions column to the button labels.
+   From 769px the column collapses — see the wide-table block below. */
+@media (max-width: 768.98px) {
+	#app-content.mmc-app .table th.mmc-table-actions-col,
+	#app-content.mmc-app .table th.actions-col,
+	#app-content.mmc-app .table td.actions-cell,
+	#app-content.mmc-app .table td.mmc-table-actions-col,
+	#app-content.mmc-app .table td.admin-ot-audit__actions,
+	#app-content.mmc-app .table td.admin-tariff-rules__row-actions,
+	#app-content.mmc-app .table td.layer-card__history-actions,
+	#app-content.mmc-app .grid-table th.mmc-table-actions-col,
+	#app-content.mmc-app .grid-table td.actions-cell,
+	#app-content.mmc-app .grid-table td.mmc-table-actions-col,
+	#app-content.mmc-app .mmc-table th.mmc-table-actions-col,
+	#app-content.mmc-app .mmc-table td.actions-cell,
+	#app-content.mmc-app .mmc-table td.mmc-table-actions-col {
+		width: auto;
+		min-width: max-content;
+		max-width: none;
+	}
+}
+
+#app-content.mmc-app .table td.actions-cell,
+#app-content.mmc-app .table td.mmc-table-actions-col,
+#app-content.mmc-app .table td.admin-ot-audit__actions,
+#app-content.mmc-app .table td.admin-tariff-rules__row-actions,
+#app-content.mmc-app .table td.layer-card__history-actions,
+#app-content.mmc-app .grid-table td.actions-cell,
+#app-content.mmc-app .grid-table td.mmc-table-actions-col,
+#app-content.mmc-app .mmc-table td.actions-cell,
+#app-content.mmc-app .mmc-table td.mmc-table-actions-col {
+	display: table-cell;
+}
+
+#app-content.mmc-app .table td.mmc-table-actions-col .btn,
+#app-content.mmc-app .table td.actions-cell .btn,
+#app-content.mmc-app .table .mmc-table-actions .btn,
+#app-content.mmc-app .table .mmc-table-actions .mmc-btn,
+#app-content.mmc-app .grid-table td.actions-cell .btn,
+#app-content.mmc-app .grid-table .mmc-table-actions .btn,
+#app-content.mmc-app .mmc-table .mmc-table-actions .btn,
+#app-content.mmc-app .mmc-table .mmc-table-actions .mmc-btn {
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+/*
+ * Wide tables: the actions column must not widen the table or sit on top of
+ * the data while you scroll. On hover, focus, or a touch screen the buttons
+ * do cover the inline end of that row — that overlap is intentional.
+ * The header text stays in the accessibility tree
+ * and is clipped by the zero-width cell. Buttons stay in the tab order
+ * (never display:none). A pointer reveals them on the row; keyboard focus
+ * does too. Escape adds .mmc-row-actions-dismissed until the pointer
+ * re-enters or focus returns to an action. Touch (hover: none) keeps the
+ * cluster visible, pinned to the inline end, so it is tappable without a
+ * sideways scroll. Dialogs live on document.body, so .mmc-dialog is included.
+ */
+@media (min-width: 769px) {
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) th.mmc-table-actions-col,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) th.actions-col,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table th.mmc-table-actions-col {
+		width: 0;
+		min-width: 0;
+		max-width: 0;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		position: static;
+		box-shadow: none;
+		background: transparent;
+	}
+
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.actions-cell,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.mmc-table-actions-col,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.admin-ot-audit__actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.admin-tariff-rules__row-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.layer-card__history-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table td.actions-cell,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table td.mmc-table-actions-col {
+		position: sticky;
+		inset-inline-end: 0;
+		width: 0;
+		min-width: 0;
+		max-width: none;
+		padding: 0;
+		overflow: visible;
+		background: transparent;
+		box-shadow: none;
+		z-index: 2;
+	}
+
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.actions-cell > .mmc-row-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table td.actions-cell > .mmc-row-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .mmc-table td.actions-cell > .mmc-row-actions {
+		width: 0;
+		min-width: 0;
+		overflow: visible;
+	}
+
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.actions-cell .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.mmc-table-actions-col .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.admin-ot-audit__actions .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.admin-tariff-rules__row-actions .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.layer-card__history-actions .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table td.actions-cell .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table td.mmc-table-actions-col .mmc-table-actions {
+		position: absolute;
+		inset-inline-end: 0;
+		top: 0;
+		bottom: 0;
+		transform: none;
+		z-index: 2;
+		display: flex;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		align-items: center;
+		justify-content: flex-end;
+		gap: var(--mmc-space-2, 0.5rem);
+		margin: 0;
+		max-width: none;
+		padding-block: 0;
+		padding-inline: 1.25rem var(--mmc-space-3, 0.75rem);
+		overflow: hidden;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		background-color: var(--mmc-bg-card, var(--color-main-background));
+		background-image: linear-gradient(
+			to inline-end,
+			transparent,
+			var(--mmc-bg-card, var(--color-main-background)) 1rem
+		);
+	}
+
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.actions-cell .mmc-table-actions > .btn,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.actions-cell .mmc-table-actions > .mmc-btn,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.actions-cell .mmc-table-actions > a,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table td.actions-cell .mmc-table-actions > .btn,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table td.actions-cell .mmc-table-actions > .mmc-btn,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table td.actions-cell .mmc-table-actions > a {
+		flex: 0 0 auto;
+		width: auto;
+		max-width: none;
+		white-space: nowrap;
+	}
+}
+
+@media (min-width: 769px) and (hover: hover) {
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.actions-cell .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.mmc-table-actions-col .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.admin-ot-audit__actions .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.admin-tariff-rules__row-actions .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.layer-card__history-actions .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table td.actions-cell .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table td.mmc-table-actions-col .mmc-table-actions {
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.12s linear;
+	}
+
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) tbody tr:hover td.actions-cell .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) tbody tr:hover td.mmc-table-actions-col .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) tbody tr:focus-within td.actions-cell .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) tbody tr:focus-within td.mmc-table-actions-col .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table tbody tr:hover td.actions-cell .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table tbody tr:hover td.mmc-table-actions-col .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table tbody tr:focus-within td.actions-cell .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table tbody tr:focus-within td.mmc-table-actions-col .mmc-table-actions {
+		opacity: 1;
+		pointer-events: auto;
+		background-color: var(--color-background-hover, var(--mmc-bg-card, var(--color-main-background)));
+		background-image: linear-gradient(
+			to inline-end,
+			transparent,
+			var(--color-background-hover, var(--mmc-bg-card, var(--color-main-background))) 1rem
+		);
+	}
+
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) tbody tr.mmc-row-actions-dismissed td.actions-cell .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) tbody tr.mmc-row-actions-dismissed td.mmc-table-actions-col .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table tbody tr.mmc-row-actions-dismissed td.actions-cell .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table tbody tr.mmc-row-actions-dismissed td.mmc-table-actions-col .mmc-table-actions {
+		opacity: 0;
+		pointer-events: none;
+	}
+}
+
+@media (min-width: 769px) and (hover: hover) and (prefers-reduced-motion: reduce) {
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.actions-cell .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) :is(.table, .mmc-table) td.mmc-table-actions-col .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table td.actions-cell .mmc-table-actions,
+	:is(#app-content.mmc-app, .mmc-dialog) .grid-table td.mmc-table-actions-col .mmc-table-actions {
+		transition: none;
+	}
+}
+
+/* Truncated text columns — do not steal space from actions */
+#app-content.mmc-app .table td.description-cell,
+#app-content.mmc-app .table td.reason-cell {
+	max-width: min(20rem, 30vw);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+#app-content.mmc-app .mmc-table-meta {
+	margin: var(--mmc-space-3, 0.75rem) 0 0;
+	font-size: var(--mmc-fs-sm, 0.875rem);
+	color: var(--mmc-muted, var(--color-text-maxcontrast));
+}
+
+/* Report preview + dynamic HTML tables */
+#app-content.mmc-app .report-preview-content .table-container,
+#app-content.mmc-app .report-preview-content .report-table {
+	margin-top: var(--mmc-space-3, 0.75rem);
+}
+
+#app-content.mmc-app .report-preview-content .report-table {
+	border-collapse: collapse;
+	font-size: var(--mmc-fs-sm, 0.875rem);
+}
+
+#app-content.mmc-app .report-preview-content .table-container .report-table {
+	margin-bottom: 0;
+}
+
+/* Notification matrices — not row lists; keep compact grid */
+#app-content.mmc-app .mmc-table--matrix {
+	font-size: var(--mmc-fs-sm, 0.875rem);
+}
+
+#app-content.mmc-app .mmc-table--matrix th,
+#app-content.mmc-app .mmc-table--matrix td {
+	text-align: center;
+	vertical-align: middle;
+	padding: var(--mmc-space-2, 0.5rem);
+}
+
+#app-content.mmc-app .mmc-table--matrix thead th {
+	position: static;
+	box-shadow: none;
+}
+
+@media (max-width: 768.98px) {
+	/* Dense list tables without card reflow: horizontal scroll */
+	#app-content.mmc-app .table-container .table:not(.mmc-table--matrix):not(.mmc-table--responsive),
+	#app-content.mmc-app .table-container .grid-table:not(.mmc-table--matrix):not(.mmc-table--responsive) {
+		min-width: 36rem;
+	}
+
+	#app-content.mmc-app .table .mmc-table-actions,
+	#app-content.mmc-app .mmc-table .mmc-table-actions {
+		justify-content: flex-start;
+	}
+
+	/* Card reflow: every field + action reachable without sideways scrolling */
+	#app-content.mmc-app .table-container:has(.mmc-table--responsive) {
+		overflow-x: visible;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive,
+	#app-content.mmc-app .table.mmc-table--responsive tbody,
+	#app-content.mmc-app .table.mmc-table--responsive tr,
+	#app-content.mmc-app .table.mmc-table--responsive td {
+		display: block;
+		width: 100%;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive {
+		min-width: 0;
+		border-collapse: collapse;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive tbody tr {
+		margin-bottom: var(--mmc-space-4, 1rem);
+		padding: var(--mmc-space-3, 0.75rem) var(--mmc-space-4, 1rem);
+		border: 1px solid var(--mmc-border, var(--color-border));
+		border-radius: var(--mmc-radius-sm, 8px);
+		background: var(--mmc-bg-card, var(--color-main-background));
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive tbody tr:last-child {
+		margin-bottom: 0;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive tbody td {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: var(--mmc-space-2, 0.5rem) var(--mmc-space-4, 1rem);
+		padding: var(--mmc-space-2, 0.5rem) 0;
+		border-bottom: 1px solid var(--mmc-border, var(--color-border));
+		text-align: right;
+		max-width: none;
+		min-width: 0;
+		overflow: visible;
+		white-space: normal;
+		overflow-wrap: break-word;
+		text-overflow: clip;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive tbody td:last-child {
+		border-bottom: none;
+		padding-bottom: 0;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive tbody td::before {
+		content: attr(data-label);
+		flex: 0 1 8rem;
+		min-width: 5rem;
+		text-align: left;
+		font-weight: 600;
+		color: var(--mmc-muted, var(--color-text-maxcontrast));
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive tbody td > * {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive tbody td:not(.actions-cell):not(.mmc-table-actions-col) a {
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive tbody td .mmc-badge {
+		flex: 0 1 auto;
+		min-width: min-content;
+		white-space: normal;
+		overflow-wrap: break-word;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive tbody td.description-cell,
+	#app-content.mmc-app .table.mmc-table--responsive tbody td.reason-cell,
+	#app-content.mmc-app .table.mmc-table--responsive tbody td.actions-cell,
+	#app-content.mmc-app .table.mmc-table--responsive tbody td.admin-ot-audit__actions,
+	#app-content.mmc-app .table.mmc-table--responsive tbody td.admin-tariff-rules__row-actions,
+	#app-content.mmc-app .table.mmc-table--responsive tbody td.layer-card__history-actions {
+		flex-direction: column;
+		align-items: stretch;
+		text-align: left;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive tbody td.actions-cell .mmc-table-actions {
+		width: 100%;
+		justify-content: stretch;
+		flex-direction: column;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive tbody td.actions-cell .mmc-table-actions .btn,
+	#app-content.mmc-app .table.mmc-table--responsive tbody td.actions-cell .btn,
+	#app-content.mmc-app .table.mmc-table--responsive tbody td.admin-ot-audit__actions .btn,
+	#app-content.mmc-app .table.mmc-table--responsive tbody td.admin-tariff-rules__row-actions .btn,
+	#app-content.mmc-app .table.mmc-table--responsive tbody td.layer-card__history-actions .btn {
+		width: 100%;
+		justify-content: center;
+		min-height: 44px;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive tbody td.actions-cell .btn-icon {
+		width: 46px;
+		height: 46px;
+		min-width: 46px;
+		min-height: 46px;
+		align-self: flex-end;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive tbody td[colspan] {
+		display: block;
+		justify-content: center;
+		text-align: center;
+	}
+
+	#app-content.mmc-app .table.mmc-table--responsive tbody td[colspan]::before {
+		content: none;
+	}
+}
+
+@media (forced-colors: active) {
+	#app-content.mmc-app .table-container,
+	#app-content.mmc-app .table-responsive,
+	#app-content.mmc-app .mmc-table-wrap {
+		border-color: CanvasText;
+	}
+
+	#app-content.mmc-app .table--hover tbody tr:hover,
+	#app-content.mmc-app .grid-table.table--hover tbody tr:hover {
+		background: Highlight;
+		color: HighlightText;
+	}
+}

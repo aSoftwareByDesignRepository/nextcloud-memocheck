@@ -1,0 +1,1717 @@
+/* MemoCheck app-specific styles. Shared component chrome lives in
+   css/common/* (synced from _shared/check-shell — do not fork). */
+
+/* cssown:ok — deliberate normalization of NC core control borders to the
+   family form-border token (same pattern as learncheck/css/app.css). */
+#app-content input:not([type='range'], [type='hidden'], [type='color'], [type='file'], [type='image'], [type='submit'], [type='button'], [type='reset'], .form-input--error, .form-input--success, .form-input--warning, .has-error, [aria-invalid='true'], .has-error *),
+#app-content select:not(.form-input--error, .form-input--success, .form-input--warning, [aria-invalid='true'], .has-error *),
+#app-content textarea:not(.form-input--error, .form-input--success, .form-input--warning, [aria-invalid='true'], .has-error *),
+#app-content button:not(.primary, .error, .warning, .success, .danger, .button-vue),
+#app-content .button:not(.primary, .error, .warning, .success, .danger) {
+	border-color: var(--mmc-form-border, var(--color-border-maxcontrast, var(--color-border)));
+}
+
+/* WB-03: one width for every floating menu (pop, slash, insert, sheet
+   items). Menus shrink only against the viewport edge, never to content. */
+:root {
+	--mmc-menu-w: 260px;
+	/* WB-02: fixed marker column shared by every block kind, so the text
+	   column never shifts with kind (checkbox/caret/bullet/numbered). */
+	--mmc-marker-col: 28px;
+}
+
+/* Alignment pass (2026-12-11): the shared packs' 280px nav fallback left
+   tree labels ~14px wide (twist + badge + two action buttons), truncating
+   notebook names to a few characters. 312px still left notebook labels at
+   65px beside the labelled "+ New page" button + "…" (measured) — 344px
+   gives the label ~97px without touching the <768 drawer rules, which set
+   their own width. Custom properties inherit to the nav, so this wins
+   over the packs' :root fallback regardless of sheet order. */
+#content.app-memocheck {
+	--mmc-nav-width: 344px;
+}
+
+/* ── More-options disclosure (kernel details.{p}-details contract) ── */
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-details {
+	border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-md);
+	background: var(--mmc-bg-soft);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-details > summary {
+	min-height: var(--mmc-touch, 44px);
+	display: flex;
+	align-items: center;
+	padding: var(--mmc-space-2) var(--mmc-space-3);
+	font-weight: 600;
+	font-size: var(--mmc-fs-sm);
+	cursor: pointer;
+	border-radius: var(--mmc-radius-md);
+	list-style: none;
+}
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-details > summary::-webkit-details-marker { display: none; }
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-details > summary::before {
+	content: '›';
+	display: inline-block;
+	margin-inline-end: var(--mmc-space-2);
+	transition: transform .15s ease;
+}
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-details[open] > summary::before { transform: rotate(90deg); }
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-details > summary:focus-visible {
+	outline: 2px solid var(--mmc-primary);
+	outline-offset: -2px;
+}
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-details__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-4);
+	padding: 0 var(--mmc-space-3) var(--mmc-space-3);
+	border-top: 1px solid var(--mmc-border);
+	padding-top: var(--mmc-space-3);
+}
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-details__body > * { margin: 0; }
+
+/* ── Field hint + generic error text ─────────────────────────────── */
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-field-hint {
+	margin: 0;
+	font-size: var(--mmc-fs-sm);
+	color: var(--mmc-muted);
+}
+
+#app-content.mmc-app .mmc-error { color: var(--mmc-danger-ink); }
+
+/* ── List links (notebook/page rows inside mmc-list-cards) ────────── */
+
+#app-content.mmc-app .mmc-list-link {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-1);
+	min-width: 0;
+	text-decoration: none;
+	color: inherit;
+	padding: var(--mmc-space-1) 0;
+	border-radius: var(--mmc-radius-sm);
+}
+#app-content.mmc-app .mmc-list-link__title {
+	font-weight: 600;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+#app-content.mmc-app .mmc-list-link__meta {
+	font-size: var(--mmc-fs-sm);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+#app-content.mmc-app .mmc-list-link:hover .mmc-list-link__title,
+#app-content.mmc-app .mmc-list-link:focus-visible .mmc-list-link__title {
+	text-decoration: underline;
+}
+
+/* ── Notebook tiles (dashboard card-grid) ─────────────────────────── */
+
+#app-content.mmc-app .mmc-card-grid--flat {
+	list-style: none;
+	padding: 0;
+	margin-block: 0;
+}
+#app-content.mmc-app .mmc-note-tile {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-2);
+	min-height: var(--mmc-touch);
+	padding: var(--mmc-space-4);
+	border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-lg);
+	background: var(--mmc-bg-card);
+	text-decoration: none;
+	color: inherit;
+	transition: border-color .15s ease, box-shadow .15s ease;
+}
+#app-content.mmc-app .mmc-note-tile:hover,
+#app-content.mmc-app .mmc-note-tile:focus-visible {
+	border-color: var(--mmc-primary);
+	box-shadow: var(--mmc-shadow-sm);
+	outline: none;
+}
+#app-content.mmc-app .mmc-note-tile__title {
+	font-weight: 600;
+	font-size: var(--mmc-fs-lg);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+#app-content.mmc-app .mmc-note-tile__meta {
+	font-size: var(--mmc-fs-sm);
+	color: var(--mmc-muted);
+}
+
+/* Alignment pass: grid rows stretch their <li>, but the tile anchor sized
+   to content (107px vs 110px siblings when the badge carried an icon, and
+   shorter than its row whenever the meta wrapped). Fill the cell and give
+   the badge row a fixed height so every tile in a row ends at the same y. */
+#app-content.mmc-app .mmc-card-grid--flat > li { display: flex; }
+/* min-width:0 is load-bearing: as a flex item the tile's automatic minimum
+   is its min-content (the nowrap title, ~285px), which overflows a 272px
+   grid track at 320px viewports. Without it tiles poke 13px past the row. */
+#app-content.mmc-app .mmc-note-tile { flex: 1; min-width: 0; }
+#app-content.mmc-app .mmc-note-tile .mmc-note-badge { min-height: var(--mmc-space-4); }
+
+/* WB-05: notebook colour + icon. Colour is never the only signal — the dot
+   always pairs with the notebook icon (or neutral folder glyph) and name. */
+.mmc-note-color--none { --mmc-note-color: transparent; }
+.mmc-note-color--red { --mmc-note-color: var(--color-element-error); }
+.mmc-note-color--orange { --mmc-note-color: color-mix(in srgb, var(--color-element-warning) 55%, var(--color-element-error)); }
+.mmc-note-color--yellow { --mmc-note-color: var(--color-element-warning); }
+.mmc-note-color--green { --mmc-note-color: var(--color-element-success); }
+.mmc-note-color--blue { --mmc-note-color: var(--color-primary-element); }
+.mmc-note-color--purple { --mmc-note-color: color-mix(in srgb, var(--color-primary-element) 55%, var(--color-element-error)); }
+.mmc-note-color--pink { --mmc-note-color: color-mix(in srgb, var(--color-element-error) 55%, var(--color-main-background)); }
+.mmc-note-color--gray { --mmc-note-color: var(--color-text-maxcontrast, var(--mmc-muted)); }
+.mmc-note-dot {
+	display: inline-block; flex: 0 0 auto;
+	width: 12px; height: 12px; border-radius: var(--mmc-radius-pill);
+	background: var(--mmc-note-color, transparent);
+	border: 1px solid var(--mmc-border-strong);
+	vertical-align: middle;
+}
+.mmc-note-color--none .mmc-note-dot { background: var(--mmc-bg-soft); }
+#app-content.mmc-app .mmc-note-tile:not(.mmc-note-color--none) { border-inline-start: 4px solid var(--mmc-note-color); }
+.mmc-tree__row .mmc-note-dot { margin-inline-end: var(--mmc-space-1); }
+.mmc-note-badge { display: inline-flex; align-items: center; gap: var(--mmc-space-1); color: var(--mmc-primary); }
+/* Alignment pass: fixed 36px badge slot (dot 12 + gap 4 + icon ~20) for
+   every notebook, icon or not — labels must not jump sideways when a
+   notebook gains an icon (measured 19px before, 4px with a token-based
+   min-width; a fixed width holds regardless of the icon token). */
+.mmc-tree__row .mmc-note-badge { flex: 0 0 auto; width: 36px; box-sizing: border-box; }
+/* Forced-colors: backgrounds are overridden by the UA — keep the dot
+   identifiable by its border instead of letting it vanish. */
+@media (forced-colors: active) {
+	.mmc-note-dot { background: Canvas; border: 1px solid CanvasText; }
+	.mmc-note-picker__swatch.is-sel { outline: 2px solid Highlight; }
+}
+
+/* WB-05 picker: 44px swatch buttons, selected state by outline + label.
+   Wrapper carries a styled home (DS principle 22 / class-coverage gate). */
+.mmc-note-picker { display: flex; flex-direction: column; }
+.mmc-note-picker__options { display: flex; flex-wrap: wrap; gap: var(--mmc-space-2); }
+.mmc-note-picker__swatch {
+	display: inline-flex; align-items: center; gap: var(--mmc-space-1);
+	min-width: var(--mmc-touch, 44px); min-height: var(--mmc-touch, 44px);
+	padding: 0 var(--mmc-space-2);
+	border: 1px solid var(--mmc-border); border-radius: var(--mmc-radius-md);
+	background: var(--mmc-bg-card); color: inherit; cursor: pointer;
+	font-size: var(--mmc-fs-sm);
+}
+/* Element scope: core button:not(...) (0,1,1) otherwise caps the swatches
+   at min-height 34px inside dialogs (measured live) despite the 44px
+   declaration above. */
+.mmc-dialog button.mmc-note-picker__swatch { min-height: 44px; margin: 0; }
+.mmc-note-picker__swatch.is-sel { outline: 2px solid var(--mmc-primary); outline-offset: 1px; font-weight: 700; }
+.mmc-note-picker__swatch:focus-visible { outline: 2px solid var(--mmc-focus); outline-offset: 1px; }
+
+/* ── Editor ──────────────────────────────────────────────────────── */
+
+#app-content.mmc-app .mmc-editor-head {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-1);
+	margin-bottom: var(--mmc-space-3);
+}
+#app-content.mmc-app .mmc-editor-title {
+	margin: 0;
+	font-size: var(--mmc-fs-2xl, 1.5rem);
+	line-height: var(--mmc-line-tight, 1.2);
+}
+#app-content.mmc-app .mmc-editor-status {
+	margin: 0 0 var(--mmc-space-3);
+	min-height: 1.5em;
+	font-size: var(--mmc-fs-sm);
+	color: var(--mmc-muted);
+}
+#app-content.mmc-app .mmc-editor__area {
+	width: 100%;
+	min-height: 50vh;
+	font-size: var(--mmc-fs-md);
+	line-height: 1.6;
+	resize: vertical;
+}
+#app-content.mmc-app .mmc-editor-field {
+	position: relative;
+}
+#app-content.mmc-app .mmc-tag-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--mmc-space-2);
+}
+#app-content.mmc-app .mmc-tag-input {
+	flex: 1 1 10rem;
+	min-width: 10rem;
+}
+#app-content.mmc-app .mmc-page-panels {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--mmc-space-4);
+	margin-block: var(--mmc-space-4);
+}
+@media (min-width: 768px) {
+	#app-content.mmc-app .mmc-page-panels {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+#app-content.mmc-app .mmc-object-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-2);
+}
+#app-content.mmc-app .mmc-object-list > li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--mmc-space-2);
+	padding: var(--mmc-space-2) 0;
+	border-bottom: 1px solid var(--mmc-border);
+}
+#app-content.mmc-app .mmc-danger-zone {
+	border-top: 1px solid var(--mmc-border);
+	padding-top: var(--mmc-space-3);
+	display: flex;
+	justify-content: flex-start;
+}
+#app-content.mmc-app .mmc-chip--broken {
+	border-style: dashed;
+	color: var(--mmc-muted);
+	text-decoration: line-through;
+}
+#app-content.mmc-app .mmc-wikilink {
+	margin-top: var(--mmc-space-2);
+}
+#app-content.mmc-app .mmc-code {
+	margin: 0;
+	padding: var(--mmc-space-3);
+	border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-md);
+	background: var(--mmc-bg-soft);
+	font-size: var(--mmc-fs-sm);
+	white-space: pre-wrap;
+	word-break: break-word;
+	max-height: 16rem;
+	overflow-y: auto;
+}
+#app-content.mmc-app .mmc-code:empty { display: none; }
+#app-content.mmc-app .mmc-dash-results {
+	margin-top: var(--mmc-space-3);
+	min-height: 2rem;
+}
+#app-content.mmc-app .mmc-dash-results > * { margin: 0; }
+
+/* ── Launcher (Ctrl+K) result rows ───────────────────────────────── */
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-launcher__list {
+	position: static;
+	max-height: 50vh;
+
+    list-style: none;
+}
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-launcher__list .mmc-picker__result {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0;
+}
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-launcher__title { font-weight: 600; }
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-launcher__ctx {
+	font-size: var(--mmc-fs-sm);
+	color: var(--mmc-muted);
+}
+
+/* === app-feedback:mmc start === */
+#app-navigation .mmc-nav-footer,
+.mmc-nav .mmc-nav-footer,
+.mmc-app-nav .mmc-nav-footer {
+	margin-top: auto;
+	flex-shrink: 0;
+	min-width: 0;
+	width: 100%;
+	box-sizing: border-box;
+	padding: var(--mmc-space-2, 0.5rem) var(--mmc-space-3, 0.75rem)
+		max(var(--mmc-space-3, 0.75rem), env(safe-area-inset-bottom, 0px));
+	border-top: 1px solid var(--mmc-border, color-mix(in srgb, var(--color-main-text) 12%, var(--color-main-background)));
+	background: transparent;
+	z-index: 1;
+}
+
+.mmc-nav-footer__popover {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--mmc-space-2, 0.5rem);
+}
+
+/* Scoped under #content: bare .{p}-nav-footer__trigger loses to NC core
+ * `#app-content button` / `#app-navigation button` min-height rules
+ * (var(--default-clickable-area) → 34px) — Atlas touch-target defect. */
+#content .mmc-nav-footer__trigger {
+	display: inline-flex;
+	gap: var(--mmc-space-3, 0.75rem);
+	min-height: 44px;
+	min-width: 44px;
+	padding: var(--mmc-space-2, 0.5rem) var(--mmc-space-3, 0.75rem);
+	border-radius: var(--mmc-radius-sm, 6px);
+	box-sizing: border-box;
+	border: none;
+	background: none;
+	color: var(--color-main-text);
+	font: inherit;
+	cursor: pointer;
+	align-items: center;
+	justify-content: center;
+	white-space: nowrap;
+}
+
+.mmc-nav-footer__trigger:hover {
+	background: color-mix(in srgb, var(--color-primary-element) 8%, var(--color-main-background));
+}
+
+.mmc-nav-footer__trigger:focus-visible {
+	outline: 3px solid var(--color-primary-element);
+	outline-offset: 2px;
+}
+
+.mmc-nav-footer__trigger:focus:not(:focus-visible) {
+	outline: none;
+}
+
+.mmc-nav-footer__trigger-icon .mmc-icon {
+	width: 20px;
+	height: 20px;
+}
+
+.mmc-nav-footer__menu {
+	position: absolute;
+	bottom: calc(100% + var(--mmc-space-2, 0.5rem));
+	left: 50%;
+	transform: translateX(-50%);
+	min-width: max-content;
+	max-width: calc(100vw - 2rem);
+	list-style: none;
+	margin: 0;
+	padding: var(--mmc-space-2, 0.5rem);
+	background: var(--color-main-background);
+	border: 1px solid var(--mmc-border, var(--color-border));
+	border-radius: var(--mmc-radius-md, 12px);
+	box-shadow:
+		0 2px 6px color-mix(in srgb, var(--color-main-text) 6%, transparent),
+		0 8px 24px color-mix(in srgb, var(--color-main-text) 10%, transparent);
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	z-index: 100;
+}
+
+.mmc-nav-footer__menu[hidden] {
+	display: none;
+}
+
+#content .mmc-nav-footer__menu-item {
+	display: flex;
+	align-items: center;
+	gap: var(--mmc-space-3, 0.75rem);
+	min-height: 44px;
+	min-width: 44px;
+	padding: var(--mmc-space-2, 0.5rem) var(--mmc-space-3, 0.75rem);
+	border-radius: var(--mmc-radius-sm, 6px);
+	color: var(--color-main-text);
+	text-decoration: none;
+	font-size: var(--mmc-fs-sm, 0.875rem);
+	line-height: var(--mmc-line-base, 1.45);
+	white-space: normal;
+	/* Menu labels keep normal word breaks — anywhere tears mid-word. */
+	overflow-wrap: break-word;
+}
+
+.mmc-nav-footer__menu-item:hover {
+	background: color-mix(in srgb, var(--color-primary-element) 8%, var(--color-main-background));
+}
+
+.mmc-nav-footer__menu-item:focus-visible {
+	outline: 3px solid var(--color-primary-element);
+	outline-offset: -2px;
+}
+
+.mmc-nav-footer__menu-item:focus:not(:focus-visible) {
+	outline: none;
+}
+
+.mmc-nav-footer__menu-icon .mmc-icon {
+	width: 18px;
+	height: 18px;
+}
+
+.mmc-nav-footer__note {
+	margin: 0;
+	font-size: var(--mmc-fs-xs, 0.75rem);
+	line-height: 1.45;
+	color: var(--color-text-maxcontrast);
+	text-align: center;
+	overflow-wrap: anywhere;
+}
+
+@media (width < 480px) {
+	.mmc-nav-footer__menu {
+		left: var(--mmc-space-2, 0.5rem);
+		right: var(--mmc-space-2, 0.5rem);
+		transform: none;
+		min-width: 0;
+	}
+}
+
+.mmc-nav-footer__new-tab {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+#content .mmc-nav-footer__toast-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	min-width: 44px;
+	margin-top: var(--mmc-space-2, 0.5rem);
+	padding: 0;
+	font-size: var(--mmc-fs-sm, 0.875rem);
+	line-height: 1.45;
+	color: var(--color-error-text, var(--color-main-text));
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+	overflow-wrap: anywhere;
+}
+
+.mmc-nav-footer__toast-link:focus-visible {
+	outline: 2px solid var(--color-primary-element);
+	outline-offset: 2px;
+}
+
+.mmc-nav-footer__toast-link:focus:not(:focus-visible) {
+	outline: none;
+}
+
+@media (prefers-contrast: more) {
+	#app-navigation .mmc-nav-footer,
+	.mmc-nav .mmc-nav-footer,
+	.mmc-app-nav .mmc-nav-footer {
+		border-top-width: 2px;
+		border-top-color: var(--color-main-text);
+	}
+
+	.mmc-nav-footer__menu {
+		border-width: 2px;
+	}
+
+	.mmc-nav-footer__trigger:focus-visible,
+	.mmc-nav-footer__menu-item:focus-visible,
+	.mmc-nav-footer__toast-link:focus-visible {
+		outline-width: 3px;
+	}
+}
+
+@media (forced-colors: active) {
+	.mmc-nav-footer__menu-item,
+	.mmc-nav-footer__toast-link {
+		forced-color-adjust: none;
+		color: LinkText;
+	}
+
+	.mmc-nav-footer__trigger:focus-visible,
+	.mmc-nav-footer__menu-item:focus-visible,
+	.mmc-nav-footer__toast-link:focus-visible {
+		outline: 3px solid Highlight;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mmc-nav-footer__trigger,
+	.mmc-nav-footer__menu-item,
+	.mmc-nav-footer__toast-link {
+		transition: none;
+	}
+}
+/* === app-feedback:mmc end === */
+
+/* WB-03 menu-width override kept outside the synced app-feedback block
+   above (managed blocks must stay byte-identical to the _shared
+   template): nav-footer items stretch to the full menu width. */
+#content .mmc-nav-footer__menu-item {
+	box-sizing: border-box;
+	width: 100%;
+}
+
+/* ---------------- workspace shell: nav tree, editor, menus ---------------- */
+
+.mmc-tree { display: flex; flex-direction: column; gap: var(--mmc-space-2); }
+.mmc-tree__head { display: flex; align-items: center; justify-content: space-between; }
+.mmc-tree__head .mmc-nav__group-label { margin: 0; }
+.mmc-tree__filter { width: 100%; box-sizing: border-box; }
+.mmc-tree__list, .mmc-tree__sub { list-style: none; margin: 0; padding: 0; }
+.mmc-tree__sub { padding-left: var(--mmc-space-5); }
+.mmc-tree__node { display: block; }
+.mmc-tree__row {
+	display: flex; align-items: center; gap: var(--mmc-space-1);
+	border-radius: var(--mmc-radius-md);
+	padding: 0 var(--mmc-space-1);
+	min-height: 32px;
+}
+.mmc-tree__row:hover { background: var(--mmc-bg-hover); }
+.mmc-tree__row.is-active { background: var(--mmc-bg-soft); font-weight: 600; }
+.mmc-tree__row.is-active .mmc-tree__label { color: var(--mmc-primary); }
+.mmc-tree__twist {
+	flex: 0 0 auto; width: 24px; min-height: 24px;
+	border: 0; background: transparent; color: var(--mmc-muted);
+	cursor: pointer; font-size: 10px; line-height: 1; padding: 0;
+	border-radius: var(--mmc-radius-sm);
+}
+.mmc-tree__twist:hover { background: var(--mmc-bg-hover); color: inherit; }
+/* Alignment pass: NC core repaints plain <button>s pale and stretches the
+   twist past its declared 24px (39px expandable vs 24px not) — the empty
+   pale boxes in the tree. Pin under #content (the nav lives there, NOT
+   under #app-content); :not(:hover) keeps the hover wash above alive. */
+#content.app-memocheck .mmc-tree__twist {
+	width: 24px; min-width: 24px; height: 24px; min-height: 24px;
+	padding: 0; border: 0; margin: 0;
+}
+#content.app-memocheck .mmc-tree__twist:not(:hover) { background: transparent; }
+/* Sidebar simplification (2026-12-11): non-expandable rows and badge-less
+   notebooks render inert SPANS in the twist/badge columns — same widths
+   (24px / 36px) so every label keeps its x, but no <button> exists for
+   core/theme repaints to fill as pale squares, and nothing is drawn. */
+.mmc-tree__twist--slot { flex: 0 0 auto; width: 24px; height: 24px; }
+.mmc-tree__badge-slot { flex: 0 0 auto; width: 36px; }
+.mmc-tree__label {
+	flex: 1 1 auto; min-width: 0; overflow: hidden;
+	text-overflow: ellipsis; white-space: nowrap;
+	text-decoration: none; color: inherit;
+	font-size: var(--mmc-fs-sm); line-height: 30px;
+}
+/* WB-04: tree actions are always visible (never hover-only) and meet the
+   44px target; "New page" additionally carries a visible text label. */
+.mmc-tree__btn {
+	flex: 0 0 auto; min-width: var(--mmc-touch, 44px); height: var(--mmc-touch, 44px); min-height: var(--mmc-touch, 44px); padding: 0 var(--mmc-space-1);
+	border: 0; background: transparent; color: var(--mmc-muted);
+	cursor: pointer; font-size: var(--mmc-fs-sm); line-height: 1;
+	border-radius: var(--mmc-radius-sm); opacity: 1;
+}
+.mmc-tree__btn--labelled {
+	display: inline-flex; align-items: center; gap: var(--mmc-space-1);
+	width: auto; color: inherit; font-weight: 600; white-space: nowrap;
+}
+/* Alignment pass: same core-repaint family as the twist — core button
+   padding/fill beat the single-class tree rules, inflating "New page" to
+   117px and starving the label beside it. #content scope (nav ancestor). */
+#content.app-memocheck .mmc-tree__btn {
+	padding-inline: var(--mmc-space-1); border: 0; margin: 0;
+}
+#content.app-memocheck .mmc-tree__btn:not(:hover):not(:focus-visible) { background: transparent; }
+/* Two-ID scope: the owner's theme repaints tree buttons pale despite the
+   pin above (screenshot, 2026-12-11) — a scoped pack/core button rule in
+   their stack outranks (1,4,0). This (2,4,0) pin keeps row buttons ghost
+   until hover/focus on any theme. */
+#content.app-memocheck #app-navigation .mmc-tree__btn:not(:hover):not(:focus-visible) { background: transparent; }
+/* Row actions rest muted; full ink on row hover/focus-within. They stay
+   visible (never hover-only) — only the colour quiets down. */
+.mmc-tree__row .mmc-tree__btn { color: var(--mmc-muted); }
+.mmc-tree__row:hover .mmc-tree__btn, .mmc-tree__row:focus-within .mmc-tree__btn { color: inherit; }
+.mmc-tree__row:hover .mmc-tree__btn, .mmc-tree__btn:focus-visible { opacity: 1; }
+.mmc-tree__btn:hover { background: var(--mmc-bg-hover); color: inherit; }
+.mmc-tree__btn:focus-visible { outline: 2px solid var(--mmc-focus); outline-offset: 1px; }
+/* Flex so a full-height action inside a message row can never overlap
+   the following tree row (the empty-state crowding in the 2026-12-11
+   sidebar screenshot). */
+.mmc-tree__msg {
+	display: flex; flex-wrap: wrap; align-items: center; gap: var(--mmc-space-2);
+	padding: var(--mmc-space-2) var(--mmc-space-1); font-size: var(--mmc-fs-xs);
+}
+/* Quiet foot-of-list "+ New page" row: full-width 44px text button in
+   primary ink, transparent until hover. Element+class scope (0,2,1) so
+   core button:not(...) min-height/margin/padding cannot distort it. */
+.mmc-tree button.mmc-tree__add {
+	display: flex; align-items: center; gap: var(--mmc-space-1);
+	width: 100%; min-height: 44px; margin: 0; padding: 0 var(--mmc-space-3);
+	border: 0; border-radius: var(--mmc-radius-md);
+	background: transparent; color: var(--mmc-primary);
+	font-size: var(--mmc-fs-sm); font-weight: 600; cursor: pointer; text-align: left;
+}
+.mmc-tree__add:hover { background: var(--mmc-bg-hover); }
+.mmc-tree__add:focus-visible { outline: 2px solid var(--mmc-focus); outline-offset: -2px; }
+.mmc-tree__node--page .mmc-tree__row { padding-left: calc(var(--mmc-space-1) + 24px); }
+/* Alignment pass: page rows carry no badge, so their labels sat only ~13px
+   deeper than notebook labels instead of one full twist step (28px).
+   Reserve the badge slot (dot+gap) as label inset — every depth step is
+   then exactly one twist column. */
+.mmc-tree__node--page .mmc-tree__label { margin-inline-start: calc(var(--mmc-space-1) + 12px); }
+/* Alignment pass: section rows carry no badge either, so their labels sat
+   LEFT of notebook labels (64px vs 75px measured) — hierarchy read
+   backwards. Reserve the badge slot (36px + gap) so a section label aligns
+   with loose-page labels at the same depth, one 24px sublist step deeper
+   than its notebook label. */
+.mmc-tree__node--section > .mmc-tree__row > .mmc-tree__label { margin-inline-start: calc(36px + var(--mmc-space-1)); }
+
+/* floating row/block action menu */
+.mmc-menu-pop {
+	box-sizing: border-box;
+	/* Stretch every item to the menu width — a button's own width:100% can
+	   lose to core button resets, cross-axis stretch cannot. */
+	display: flex; flex-direction: column; align-items: stretch;
+	width: var(--mmc-menu-w); max-width: calc(100vw - var(--mmc-space-2));
+	background: var(--mmc-bg-card); border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-md); box-shadow: var(--mmc-shadow-lg);
+	padding: var(--mmc-space-1); z-index: 2000;
+	/* Long menus (Insert = 18 rows) must never overflow the viewport —
+	   cap + scroll instead of spilling past the bottom edge. */
+	max-height: min(72dvh, calc(100dvh - var(--mmc-overlay-top, 50px) - var(--mmc-space-2)));
+	overflow-y: auto; overscroll-behavior: contain;
+}
+.mmc-menu-pop__group {
+	margin: var(--mmc-space-2) var(--mmc-space-3) var(--mmc-space-1);
+	font-size: var(--mmc-fs-xs); font-weight: 700; letter-spacing: .04em;
+	text-transform: uppercase; color: var(--mmc-muted);
+}
+.mmc-menu-pop__item {
+	box-sizing: border-box;
+	display: block; width: 100%; align-self: stretch; text-align: left;
+	border: 0; background: transparent; color: inherit;
+	padding: var(--mmc-space-2) var(--mmc-space-3);
+	font-size: var(--mmc-fs-sm); border-radius: var(--mmc-radius-sm);
+	cursor: pointer; min-height: 32px;
+}
+.mmc-menu-pop__item:hover, .mmc-menu-pop__item:focus-visible { background: var(--mmc-bg-hover); }
+.mmc-menu-pop__item--danger { color: var(--mmc-danger-ink); }
+.mmc-menu-pop__item--danger:hover { background: var(--mmc-danger-fill); color: var(--mmc-danger-on-fill); }
+/* margin:0 load-bearing — core button margins (3px) otherwise add 6px
+   of dead pitch between rows (measured: 34px items on a 40px pitch).
+   Element+class scope load-bearing too: core's
+   `button:not(.button-vue,[class^=vs__])` is (0,1,1) and beats the
+   single-class rules above on min-height/padding/margin, so the 44px
+   target + authored padding must be re-declared at (0,2,1). Menus mount
+   on <body>, outside #content, so the unscoped core rule is the rival. */
+.mmc-menu-pop button.mmc-menu-pop__item {
+	display: flex; align-items: center; gap: var(--mmc-space-2);
+	min-height: 44px; margin: 0; padding: var(--mmc-space-2) var(--mmc-space-3);
+}
+.mmc-menu-pop__item .mmc-icon { flex: 0 0 auto; }
+/* Icon-less items (empty slot) keep the same label column as icon items. */
+.mmc-menu-pop__icon-slot { flex: 0 0 auto; width: var(--mmc-icon-sm); height: var(--mmc-icon-sm); }
+.mmc-menu-pop__label { flex: 1 1 auto; min-width: 0; text-align: left; }
+.mmc-menu-pop__hint { flex: 0 0 auto; color: var(--mmc-muted); font-size: var(--mmc-fs-xs); }
+.mmc-menu-pop__item[aria-disabled='true'] { opacity: .55; cursor: default; }
+.mmc-menu-pop__sep-rule { border: 0; border-top: 1px solid var(--mmc-border); margin: var(--mmc-space-1) 0; }
+.mmc-icon { width: var(--mmc-icon-md); height: var(--mmc-icon-md); vertical-align: middle; }
+.mmc-icon--sm { width: var(--mmc-icon-sm); height: var(--mmc-icon-sm); }
+.mmc-icon--lg { width: var(--mmc-icon-lg); height: var(--mmc-icon-lg); }
+
+/* block editor — CS-01: canvas width = content column width. The shell
+   (#app-content-wrapper.mmc-shell) is already max-width:none, so the editor
+   must not re-cap itself to the pre-canvas linear column (780px): on wide
+   viewports that stranded title/toolbar/canvas in a narrow centred island
+   under a full-width header. Triage/upcoming keep their centred column —
+   they are focused single-card flows, not a canvas. */
+.mmc-ed {
+	display: flex; flex-direction: column; gap: var(--mmc-space-5);
+	padding-bottom: var(--mmc-space-7);
+}
+.mmc-ed__title {
+	width: 100%; box-sizing: border-box;
+	border: 0; background: transparent; color: inherit;
+	font-size: var(--mmc-fs-2xl); font-weight: 700; line-height: var(--mmc-line-tight);
+	padding: var(--mmc-space-2) var(--mmc-space-1);
+	border-bottom: 1px solid transparent;
+}
+.mmc-ed__title:hover { border-bottom-color: var(--mmc-border); }
+.mmc-ed__title:focus-visible { border-bottom-color: var(--mmc-focus); outline: none; }
+/* Core + form-controls input repaints (border, min-height 44px, margin
+   3px, padding 0 12px, white fill) turn the title into a boxed form field
+   (measured live: border-top 1px, height 44px, white bg despite earlier
+   (1,1,0) and (2,2,1) pins). The winning rival is the pack's
+   `:is(#content.app-memocheck #app-content, …) input[type="text"]:not(…)`
+   at (2,3,1) — the attribute selector is the tiebreaker point. Match it
+   exactly ([type="text"] included) and win on sheet order (app.css loads
+   after the pack). Reset min-height too (height:auto alone leaves the
+   44px floor in place, padding the heading into a fake field). */
+#content.app-memocheck #app-content.mmc-app input[type="text"].mmc-ed__title {
+	margin: 0; height: auto; min-height: 0;
+	/* Longhands, not `border: 0` shorthand: measured computed
+	   border-bottom-style stayed `none` (width collapsed to 0) with the
+	   shorthand form despite the later border-bottom declaration. */
+	border-top: 0; border-right: 0; border-left: 0; border-bottom: 1px solid transparent;
+	background: transparent; padding: var(--mmc-space-2) var(--mmc-space-1);
+}
+#content.app-memocheck #app-content.mmc-app input[type="text"].mmc-ed__title#mmc-ed-title:focus-visible {
+	border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: var(--mmc-focus);
+}
+/* Dialogs mount on <body> (outside #app-content), so the pack's two-ID
+   .mmc-btn padding rule never reaches them and footer buttons measured
+   36px tall (measured live) — below the app's 44px target everywhere
+   else. Pin the target + zero core margins in dialog scope. */
+.mmc-dialog .mmc-btn { min-height: 44px; margin: 0; }
+.mmc-ed__blocks { display: flex; flex-direction: column; padding: var(--mmc-space-2) 0; }
+/* WB-02: grid with one fixed marker column — checkbox, caret, bullet and
+   number glyphs all live in column 1, so every kind's text starts in
+   column 2 at the same x for a given indent level. */
+.mmc-block {
+	position: relative; display: grid; align-items: flex-start;
+	grid-template-columns: var(--mmc-marker-col) minmax(0, 1fr);
+	column-gap: var(--mmc-space-1);
+	border-radius: var(--mmc-radius-md);
+	padding: 0 var(--mmc-space-5) 0 var(--mmc-space-5);
+}
+.mmc-block__box, .mmc-block__caret { grid-column: 1; justify-self: center; }
+.mmc-block__ed { grid-column: 2; position: relative; }
+.mmc-block:hover { background: var(--mmc-bg-hover); }
+.mmc-block__grip {
+	/* WB-02: grip tracks the indent instead of pinning to the far-left edge.
+	   --mmc-ind is a JS-set runtime hook (block indent, workspace.js). */
+	position: absolute; left: calc(2px + var(--mmc-ind, 0) * var(--mmc-space-6)); top: 4px;
+	width: 20px; min-height: 20px; padding: 0;
+	border: 0; background: transparent; color: var(--mmc-muted);
+	cursor: grab; font-size: 9px; letter-spacing: -1px; line-height: 1;
+	border-radius: var(--mmc-radius-sm); opacity: 0;
+}
+.mmc-block:hover .mmc-block__grip, .mmc-block__grip:focus-visible { opacity: 1; }
+.mmc-block__grip:hover { background: var(--mmc-bg-hover); color: inherit; }
+/* Core button resets (button:not(...) padding/width/min-height, (0,1,1))
+   beat the single-class declarations above, inflating the grip to
+   39x35px and the caret to 35x39px (measured) — off-centre in the 28px
+   marker column. Pin at ID scope like the editable strip above. */
+#mmc-workspace .mmc-block__grip { width: 20px; min-height: 20px; padding: 0; margin: 0; }
+#mmc-workspace .mmc-block__caret { width: 24px; min-height: 24px; padding: 0; margin: 0; }
+/* NC core paints a form-control border+fill on div[contenteditable] via
+   `#content[class*="app-"] *` and `div[contenteditable="true"]` — id-level
+   specificity needed to strip it; blocks are ink on canvas, not fields.
+   Width/margin MUST be pinned too: core's inputs.css sets
+   `div[contenteditable=true]{width:130px; margin:3px}` and without an
+   explicit counter every editable on every canvas rendered in a 130px
+   column (measured live: grid track 472px, editable 130px). */
+#mmc-workspace .mmc-block__ed {
+	flex: 1 1 auto; width: auto; min-width: 0; min-height: 26px; margin: 0;
+	outline: none; overflow-wrap: break-word;
+	border: none; background: transparent; box-shadow: none;
+	border-radius: 0;
+	font-size: var(--mmc-fs-md); line-height: var(--mmc-line-base);
+	padding: 2px 0;
+}
+.mmc-block__ed:empty::before {
+	content: 'Type here…'; color: var(--mmc-muted); pointer-events: none;
+}
+/* ID-scoped like the base rule above: a plain class loses font-size to
+   `#mmc-workspace .mmc-block__ed` (1,1,0), so headings silently rendered
+   at body size (measured: heading1 computed 14.5px). */
+#mmc-workspace .mmc-block__ed--heading1 { font-size: var(--mmc-fs-xl); font-weight: 700; }
+#mmc-workspace .mmc-block__ed--heading2 { font-size: var(--mmc-fs-lg); font-weight: 700; }
+#mmc-workspace .mmc-block__ed--heading3 { font-size: var(--mmc-fs-md); font-weight: 700; }
+/* WB-02: bullet/number glyphs render in the marker column (absolute,
+   pulled back over column 1) instead of inline, so text never shifts. */
+.mmc-block__ed--bulletItem::before {
+	content: '•'; color: var(--mmc-muted);
+	position: absolute; inset-inline-start: calc(-1 * (var(--mmc-marker-col) + var(--mmc-space-1)));
+	width: var(--mmc-marker-col); text-align: center;
+}
+.mmc-obj__body { counter-reset: mmc-ordered; }
+.mmc-block__ed--orderedItem::before {
+	content: counter(mmc-ordered) '.'; color: var(--mmc-muted);
+	position: absolute; inset-inline-start: calc(-1 * (var(--mmc-marker-col) + var(--mmc-space-1)));
+	width: var(--mmc-marker-col); text-align: center;
+	counter-increment: mmc-ordered;
+}
+.mmc-block__box {
+	flex: 0 0 auto; width: 16px; height: 16px; margin: 6px 0 0;
+}
+/* Alignment pass: NC core zeroes input margins, silently deleting the
+   margin above — the checkbox centre landed ~6px above its text line's
+   centre. Pin at the form-controls checkbox rule's own scope (and one
+   class more) so the box centres on the first line of its text. Value =
+   ed padding-top (2px) + line-height/2 (10.9px) − box height/2 (~9.4px)
+   = 3.5px (the editable's own core 3px margin is pinned to 0 above, so
+   the old 6px value would now overshoot by ~3px). */
+#content.app-memocheck #app-content.mmc-app input[type="checkbox"].mmc-block__box { margin-top: 3.5px; }
+.mmc-block--check .mmc-block__box:checked + .mmc-block__ed {
+	color: var(--mmc-muted); text-decoration: line-through;
+}
+.mmc-block--chip {
+	display: flex;
+	align-items: center; min-height: 44px;
+	background: var(--mmc-bg-soft); border: 1px solid var(--mmc-border);
+	margin: 2px 0; padding: var(--mmc-space-1) var(--mmc-space-5);
+}
+.mmc-block__chip-label { font-size: var(--mmc-fs-sm); color: var(--mmc-muted); }
+.mmc-ed__add { margin: var(--mmc-space-2) var(--mmc-space-5) 0; }
+.mmc-ed__backlinks ul { margin: 0; }
+.mmc-ed .mmc-list-head { margin-top: var(--mmc-space-5); }
+@media (prefers-reduced-motion: no-preference) {
+	.mmc-tree__btn, .mmc-block__grip { transition: opacity 120ms ease; }
+}
+
+/* format toolbar / slash menu / drag state / inline links */
+.mmc-block.is-dragging { opacity: 0.5; }
+.mmc-block__grip { cursor: grab; touch-action: none; }
+.mmc-block__ed a.mmc-wikilink { color: var(--mmc-primary); text-decoration: underline; text-underline-offset: 2px; }
+#mmc-workspace .mmc-block__ed code {
+	background: var(--mmc-bg-soft); border-radius: var(--mmc-radius-sm);
+	padding: 0 var(--mmc-space-1); font-family: var(--mmc-mono);
+}
+.mmc-fmtbar {
+	position: fixed; z-index: 2100; display: none; align-items: center; gap: 2px;
+	padding: var(--mmc-space-1); background: var(--mmc-bg-card);
+	border: 1px solid var(--mmc-border); border-radius: var(--mmc-radius-md);
+	box-shadow: var(--mmc-shadow-md);
+}
+.mmc-fmtbar__btn {
+	min-width: 32px; min-height: 32px; padding: 0 var(--mmc-space-1);
+	border: 0; border-radius: var(--mmc-radius-sm); background: transparent;
+	color: inherit; cursor: pointer; font-size: var(--mmc-fs-sm);
+}
+/* Core button margin/padding (3px / calc) otherwise offsets every format
+   button inside the bar — pin the authored box at (0,2,1) so core's
+   button:not(...) (0,1,1) cannot re-pad or re-margin the buttons. */
+.mmc-fmtbar button.mmc-fmtbar__btn { padding: 0 var(--mmc-space-1); margin: 0; min-height: 32px; }
+.mmc-fmtbar__btn:hover { background: var(--mmc-bg-hover); }
+.mmc-fmtbar__btn:focus-visible { outline: 2px solid var(--mmc-focus); outline-offset: 1px; }
+.mmc-slash {
+	box-sizing: border-box;
+	display: flex; flex-direction: column; align-items: stretch;
+	position: fixed; z-index: 2100; width: var(--mmc-menu-w); max-width: calc(100vw - var(--mmc-space-2)); max-height: 280px;
+	overflow: auto; padding: var(--mmc-space-1);
+	background: var(--mmc-bg-card); border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-md); box-shadow: var(--mmc-shadow-lg);
+}
+.mmc-slash__item {
+	box-sizing: border-box;
+	display: flex; flex: 0 0 auto; width: 100%; align-self: stretch; align-items: center; justify-content: space-between;
+	gap: var(--mmc-space-2); border: 0; background: transparent; color: inherit; margin: 0;
+	padding: var(--mmc-space-2) var(--mmc-space-3); cursor: pointer;
+	font-size: var(--mmc-fs-sm); border-radius: var(--mmc-radius-sm); text-align: left;
+	min-height: 44px;
+}
+/* Slash mounts on <body> like the action menus — re-declare the target at
+   (0,2,1) so core's button:not(...) (0,1,1) min-height/margin/padding
+   cannot shrink rows to 34px (measured live). */
+.mmc-slash button.mmc-slash__item {
+	min-height: 44px; margin: 0; padding: var(--mmc-space-2) var(--mmc-space-3);
+}
+.mmc-slash__item.is-sel, .mmc-slash__item:hover { background: var(--mmc-bg-hover); }
+.mmc-slash__sub { color: var(--mmc-muted); font-size: var(--mmc-fs-xs); }
+.mmc-slash__empty { padding: var(--mmc-space-2) var(--mmc-space-3); color: var(--mmc-muted); font-size: var(--mmc-fs-xs); }
+
+/* ED-01..04: indentation, new block kinds, toggle caret, collapse */
+.mmc-block { padding-left: calc(var(--mmc-space-5) + var(--mmc-ind, 0) * var(--mmc-space-6)); }
+/* ID-scoped: the base rule's `padding: 2px 0` / `background: transparent`
+   (1,1,0) otherwise wins and strips the quote indent + callout tint
+   (measured live: quote/callout padding-left computed 0px). */
+#mmc-workspace .mmc-block__ed--quote {
+	border-left: 3px solid var(--mmc-border-strong); padding-left: var(--mmc-space-3);
+	font-style: italic; color: var(--mmc-muted);
+}
+#mmc-workspace .mmc-block__ed--callout {
+	background: color-mix(in srgb, var(--mmc-primary, #0067a8) 8%, transparent);
+	border-radius: var(--mmc-radius-md); padding: var(--mmc-space-2) var(--mmc-space-3);
+}
+.mmc-block__ed--callout::before { content: '💡 '; }
+.mmc-block__caret {
+	flex: 0 0 auto; width: 24px; min-height: 24px; margin-top: 2px; padding: 0;
+	border: 0; background: transparent; color: var(--mmc-muted); cursor: pointer;
+	border-radius: var(--mmc-radius-sm); font-size: var(--mmc-fs-xs); line-height: 1;
+	transform: rotate(90deg);
+}
+.mmc-block__caret.is-collapsed { transform: rotate(0deg); }
+.mmc-block__caret:hover { background: var(--mmc-bg-hover); color: inherit; }
+.mmc-block__caret:focus-visible { outline: 2px solid var(--mmc-focus); outline-offset: 1px; }
+.mmc-block.is-collapsed-hidden { display: none; }
+.mmc-block[data-indent="1"] .mmc-block__ed--bulletItem::before { content: '◦ '; }
+.mmc-block[data-indent="2"] .mmc-block__ed--bulletItem::before,
+.mmc-block[data-indent="3"] .mmc-block__ed--bulletItem::before,
+.mmc-block[data-indent="4"] .mmc-block__ed--bulletItem::before,
+.mmc-block[data-indent="5"] .mmc-block__ed--bulletItem::before,
+.mmc-block[data-indent="6"] .mmc-block__ed--bulletItem::before,
+.mmc-block[data-indent="7"] .mmc-block__ed--bulletItem::before,
+.mmc-block[data-indent="8"] .mmc-block__ed--bulletItem::before { content: '▪ '; }
+
+/* ED-03: embedded objects */
+.mmc-embed { align-items: flex-start; }
+.mmc-embed__img {
+	display: block; max-width: 100%; max-height: 480px;
+	border-radius: var(--mmc-radius-md); border: 1px solid var(--mmc-border);
+}
+/* Embed content must land in the CONTENT column (2), not the 28px marker
+   column: the row grip is absolutely positioned (out of flow), so an
+   unplaced <img> auto-places into column 1 and renders postage-stamp
+   sized — the second half of the "images don't show" report. */
+.mmc-embed__img, .mmc-embed__body, .mmc-embed__file, .mmc-embed__retry,
+.mmc-embed .mmc-block__chip-label { grid-column: 2; }
+/* Canvas frames have a definite box and no marker column (the frame grip
+   owns that chrome): single full-width column, image fits INSIDE the box
+   at natural aspect (legacy 320x240 frames holding portrait photos used
+   to overflow/clip). Auto width/height + both maxes preserve aspect. */
+.mmc-obj__body > .mmc-embed {
+	height: 100%; padding: 0;
+	grid-template-columns: minmax(0, 1fr);
+}
+.mmc-obj__body > .mmc-embed > * { grid-column: 1; }
+.mmc-obj__body .mmc-embed__img { width: auto; height: auto; max-height: 100%; }
+.mmc-embed__retry { align-self: flex-start; }
+.mmc-embed__body { display: flex; flex-direction: column; gap: var(--mmc-space-1); flex: 1; min-width: 0; }
+.mmc-embed__name { font-size: var(--mmc-fs-sm); }
+.mmc-embed__audio { width: 100%; max-width: 420px; }
+.mmc-embed__file {
+	display: inline-flex; align-items: center; gap: var(--mmc-space-2); min-width: 0;
+	padding: var(--mmc-space-2) var(--mmc-space-3); text-decoration: none; color: inherit;
+	background: var(--mmc-bg-soft); border: 1px solid var(--mmc-border); border-radius: var(--mmc-radius-md);
+}
+.mmc-embed__file:hover { background: var(--mmc-bg-hover); }
+.mmc-embed__file[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
+/* Fixed icon slot + single-line name/size: without these the name wraps
+   mid-token across lines and "430 KB" breaks between number and unit
+   (the reported screenshot defect, measured live). The full name stays
+   available via the title tooltip set in embeds.js. */
+.mmc-embed__file-icon { flex: 0 0 28px; width: 28px; text-align: center; font-size: var(--mmc-fs-lg); }
+.mmc-embed__file .mmc-embed__name {
+	flex: 1 1 auto; min-width: 0; overflow: hidden;
+	text-overflow: ellipsis; white-space: nowrap;
+}
+.mmc-embed__file .mmc-embed__meta { flex: 0 0 auto; white-space: nowrap; }
+.mmc-embed--broken { align-items: center; }
+
+/* BV-01: board view */
+.mmc-view-toggle { display: inline-flex; gap: var(--mmc-space-1); }
+.mmc-view-toggle .is-active { font-weight: 700; }
+.mmc-board {
+	display: flex; gap: var(--mmc-space-3); align-items: flex-start;
+	overflow-x: auto; padding: var(--mmc-space-2) 0;
+}
+.mmc-board__col {
+	flex: 1 1 0; min-width: 220px;
+	background: var(--mmc-bg-soft); border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-md); padding: var(--mmc-space-2);
+}
+.mmc-board__col.is-drop-target { outline: 2px dashed var(--mmc-primary, var(--mmc-focus)); outline-offset: -2px; }
+.mmc-board__col-head {
+	display: flex; justify-content: space-between; align-items: center;
+	padding: var(--mmc-space-1) var(--mmc-space-2); margin-bottom: var(--mmc-space-2);
+}
+.mmc-board__col-title { font-weight: 700; font-size: var(--mmc-fs-sm); }
+.mmc-board__count {
+	font-size: var(--mmc-fs-xs); color: var(--mmc-muted);
+	background: var(--mmc-bg-card); border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-pill, 999px); padding: 0 var(--mmc-space-2); min-width: 20px; text-align: center;
+}
+.mmc-board__cards { display: flex; flex-direction: column; gap: var(--mmc-space-2); min-height: 48px; }
+.mmc-board__card {
+	background: var(--mmc-bg-card); border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-md); padding: var(--mmc-space-2) var(--mmc-space-3);
+	cursor: pointer;
+}
+.mmc-board__card:hover { border-color: var(--mmc-border-strong); }
+.mmc-board__card:focus-visible { outline: 2px solid var(--mmc-focus); outline-offset: 1px; }
+.mmc-board__card.is-dragging { opacity: 0.5; }
+.mmc-board__card-title { display: block; font-size: var(--mmc-fs-sm); font-weight: 600; }
+.mmc-board__card-meta { display: flex; flex-wrap: wrap; gap: var(--mmc-space-1); margin-top: var(--mmc-space-1); font-size: var(--mmc-fs-xs); }
+@media (max-width: 767.98px) {
+	.mmc-board { flex-direction: column; overflow-x: visible; }
+	.mmc-board__col { width: 100%; min-width: 0; }
+}
+
+/* --- table embed: grid render + cell editing --- */
+.mmc-embed--table { display: block; }
+.mmc-table {
+	border-collapse: collapse; width: 100%; margin-top: var(--mmc-space-1);
+	font-size: var(--mmc-fs-sm);
+}
+.mmc-table__td {
+	border: 1px solid var(--mmc-border);
+	padding: 0; vertical-align: top; min-width: 80px;
+}
+.mmc-table__row--head .mmc-table__td { background: var(--mmc-bg-card); }
+.mmc-table__cell {
+	padding: var(--mmc-space-1) var(--mmc-space-2);
+	min-height: 28px; outline: none; white-space: pre-wrap; word-break: break-word;
+}
+/* Cells are contenteditable divs: core pins them to width:130px +
+   margin:3px + padding:12px + 2px border (inputs.css `div[contenteditable]`
+   rules, (0,1,1)) — without this pin every cell rendered as a pill-shaped
+   mini input floating inside its table cell (measured live). */
+#mmc-workspace .mmc-table__cell {
+	width: auto; margin: 0; height: auto; border: 0; background: transparent;
+	padding: var(--mmc-space-1) var(--mmc-space-2);
+}
+.mmc-table__row--head .mmc-table__cell { font-weight: 700; }
+.mmc-table__cell:focus-visible { outline: 2px solid var(--mmc-focus); outline-offset: -2px; }
+.mmc-table__cell:empty::before {
+	content: attr(data-ph); color: var(--mmc-muted); pointer-events: none;
+}
+@media (max-width: 480px) {
+	.mmc-embed--table { overflow-x: auto; }
+	/* Embed (editor) tables only: data tables (map) use --cards collapse and
+	   must never be forced wider than the viewport. */
+	.mmc-embed--table .mmc-table { min-width: 480px; }
+}
+
+/* --- undo/redo toolbar + conflict tray (FM-04 / FM-07) --- */
+.mmc-ed__tools {
+	display: flex; gap: var(--mmc-space-1); justify-content: flex-end;
+	padding: 0 var(--mmc-space-1) var(--mmc-space-1);
+}
+.mmc-ed__tool { min-height: 32px; font-size: var(--mmc-fs-sm); }
+.mmc-ed__tray:empty { display: none; }
+.mmc-conflict { margin: var(--mmc-space-2) 0; border-color: var(--mmc-border-strong); }
+.mmc-conflict__list { margin: 0; padding: 0 var(--mmc-space-4) var(--mmc-space-3); list-style: none; }
+.mmc-conflict__item {
+	display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+	gap: var(--mmc-space-2); padding: var(--mmc-space-2) 0;
+	border-top: 1px solid var(--mmc-border);
+}
+.mmc-conflict__item:first-child { border-top: 0; }
+.mmc-conflict__label { font-size: var(--mmc-fs-sm); color: var(--mmc-muted); }
+.mmc-conflict__actions { display: flex; flex-wrap: wrap; gap: var(--mmc-space-1); }
+.mmc-conflict__btn { min-height: 44px; }
+
+/* --- inbox triage (DD-02) --- */
+.mmc-nav__count {
+	grid-column: 3; align-self: center; min-width: 20px; padding: 0 var(--mmc-space-1);
+	font-size: var(--mmc-fs-xs); text-align: center;
+	background: var(--mmc-bg-soft); border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-pill, 999px); color: var(--mmc-muted);
+}
+.mmc-triage { padding-bottom: var(--mmc-space-7); }
+.mmc-triage__progress { font-size: var(--mmc-fs-sm); }
+.mmc-triage__preview { padding: 0 var(--mmc-space-4) var(--mmc-space-3); }
+.mmc-triage__text {
+	margin: 0; white-space: pre-wrap; word-break: break-word;
+	font: inherit; font-size: var(--mmc-fs-sm); max-height: 320px; overflow: auto;
+}
+.mmc-triage__actions {
+	display: flex; flex-wrap: wrap; gap: var(--mmc-space-2); margin-top: var(--mmc-space-3);
+}
+.mmc-triage__actions .mmc-btn { min-height: 44px; }
+
+/* --- tag chips editor (DD-02) --- */
+.mmc-chips { display: flex; flex-direction: column; gap: var(--mmc-space-2); }
+.mmc-chips__list { display: flex; flex-wrap: wrap; gap: var(--mmc-space-1); }
+.mmc-chips__list:empty { display: none; }
+.mmc-chip {
+	display: inline-flex; align-items: center; gap: var(--mmc-space-1);
+	padding: 2px var(--mmc-space-2); min-height: 28px;
+	background: var(--mmc-bg-soft); border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-pill, 999px); font-size: var(--mmc-fs-sm);
+}
+.mmc-chip__x {
+	border: 0; background: transparent; color: var(--mmc-muted); cursor: pointer;
+	padding: 0 var(--mmc-space-1); min-height: 24px; font-size: var(--mmc-fs-md); line-height: 1;
+}
+.mmc-chip__x:hover { color: inherit; }
+.mmc-chip__x:focus-visible { outline: 2px solid var(--mmc-focus); border-radius: var(--mmc-radius-sm); }
+
+/* --- Upcoming lanes (DD-03) --- */
+.mmc-upcoming { padding-bottom: var(--mmc-space-7); }
+.mmc-upcoming__lane { margin-top: var(--mmc-space-4); }
+.mmc-upcoming__lane-title {
+	font-size: var(--mmc-fs-md); margin: 0 0 var(--mmc-space-2);
+	color: var(--mmc-text);
+}
+.mmc-upcoming__lane--overdue .mmc-upcoming__lane-title { color: var(--color-element-error, var(--mmc-text)); }
+.mmc-upcoming__lane--overdue .mmc-list-link {
+	border-left: 3px solid var(--color-element-error);
+	background: var(--mmc-danger-fill);
+}
+/* Text on the danger fill must use the paired on-fill token (pack pattern),
+   never the default ink/muted colors — those fail contrast on the fill. */
+#app-content.mmc-app .mmc-upcoming__lane--overdue .mmc-list-link,
+#app-content.mmc-app .mmc-upcoming__lane--overdue .mmc-muted {
+	color: var(--mmc-danger-on-fill);
+}
+.mmc-upcoming__cards { display: flex; flex-direction: column; gap: var(--mmc-space-2); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) {
+	.mmc-upcoming__cards { display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1280px) {
+	.mmc-upcoming__cards { grid-template-columns: 1fr 1fr 1fr; }
+}
+@media (min-width: 1920px) {
+	.mmc-upcoming__cards { grid-template-columns: 1fr 1fr 1fr 1fr; }
+}
+
+/* --- Unlinked mentions (DD-05) --- */
+.mmc-mentions__list { margin: var(--mmc-space-1) 0 0; padding: 0; list-style: none; }
+.mmc-mentions__item {
+	display: flex; align-items: center; gap: var(--mmc-space-2);
+	padding: var(--mmc-space-1) 0;
+}
+.mmc-mentions__item .mmc-list-link { flex: 1; min-width: 0; }
+.mmc-mentions__dismiss { min-width: var(--mmc-touch, 44px); }
+
+/* ---------------- positioned canvas (CS-01..CS-11) ---------------- */
+
+.mmc-ed__canvas {
+	position: relative;
+	min-height: 480px;
+	/* A bordered card surface makes the (blank) canvas read as a page, not
+	   as empty shell background — without it a full-width canvas is an
+	   invisible white void. background-color only: ruled/grid modifiers
+	   layer background-image above it. */
+	border: 1px solid var(--mmc-border);
+	background: var(--mmc-bg-card);
+	border-radius: var(--mmc-radius-md);
+	padding: 0;
+	touch-action: pan-y;
+	overflow: hidden; /* frames are display-clamped; backstop for no-hscroll */
+}
+.mmc-ed__canvas[data-tool="pen"],
+.mmc-ed__canvas[data-tool="highlighter"],
+.mmc-ed__canvas[data-tool="eraser"],
+.mmc-ed__canvas[data-tool^="shape:"] { cursor: crosshair; }
+
+.mmc-ed__canvas--ruled {
+	background-image: repeating-linear-gradient(
+		to bottom,
+		transparent 0,
+		transparent calc(var(--mmc-space-6) - 1px),
+		color-mix(in srgb, var(--color-main-text) 10%, transparent) calc(var(--mmc-space-6) - 1px),
+		color-mix(in srgb, var(--color-main-text) 10%, transparent) var(--mmc-space-6)
+	);
+}
+.mmc-ed__canvas--grid {
+	background-image:
+		repeating-linear-gradient(
+			to right,
+			transparent 0,
+			transparent calc(var(--mmc-space-6) - 1px),
+			color-mix(in srgb, var(--color-main-text) 8%, transparent) calc(var(--mmc-space-6) - 1px),
+			color-mix(in srgb, var(--color-main-text) 8%, transparent) var(--mmc-space-6)
+		),
+		repeating-linear-gradient(
+			to bottom,
+			transparent 0,
+			transparent calc(var(--mmc-space-6) - 1px),
+			color-mix(in srgb, var(--color-main-text) 8%, transparent) calc(var(--mmc-space-6) - 1px),
+			color-mix(in srgb, var(--color-main-text) 8%, transparent) var(--mmc-space-6)
+		);
+}
+
+/* --- object frames --- */
+.mmc-obj {
+	position: absolute;
+	border-radius: var(--mmc-radius-md);
+}
+.mmc-obj__body { height: 100%; }
+.mmc-obj--text .mmc-obj__body,
+.mmc-obj--checklist .mmc-obj__body,
+.mmc-obj--table .mmc-obj__body {
+	/* WB-01: reserved top strip for the move grip (top 4px + 28px tall +
+	   4px gap) — the first line of text can never sit under the grip. */
+	padding: calc(var(--mmc-space-1) + 28px + var(--mmc-space-1)) var(--mmc-space-1) var(--mmc-space-2);
+}
+.mmc-obj--ink { pointer-events: none; }
+.mmc-obj--ink .mmc-obj__body { height: 100%; }
+.mmc-ink { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mmc-ink__hl { mix-blend-mode: multiply; }
+.mmc-shape { display: block; width: 100%; height: 100%; }
+
+.mmc-obj:not(.mmc-obj--ink):hover {
+	outline: 1px dashed var(--mmc-border-strong);
+	outline-offset: 2px;
+}
+.mmc-obj.is-selected {
+	outline: 2px solid var(--color-primary-element);
+	outline-offset: 2px;
+}
+.mmc-obj:focus-visible {
+	outline: 2px solid var(--color-primary-element);
+	outline-offset: 2px;
+}
+.mmc-obj.is-dragging {
+	opacity: 0.85;
+	box-shadow: var(--mmc-shadow-md);
+}
+
+/* frame chrome: object menu grip + resize handles */
+.mmc-obj__grip {
+	position: absolute; top: var(--mmc-space-1); inset-inline-start: var(--mmc-space-1);
+	z-index: 5;
+	display: flex; align-items: center; justify-content: center;
+	min-width: 28px; min-height: 28px; padding: 0 var(--mmc-space-1);
+	border: 0; border-radius: var(--mmc-radius-sm);
+	/* Icon-only grip (owner report 2026-12-11): no fake-button pill —
+	 * the six dots float on the frame; the selection action bar below
+	 * carries the words/menu for discoverability. */
+	background: transparent; color: var(--mmc-muted);
+	cursor: grab; line-height: 1;
+	opacity: 0;
+	touch-action: none;
+}
+.mmc-obj:hover .mmc-obj__grip,
+.mmc-obj.is-selected .mmc-obj__grip,
+.mmc-obj__grip:focus-visible { opacity: 1; }
+#app-content .mmc-obj__grip { background: transparent; }
+#app-content .mmc-obj__grip:hover { background: var(--mmc-bg-hover); color: var(--color-main-text); }
+.mmc-obj__grip:active { cursor: grabbing; }
+.mmc-obj__grip:focus-visible { outline: 2px solid var(--color-primary-element); }
+
+.mmc-obj__rz {
+	position: absolute; z-index: 5;
+	/* NC core button styles impose a min-width/margin that would shift
+	   the square off the outline — pin the box to its declared size. */
+	min-width: 0; margin: 0; box-sizing: border-box;
+	border: 0; padding: 0; background: transparent;
+	display: none;
+}
+.mmc-obj.is-selected .mmc-obj__rz {
+	display: flex; align-items: center; justify-content: center;
+}
+/* NC #app-content button margin is ID-scoped and outranks the class
+   reset above, shifting every square 3px off the outline. */
+#app-content .mmc-obj__rz { margin: 0; background: transparent; }
+/* Figma/Miro convention (2026-12-11 icon audit): every resize handle is
+   the SAME small square, centered ON the selection outline at an edge
+   midpoint or the SE corner, with a 44px invisible hit area. No pills,
+   no floating circle — one shape, one verb, cursor says the axis. */
+/* NC core button rules are ID-scoped (#app-content button min-width) and
+   would outrank plain classes — these widths need the ID prefix to hold. */
+#app-content .mmc-obj__rz--e {
+	inset-inline-end: -22px; top: 50%; transform: translateY(-50%);
+	width: var(--mmc-touch); min-width: var(--mmc-touch);
+	height: var(--mmc-touch); min-height: var(--mmc-touch); cursor: ew-resize;
+}
+#app-content .mmc-obj__rz--s {
+	bottom: -22px; left: 50%; transform: translateX(-50%);
+	width: var(--mmc-touch); min-width: var(--mmc-touch);
+	height: var(--mmc-touch); min-height: var(--mmc-touch); cursor: ns-resize;
+}
+#app-content .mmc-obj__rz--se {
+	inset-inline-end: -22px; bottom: -22px;
+	width: var(--mmc-touch); min-width: var(--mmc-touch);
+	height: var(--mmc-touch); min-height: var(--mmc-touch); cursor: nwse-resize;
+}
+.mmc-obj__rz::after {
+	content: ''; display: block; flex: 0 0 auto;
+	width: 12px; height: 12px;
+	/* Solid grab square (owner report 2026-12-11): the hollow outline
+	 * read as a checkbox inside NC's pale button repaint; a filled
+	 * square on the outline reads as a handle. The ID-scoped
+	 * transparent background above keeps the 44px hit hunt invisible. */
+	background: var(--color-primary-element);
+	border: 2px solid var(--mmc-bg-card);
+	border-radius: var(--mmc-radius-sm);
+	box-shadow: var(--mmc-shadow-sm);
+}
+.mmc-obj__rz:focus-visible { outline: 2px solid var(--color-primary-element); outline-offset: 2px; }
+
+/* WB-08 multi-selection: dashed outer ring distinct from the solid
+   single-selection outline (never colour alone — shape differs too). */
+.mmc-obj.is-multi-selected {
+	outline: 2px dashed var(--color-primary-element);
+	outline-offset: 4px;
+}
+
+/* WB-08 marquee rubber band over the canvas background. */
+.mmc-marquee {
+	position: absolute; z-index: 9500; pointer-events: none;
+	border: 1px solid var(--color-primary-element);
+	background: color-mix(in srgb, var(--color-primary-element) 14%, transparent);
+}
+
+/* WB-06 frames (Miro-style titled containers): dashed border + tinted
+   ground, title head with dot + name (colour never the only signal). */
+.mmc-obj--frame {
+	border: 1.5px dashed var(--mmc-border-strong);
+	background: color-mix(in srgb, var(--color-primary-element) 5%, transparent);
+}
+.mmc-frame-color--none { --mmc-frame-color: transparent; }
+.mmc-frame-color--red { --mmc-frame-color: var(--color-element-error); }
+.mmc-frame-color--orange { --mmc-frame-color: color-mix(in srgb, var(--color-element-warning) 55%, var(--color-element-error)); }
+.mmc-frame-color--yellow { --mmc-frame-color: var(--color-element-warning); }
+.mmc-frame-color--green { --mmc-frame-color: var(--color-element-success); }
+.mmc-frame-color--blue { --mmc-frame-color: var(--color-primary-element); }
+.mmc-frame-color--purple { --mmc-frame-color: color-mix(in srgb, var(--color-primary-element) 55%, var(--color-element-error)); }
+.mmc-frame-color--pink { --mmc-frame-color: color-mix(in srgb, var(--color-element-error) 55%, var(--color-main-background)); }
+.mmc-frame-color--gray { --mmc-frame-color: var(--color-text-maxcontrast, var(--mmc-muted)); }
+.mmc-frame__head {
+	display: flex; align-items: center; gap: var(--mmc-space-2);
+	/* Reserve the grip strip (WB-01) so the dot/title never sit under it. */
+	padding: var(--mmc-space-1) var(--mmc-space-2);
+	padding-inline-start: calc(28px + var(--mmc-space-2) + var(--mmc-space-1));
+	font-weight: 600; color: var(--color-main-text);
+	pointer-events: none;
+}
+.mmc-frame__dot {
+	flex: 0 0 auto; width: 10px; height: 10px; border-radius: var(--mmc-radius-pill);
+	background: var(--mmc-frame-color, var(--color-primary-element));
+	border: 1px solid var(--mmc-border-strong);
+}
+.mmc-frame-color--none .mmc-frame__dot { background: var(--mmc-bg-soft); }
+.mmc-frame__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* WB-07 attached connectors: the frame is transparent to pointers except
+   its grip, so lines never block the objects they join. */
+.mmc-obj--connector { pointer-events: none; }
+.mmc-obj--connector .mmc-obj__grip { pointer-events: auto; }
+.mmc-connector { display: block; width: 100%; height: 100%; overflow: visible; }
+.mmc-connector__orphan { color: var(--mmc-muted); font-size: var(--mmc-fs-sm); }
+.mmc-conn-preview { position: absolute; inset: 0; z-index: 9400; pointer-events: none; }
+.mmc-conn-preview__svg { width: 100%; height: 100%; display: block; }
+
+/* WB-07 connector port: 44px hit target centered on the LEFT edge
+   midpoint (standard connection point), shown when the object is
+   selected. The right edge belongs to the resize squares — the port
+   used to stack on top of the east handle (2026-12-11 audit). */
+#app-content .mmc-obj__conn {
+	position: absolute; z-index: 6;
+	inset-inline-start: -22px; top: 50%; transform: translateY(-50%);
+	width: var(--mmc-touch); min-width: var(--mmc-touch); height: var(--mmc-touch);
+	min-height: var(--mmc-touch); padding: 0; margin: 0;
+	border: 0; border-radius: var(--mmc-radius-pill);
+	background: transparent; display: none; cursor: crosshair;
+	box-sizing: border-box;
+}
+#app-content .mmc-obj.is-selected .mmc-obj__conn { display: block; }
+/* Discoverability (owner report 2026-12-11): the connect port used to
+   exist only after selecting the object, so "add an arrow" had no
+   visible affordance at all. Hovering a frame reveals the same port;
+   it is absolutely positioned outside the frame, so showing it never
+   shifts layout, and keyboard flow is unchanged (tabindex is still
+   promoted only on the primary selection). */
+#app-content .mmc-obj:hover .mmc-obj__conn { display: block; }
+.mmc-obj__conn::after {
+	/* Ringed "+" target (owner report 2026-12-11): a bare dot said
+	 * nothing; a plus in a ring is the universal "connect/add here". */
+	content: '+'; display: block;
+	width: 20px; height: 20px; margin: auto;
+	border-radius: var(--mmc-radius-pill);
+	background: var(--mmc-bg-card);
+	border: 2px solid var(--color-primary-element);
+	color: var(--color-primary-element);
+	font-size: 15px; font-weight: 700; line-height: 16px; text-align: center;
+	box-shadow: var(--mmc-shadow-sm);
+}
+#app-content .mmc-obj__conn:hover::after {
+	background: var(--color-primary-element);
+	color: var(--mmc-bg-card);
+}
+.mmc-obj__conn:focus-visible { outline: 2px solid var(--color-primary-element); outline-offset: 2px; }
+
+/* Selection action bar (owner report 2026-12-11): the selected object
+ * carries its own words ("drag = move · square = resize · dot =
+ * connect") plus working Connect / Object-menu buttons — icon-only
+ * chrome must never be the only explanation. Below the frame so it
+ * never covers the object's own content; centered on the frame. */
+.mmc-obj__actions {
+	position: absolute; z-index: 7;
+	top: calc(100% + var(--mmc-space-2)); left: 50%; transform: translateX(-50%);
+	display: none; align-items: center; justify-content: center; flex-wrap: wrap;
+	gap: var(--mmc-space-1) var(--mmc-space-2);
+	max-width: min(94vw, 620px);
+	padding: var(--mmc-space-1) var(--mmc-space-2);
+	background: var(--mmc-bg-card);
+	border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-lg);
+	box-shadow: var(--mmc-shadow-md);
+	color: var(--mmc-text); font-size: var(--mmc-fs-sm);
+}
+.mmc-obj.is-single-selected .mmc-obj__actions { display: flex; }
+/* Select-mode furniture only: with a draw/shape tool armed the bar
+ * would float over the canvas and its buttons would swallow clicks
+ * meant to draw/insert there (caught by the click-insert leg). */
+#mmc-ed-blocks[data-tool]:not([data-tool="select"]) .mmc-obj__actions { display: none; }
+/* The bar overlays canvas below the frame: only its buttons may catch
+ * pointers — clicks for objects underneath pass through (probe-caught:
+ * a full-width bar over the next block swallowed its clicks). */
+.mmc-obj__actions { pointer-events: none; }
+.mmc-obj__actions-btn { pointer-events: auto; }
+.mmc-obj__actions-hint { white-space: normal; text-align: center; }
+.mmc-obj__actions-btn { min-height: var(--mmc-touch, 44px); }
+
+/* BQ-1 placeholder for object types this client does not render. */
+.mmc-obj__unknown {
+	display: inline-block; padding: var(--mmc-space-2);
+	border: 1.5px dashed var(--mmc-border-strong);
+	border-radius: var(--mmc-radius-sm);
+	color: var(--mmc-muted); font-size: var(--mmc-fs-sm);
+}
+
+/* --- canvas toolbar (CS-04) --- */
+.mmc-canvasbar {
+	position: sticky; top: 0; z-index: 60;
+	display: flex; flex-wrap: wrap; align-items: center;
+	gap: var(--mmc-space-2) var(--mmc-space-3);
+	padding: var(--mmc-space-2) var(--mmc-space-1);
+	background: var(--mmc-bg-card);
+	border-bottom: 1px solid var(--mmc-border);
+}
+.mmc-canvasbar__group {
+	display: flex; align-items: center; gap: var(--mmc-space-1);
+	padding-inline-end: var(--mmc-space-3);
+	border-inline-end: 1px solid var(--mmc-border);
+}
+.mmc-canvasbar__group:last-child { border-inline-end: 0; padding-inline-end: 0; }
+.mmc-canvasbar__btn {
+	display: inline-flex; align-items: center; gap: var(--mmc-space-1);
+	min-height: var(--mmc-touch); padding: 0 var(--mmc-space-2);
+}
+/* Alignment pass: .mmc-btn's base padding (17px, two-ID rule in
+   shell-chrome) beat the rule above on every toolbar button, fattening
+   the bar past one row at 1440px and stranding Undo/Redo on a second
+   line. Pin at the rival's scope plus the element so it always wins. */
+#content.app-memocheck #app-content.mmc-app button.mmc-canvasbar__btn { padding-inline: var(--mmc-space-2); }
+.mmc-canvasbar__glyph { font-size: var(--mmc-fs-md); line-height: 1; }
+.mmc-canvasbar__label { font-size: var(--mmc-fs-sm); }
+.mmc-canvasbar__tool.is-active {
+	background: color-mix(in srgb, var(--color-primary-element) 14%, transparent);
+	color: var(--color-primary-element);
+}
+/* --mmc-swatch is a JS-set runtime hook (canvas.js swatch colour).
+   NC core's button repaint otherwise wins and every swatch renders as
+   the same pale empty square — pin the colour with !important, same
+   pattern as the toast close buttons. */
+.mmc-swatch {
+	width: 32px; height: 32px; padding: 0;
+	border-radius: var(--mmc-radius-md);
+	background: var(--mmc-swatch, transparent);
+	border: 2px solid var(--mmc-border-strong);
+	cursor: pointer;
+}
+.mmc-canvasbar button.mmc-swatch:not(.mmc-swatch--w) {
+	background: var(--mmc-swatch, transparent) !important;
+}
+.mmc-swatch--w {
+	width: auto; min-width: 44px; height: 32px; padding: 0 var(--mmc-space-2);
+	border-radius: var(--mmc-radius-md);
+	background: var(--mmc-bg-card); color: var(--mmc-text);
+	font-size: var(--mmc-fs-xs);
+}
+.mmc-canvasbar button.mmc-swatch--w { background: var(--mmc-bg-card) !important; }
+.mmc-canvasbar__style-label {
+	font-size: var(--mmc-fs-xs); font-weight: 700;
+	letter-spacing: .04em; text-transform: uppercase;
+	color: var(--mmc-muted); margin-inline-end: var(--mmc-space-1);
+}
+.mmc-swatch.is-sel { outline: 2px solid var(--color-primary-element); outline-offset: 1px; }
+.mmc-swatch:focus-visible { outline: 2px solid var(--color-primary-element); outline-offset: 1px; }
+
+/* --- canvas teach line (CS-04 §12): one dismissible hint, first paint --- */
+.mmc-canvasbar__teach {
+	flex-basis: 100%; display: flex; align-items: center; gap: var(--mmc-space-2);
+	padding: var(--mmc-space-1) var(--mmc-space-2) 0;
+	font-size: var(--mmc-fs-sm); color: var(--mmc-muted);
+}
+.mmc-canvasbar__teach-x {
+	border: 0; background: transparent; color: var(--mmc-muted);
+	font-size: var(--mmc-fs-md); cursor: pointer;
+	min-width: var(--mmc-touch); min-height: var(--mmc-touch);
+	border-radius: var(--mmc-radius-sm);
+}
+.mmc-canvasbar__teach-x:hover { color: var(--mmc-text); }
+.mmc-canvasbar__teach-x:focus-visible { outline: 2px solid var(--color-primary-element); }
+
+/* ⋯ overflow — hidden on desktop, the only extra at <768px (CS-04).
+   Alignment pass: the single-class rule lost to .mmc-btn's display in the
+   later-loaded common pack, so the mobile-only button showed (and wrapped
+   the bar) on desktop too. ID-scope both this and the <768 override. */
+#app-content.mmc-app .mmc-canvasbar__more { display: none; }
+
+/* screen-reader canvas outline (CS-08): reading-ordered, visually hidden */
+.mmc-obj-outline {
+	position: absolute; width: 1px; height: 1px;
+	overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+	margin: 0; padding: 0;
+}
+
+/* inline tree rename (AC-10.2) */
+.mmc-tree__rename {
+	flex: 1; min-width: 0;
+	padding: 0 var(--mmc-space-1); min-height: 32px;
+	font-size: var(--mmc-fs-sm);
+}
+
+/* mobile action sheet (CS-04): bottom-anchored dialog */
+.mmc-sheet {
+	width: min(420px, calc(100% - var(--mmc-space-4)));
+	max-height: 70vh;
+}
+.mmc-sheet__body { display: flex; flex-direction: column; gap: 0; }
+.mmc-sheet__item {
+	box-sizing: border-box;
+	display: flex; align-items: center; gap: var(--mmc-space-2); width: 100%; align-self: stretch; text-align: start;
+	min-height: var(--mmc-touch); padding: var(--mmc-space-2) var(--mmc-space-3);
+	border: 0; background: transparent; color: var(--mmc-text);
+	font-size: var(--mmc-fs-md); cursor: pointer;
+	border-radius: var(--mmc-radius-sm);
+}
+.mmc-sheet__item:hover { background: var(--mmc-bg-soft); }
+.mmc-sheet__item:focus-visible { outline: 2px solid var(--color-primary-element); }
+.mmc-sheet__item--danger { color: var(--color-element-error); }
+.mmc-sheet__sep {
+	border: 0; border-top: 1px solid var(--mmc-border);
+	margin: var(--mmc-space-1) 0; width: 100%;
+}
+
+/* --- ink capture overlay --- */
+.mmc-inkpad {
+	position: absolute; top: 0; left: 0; z-index: 9500;
+	pointer-events: none; touch-action: none; cursor: crosshair;
+	display: none;
+}
+
+/* --- drop target + shape-draw preview --- */
+.mmc-dropmark {
+	position: absolute; inset: 0; z-index: 9400;
+	display: flex; align-items: flex-start; justify-content: center;
+	padding-top: var(--mmc-space-7);
+	border: 2px dashed var(--color-primary-element);
+	border-radius: var(--mmc-radius-md);
+	background: color-mix(in srgb, var(--color-primary-element) 8%, transparent);
+	color: var(--color-primary-element);
+	font-size: var(--mmc-fs-md); font-weight: 600;
+	pointer-events: none;
+}
+.mmc-shape-preview {
+	position: absolute; z-index: 9400;
+	border: 1.5px dashed var(--color-primary-element);
+	background: color-mix(in srgb, var(--color-primary-element) 8%, transparent);
+	border-radius: var(--mmc-radius-sm);
+	pointer-events: none;
+}
+.mmc-menu-pop__sep {
+	color: var(--mmc-muted); cursor: default;
+	padding: 0 var(--mmc-space-3); min-height: var(--mmc-space-2);
+	font-size: var(--mmc-fs-xs); line-height: var(--mmc-space-2);
+}
+
+/* --- responsive: canvas is the column; toolbar wraps --- */
+@media (max-width: 767.98px) {
+	.mmc-ed { padding-bottom: calc(var(--mmc-touch) + var(--mmc-space-6)); }
+	/* CS-04: bottom-fixed mobile bar — [Text][Pen][Eraser][⋯]; everything
+	   else (highlighter, insert, page, history, swatches) moves into the
+	   ⋯ action sheet. */
+	.mmc-canvasbar {
+		position: fixed; inset-inline: 0; bottom: 0; top: auto; z-index: 2000;
+		flex-wrap: nowrap; justify-content: center;
+		border-bottom: 0; border-top: 1px solid var(--mmc-border);
+		padding-bottom: env(safe-area-inset-bottom, 0);
+	}
+	.mmc-canvasbar__label { display: none; }
+	.mmc-canvasbar__btn { min-width: var(--mmc-touch); justify-content: center; }
+	.mmc-canvasbar__group--insert,
+	.mmc-canvasbar__group--frame,
+	.mmc-canvasbar__group--page,
+	.mmc-canvasbar__group--hist,
+	.mmc-canvasbar__style,
+	.mmc-canvasbar__btn--hl,
+	.mmc-canvasbar__teach { display: none; }
+	.mmc-canvasbar__group--draw { border-inline-end: 0; padding-inline-end: 0; }
+	#app-content.mmc-app .mmc-canvasbar__more { display: inline-flex; }
+	/* PU-08: Tools stays labelled on mobile; other bar labels hide. */
+	.mmc-canvasbar__more .mmc-canvasbar__label { display: inline; }
+	.mmc-canvasbar__btn { min-height: var(--mmc-touch); }
+}
+
+/* PU-08 tablet band (768-1023): Draw labelled, Insert/Page/History icon-only. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+	.mmc-canvasbar__group--insert .mmc-canvasbar__label,
+	.mmc-canvasbar__group--frame .mmc-canvasbar__label,
+	.mmc-canvasbar__group--page .mmc-canvasbar__label,
+	.mmc-canvasbar__group--hist .mmc-canvasbar__label { display: none; }
+}
+
+/* PU-08: History labels only at >=1280px. */
+@media (max-width: 1279.98px) {
+	.mmc-canvasbar__btn--histlabel .mmc-canvasbar__label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mmc-obj, .mmc-obj__grip, .mmc-canvasbar__btn { transition: none; }
+}
+
+@media (forced-colors: active) {
+	.mmc-obj.is-selected,
+	.mmc-obj:focus-visible { outline: 3px solid Highlight; }
+	.mmc-obj__rz::after { border-color: Highlight; }
+	.mmc-swatch { forced-color-adjust: none; }
+	.mmc-dropmark, .mmc-shape-preview { border-color: Highlight; }
+	/* CS-05/CS-06: authored stroke + shape colors must survive forced-colors
+	   remapping — they are content, not chrome. */
+	.mmc-ink, .mmc-inkpad, .mmc-shape, .mmc-connector { forced-color-adjust: none; }
+	.mmc-frame__dot { border-color: CanvasText; }
+	.mmc-obj.is-multi-selected { outline-color: Highlight; }
+}
+
+/* ---------- Ask output + object outline (coverage fixes) ---------- */
+#app-content.mmc-app .mmc-ask__out {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-3);
+	margin: var(--mmc-space-3) 0 0;
+}
+#app-content.mmc-app .mmc-ask__answer {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-2);
+}
+#app-content.mmc-app .mmc-object-outline {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-2);
+}
+#app-content.mmc-app .mmc-object-outline li { margin: 0; }
+#app-content.mmc-app .mmc-btn--tertiary {
+	background: transparent;
+	border: 1px solid var(--mmc-form-border, var(--color-border-maxcontrast, var(--color-border)));
+	color: var(--mmc-text, var(--color-main-text));
+}
+#app-content.mmc-app .mmc-spinner {
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	border: 2px solid var(--mmc-border, var(--color-border));
+	border-top-color: var(--color-primary-element);
+	border-radius: 50%;
+	vertical-align: -0.15em;
+	animation: mmc-spin 0.8s linear infinite;
+}
+@keyframes mmc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+	#app-content.mmc-app .mmc-spinner { animation-duration: 2s; }
+}
+
+/* PU-10: Ask panel body padded by --mmc-space-4 (stack owns the gap above it). */
+#app-content.mmc-app .mmc-ask .mmc-details__body { padding: var(--mmc-space-4); }
+
+/* PU-09 ingest tray + drop overlay */
+.mmc-ingest-tray { position: fixed; inset-inline-end: var(--mmc-space-3); bottom: var(--mmc-space-3); z-index: 2100; display: flex; flex-direction: column; gap: var(--mmc-space-2); max-width: min(420px, 92vw); }
+.mmc-ingest-tray__item { display: flex; align-items: center; gap: var(--mmc-space-2); background: var(--mmc-bg-card); border: 1px solid var(--mmc-border); border-radius: var(--mmc-radius-md); box-shadow: var(--mmc-shadow-md); padding: var(--mmc-space-2) var(--mmc-space-3); font-size: var(--mmc-fs-sm); }
+.mmc-ingest-tray__bar { flex: 1 1 120px; height: 6px; background: var(--mmc-bg-soft); border-radius: var(--mmc-radius-pill, 999px); overflow: hidden; }
+.mmc-ingest-tray__bar > span { display: block; height: 100%; background: var(--mmc-primary); width: 0; }
+.mmc-drop-overlay { position: absolute; inset: var(--mmc-space-2); z-index: 40; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--mmc-primary); border-radius: var(--mmc-radius-md); background: var(--mmc-bg-card); opacity: .92; pointer-events: none; font-weight: 600; }
+/* PU-08 width preview bars + sheet rows */
+.mmc-widthbar { display: inline-block; width: 28px; background: currentColor; vertical-align: middle; }
+.mmc-sheet__item .mmc-icon { flex: 0 0 auto; }
+.mmc-sheet__group { font-size: var(--mmc-fs-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mmc-muted); margin: var(--mmc-space-3) 0 var(--mmc-space-1); }
+/* PU-03 home zones */
+.mmc-home__actions { display: flex; flex-wrap: wrap; gap: var(--mmc-space-2); margin-bottom: var(--mmc-space-4); }
+.mmc-home__zone { margin-top: var(--mmc-space-4); }
+.mmc-home__zone-title { font-size: var(--mmc-fs-md); margin: 0 0 var(--mmc-space-2); }
+.mmc-skeleton-card { min-height: 72px; border: 1px solid var(--mmc-border); border-radius: var(--mmc-radius-md); background: var(--mmc-bg-soft); }
+@media (prefers-reduced-motion: reduce) { .mmc-menu-pop, .mmc-sheet { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) { .mmc-canvasbar__btn.is-active { outline: 2px solid Highlight; } .mmc-menu-pop__item--danger { outline: 1px solid; } }
+
+.mmc-upcoming__skeleton { display: flex; flex-direction: column; gap: var(--mmc-space-2); }

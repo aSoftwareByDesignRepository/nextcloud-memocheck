@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# PHPUnit / test artifacts
+.phpunit.result.cache
+tests/coverage/
+tests/results.xml
+test-results/
+playwright-report/
+blob-report/
+.auth/
+tests/e2e/.env
+e2e/.env
+
+# Build / release artifacts (root only — vendor/ is tracked, keep its build dirs)
+/build/
+/dist/
+appinfo/signature.json
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Never commit signing or TLS material
+*.key
+*.crt
+*.pem
+*.p12
+*.pfx
+*.cer
+*.csr
+.nextcloud/

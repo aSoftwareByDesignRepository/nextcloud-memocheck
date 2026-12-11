@@ -1,0 +1,71 @@
+{
+	"prefix": "mmc",
+	"outDir": "craft/web",
+	"viewports": [
+		{
+			"name": "mobile",
+			"width": 320,
+			"height": 800
+		},
+		{
+			"name": "tablet",
+			"width": 768,
+			"height": 800
+		},
+		{
+			"name": "desktop",
+			"width": 1280,
+			"height": 800
+		}
+	],
+	"surfaces": [
+		{
+			"id": "dashboard",
+			"path": "/",
+			"states": [
+				"populated"
+			],
+			"dark": true
+		},
+		{
+			"id": "notebook",
+			"path": "/notebook/{fixture}",
+			"states": [
+				"populated"
+			],
+			"fixture": "notebook",
+			"dark": true
+		},
+		{
+			"id": "page",
+			"path": "/page/{fixture}",
+			"states": [
+				"populated"
+			],
+			"fixture": "page"
+		},
+		{
+			"id": "settings-access",
+			"path": "/settings/access",
+			"states": [
+				"current"
+			],
+			"admin": true
+		},
+		{
+			"id": "settings-ai",
+			"path": "/settings/ai",
+			"states": [
+				"current"
+			],
+			"admin": true
+		},
+		{
+			"id": "settings-diagnostics",
+			"path": "/settings/diagnostics",
+			"states": [
+				"current"
+			]
+		}
+	]
+}

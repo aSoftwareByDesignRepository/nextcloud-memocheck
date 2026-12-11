@@ -1,0 +1,641 @@
+/* Auto-adapted from arbeitszeitcheck/css/common/app-layout.css for the Check-family shell. Do not invent divergent layout rules here. */
+/**
+ * App layout and section styling for MemoCheck
+ * Clear sections, simple UX, WCAG 2.1 AA friendly.
+ * Easy to identify blocks, generous spacing, readable hierarchy.
+ *
+ * Pattern: TicketCheck-style full-width layout. Uses #content.app-memocheck
+ * as ancestor for higher specificity so our rules win over page-specific CSS.
+ *
+ * @copyright Copyright (c) 2024, Nextcloud GmbH
+ * @license AGPL-3.0-or-later
+ */
+
+/* ===== FULL VIEWPORT LAYOUT (100% WIDTH, BELOW HEADER, SCROLLABLE) ===== */
+/*
+ * Red-team: Nextcloud core sets `#app-content { flex-basis: 100vw }`. Combined with a
+ * 280px sidebar in a flex row, that can wrap the main pane onto the NEXT ROW —
+ * visually “main content below the navbar”. Skip-link / hidden h1 siblings worsen it.
+ *
+ * Fix: CSS Grid with EXPLICIT placement of nav + content on one row. Beat core
+ * flex-basis. Keep a11y siblings absolutely positioned so they never consume a track.
+ */
+#content.app-memocheck {
+  --body-container-margin: 0;
+  --body-container-radius: 0;
+  --mmc-nav-width: 280px;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  display: grid !important;
+  /* <1024: one track — in-page Menu + mobile-nav.css owns the drawer (AZC#33) */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
+  justify-items: stretch;
+  margin: 0 !important;
+  margin-top: var(--header-height, 50px) !important;
+  padding: 0 !important;
+  overflow: hidden;
+  text-align: left;
+  height: calc(100dvh - var(--header-height, 50px)) !important;
+  max-height: calc(100dvh - var(--header-height, 50px)) !important;
+  box-sizing: border-box;
+}
+
+/* A11y nodes must not occupy grid tracks (would push content below the sidebar). */
+#content.app-memocheck > h1#page-heading-level-1,
+#content.app-memocheck > .skip-link,
+#content.app-memocheck > a.mmc-skip-link--nav {
+  position: absolute !important;
+  grid-column: unset !important;
+  grid-row: unset !important;
+}
+
+/* Mobile/tablet: nav is off-canvas (in-page Menu); content fills the only track */
+#content.app-memocheck > #app-navigation.mmc-nav {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: stretch;
+  justify-self: stretch;
+}
+
+#content.app-memocheck > #app-content {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: stretch;
+  justify-self: stretch;
+}
+
+/* ≥1024px: NC desktop shell — sidebar | main side-by-side (sacred desktop layout) */
+@media (min-width: 1024px) {
+  #content.app-memocheck {
+    grid-template-columns: var(--mmc-nav-width) minmax(0, 1fr);
+  }
+
+  #content.app-memocheck > #app-navigation.mmc-nav {
+    grid-column: 1;
+  }
+
+  #content.app-memocheck > #app-content {
+    grid-column: 2;
+  }
+}
+
+/* ===== APP WRAPPER: FILL #content, ENABLE SCROLL IN CHILDREN ===== */
+#content.app-memocheck #memocheck-app,
+#content.app-memocheck .memocheck-app {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  align-self: stretch;
+  overflow: hidden;
+  text-align: left;
+}
+
+@media (min-width: 1024px) {
+  #content.app-memocheck #memocheck-app,
+  #content.app-memocheck .memocheck-app {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  #content.app-memocheck #app-navigation {
+    flex: 0 0 var(--mmc-nav-width, 280px);
+    width: var(--mmc-nav-width, 280px);
+    min-width: var(--mmc-nav-width, 280px);
+    max-width: var(--mmc-nav-width, 280px);
+    align-self: stretch;
+  }
+
+  #content.app-memocheck #app-content {
+    flex: 1 1 0%;
+    flex-basis: 0% !important; /* beat NC core flex-basis: 100vw */
+    min-width: 0;
+    width: auto !important;
+    max-width: none !important;
+    text-align: left;
+  }
+}
+
+/* ===== APP-CONTENT & WRAPPER (100% WIDTH, SCROLLABLE) ===== */
+#content.app-memocheck #app-content {
+  background: var(--color-main-background);
+  color: var(--color-main-text);
+  flex: 1 1 0%;
+  flex-basis: 0% !important;
+  min-height: 0;
+  min-width: 0;
+  width: auto !important;
+  max-width: none !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Shell padding/max-width: #app-content-wrapper.mmc-shell in shell-chrome.css + page-patterns.css */
+#content.app-memocheck #app-content-wrapper {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  color: var(--color-main-text);
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* ===== BREADCRUMB - Clear navigation context ===== */
+
+.breadcrumb-container {
+  margin-bottom: var(--space-6);
+  padding: 0 var(--space-2);
+}
+
+.breadcrumb ol {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--memocheck-font-size-base);
+  line-height: var(--memocheck-line-height-normal);
+}
+
+.breadcrumb a {
+  color: var(--mmc-accent-ink, var(--memocheck-color-primary));
+  text-decoration: none;
+  padding: var(--space-1) 0;
+  border-radius: var(--radius-base);
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb a:focus-visible {
+  outline: 2px solid var(--memocheck-color-border-focus);
+  outline-offset: 2px;
+}
+
+.breadcrumb li[aria-current="page"] {
+  color: var(--memocheck-color-text-secondary);
+  font-weight: var(--memocheck-font-weight-medium);
+}
+
+.breadcrumb li:not(:last-child)::after {
+  content: '/';
+  margin-left: var(--space-2);
+  color: var(--memocheck-color-text-tertiary);
+  font-weight: normal;
+}
+
+/* ===== PAGE HEADER SECTION (clear hierarchy: one title + short description) ===== */
+
+.page-header-section {
+  margin-bottom: var(--space-10);
+  padding: var(--space-8) 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+.page-header-section .header-text p {
+  max-width: 52ch;
+  line-height: 1.6;
+}
+
+.page-header-section .header-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.page-header-section .header-text h2 {
+  font-size: var(--memocheck-font-size-3xl);
+  font-weight: var(--memocheck-font-weight-bold);
+  line-height: var(--memocheck-line-height-tight);
+  color: var(--memocheck-color-text);
+  margin: 0 0 var(--space-3) 0;
+  letter-spacing: -0.02em;
+}
+
+.page-header-section .header-text p,
+.page-description {
+  font-size: var(--memocheck-font-size-lg);
+  line-height: 1.6;
+  color: var(--memocheck-color-text-secondary);
+  margin: 0;
+  max-width: 60ch;
+}
+
+.page-description {
+  margin-top: var(--space-1);
+}
+
+.page-header-section .header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ===== SECTIONS (clear, easy-to-identify blocks — simple UX, WCAG 2.1 AA) ===== */
+
+#app-content-wrapper>.section {
+  margin-bottom: 0;
+  padding: var(--space-8) var(--space-8);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--mmc-border-strong, var(--memocheck-color-border));
+  background-color: var(--memocheck-color-background-elevated);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  color: var(--color-main-text);
+  /* Generous spacing: easy to scan, even for users with low vision */
+}
+
+#app-content-wrapper>.section:focus-within {
+  outline: 2px solid var(--memocheck-color-border-focus);
+  outline-offset: 2px;
+}
+
+/* Section left accent: quick visual scanning (border + bar, not only color — WCAG 1.4.11) */
+#app-content-wrapper>.section:not(.page-header-section)::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--space-5);
+  bottom: var(--space-5);
+  width: 5px;
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+  background: var(--memocheck-color-primary);
+  opacity: 0.85;
+}
+
+/* Section title: large and bold so sections are easy to identify */
+#app-content-wrapper .section__title {
+  font-size: var(--memocheck-font-size-xl);
+  font-weight: var(--memocheck-font-weight-bold);
+  color: var(--memocheck-color-text);
+  margin: 0 0 var(--space-2) 0;
+  line-height: var(--memocheck-line-height-tight);
+  letter-spacing: var(--memocheck-letter-spacing-tight);
+}
+
+#app-content-wrapper>.section:last-child {
+  margin-bottom: 0;
+}
+
+/* Page header is a section but without card look */
+#app-content-wrapper>.section.page-header-section {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  padding: var(--space-4) 0;
+}
+
+#app-content-wrapper>.section.page-header-section::before {
+  display: none;
+}
+
+/* Section header: title + optional description */
+#app-content-wrapper .section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--memocheck-color-border);
+}
+
+/* Title + intro only (no action row): stack for readable admin/settings pages */
+#app-content-wrapper .section-header--stacked,
+#app-content-wrapper .page-header-section .header-content {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+#app-content-wrapper .section-header--stacked h1,
+#app-content-wrapper .section-header--stacked p,
+#app-content-wrapper .page-header-section .header-text h1,
+#app-content-wrapper .page-header-section .header-text h2,
+#app-content-wrapper .page-header-section .header-text p {
+  width: 100%;
+  max-width: 65ch;
+  text-align: left;
+}
+
+#app-content-wrapper .section-header h1,
+#app-content-wrapper .section-header h2,
+#app-content-wrapper .section-header h3 {
+  font-size: var(--memocheck-font-size-xl);
+  font-weight: var(--memocheck-font-weight-bold);
+  color: var(--memocheck-color-text);
+  margin: 0;
+  line-height: var(--memocheck-line-height-tight);
+}
+
+#app-content-wrapper .section-header p {
+  font-size: var(--memocheck-font-size-base);
+  color: var(--memocheck-color-text-secondary);
+  margin: var(--space-1) 0 0 0;
+  line-height: var(--memocheck-line-height-relaxed);
+}
+
+/* Consistent action rhythm inside all sections */
+#app-content-wrapper .section .card-actions,
+#app-content-wrapper .section .form-actions,
+#app-content-wrapper .section .manager-scope-page__filter-actions,
+#app-content-wrapper .section .pending-approval-card__actions {
+  gap: var(--space-3);
+}
+
+/* ===== CARDS INSIDE SECTIONS ===== */
+
+#app-content-wrapper .card {
+  margin-bottom: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--mmc-border-strong, var(--memocheck-color-border));
+  background-color: var(--memocheck-color-background-elevated);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-main-text);
+}
+
+#app-content-wrapper .card:last-child {
+  margin-bottom: 0;
+}
+
+#app-content-wrapper .card-header {
+  margin-bottom: var(--space-4);
+}
+
+#app-content-wrapper .card-title {
+  font-size: var(--memocheck-font-size-lg);
+  font-weight: var(--memocheck-font-weight-semibold);
+  color: var(--memocheck-color-text);
+  margin: 0;
+}
+
+#app-content-wrapper .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ===== EMPTY STATE ===== */
+
+#app-content-wrapper .empty-state {
+  text-align: center;
+  padding: var(--space-10) var(--space-6);
+}
+
+#app-content-wrapper .empty-state__title,
+#app-content-wrapper .empty-state p:first-child {
+  font-size: var(--memocheck-font-size-lg);
+  font-weight: var(--memocheck-font-weight-semibold);
+  color: var(--memocheck-color-text);
+  margin: 0 0 var(--space-2) 0;
+}
+
+#app-content-wrapper .empty-state__description,
+#app-content-wrapper .empty-state-description,
+#app-content-wrapper .empty-state p.empty-state-description {
+  font-size: var(--memocheck-font-size-base);
+  color: var(--memocheck-color-text-secondary);
+  margin: 0 0 var(--space-4) 0;
+  line-height: var(--memocheck-line-height-relaxed);
+  max-width: 40ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===== RESPONSIVE (mobile-first base; enhance ≥769px) ===== */
+
+/* <769: compact section cards / stacked headers (tablet band starts at 768 NC) */
+#app-content-wrapper>.section {
+  padding: var(--space-5);
+  margin-bottom: var(--space-8);
+  border-radius: var(--radius-xl);
+}
+
+#app-content-wrapper>.section::before {
+  top: var(--space-4);
+  bottom: var(--space-4);
+  width: 4px;
+}
+
+.page-header-section {
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) 0;
+}
+
+.page-header-section .header-content {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.page-header-section .header-actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.page-header-section .header-actions .btn {
+  width: 100%;
+  justify-content: center;
+  min-height: 46px;
+}
+
+#app-content-wrapper .section-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+#app-content-wrapper .section__title {
+  font-size: var(--memocheck-font-size-lg);
+  line-height: 1.35;
+}
+
+#app-content-wrapper .section .btn {
+  border-radius: var(--radius-base);
+}
+
+.settings-container {
+  gap: var(--space-5);
+}
+
+.setting-item {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.info-box {
+  padding: var(--space-3) var(--space-4);
+}
+
+/* ≥769px: restore roomier section chrome (desktop ≥1024 stays pixel-identical) */
+@media (min-width: 769px) {
+  #app-content-wrapper>.section {
+    padding: var(--space-8) var(--space-8);
+    margin-bottom: 0;
+    border-radius: var(--radius-2xl);
+  }
+
+  #app-content-wrapper>.section::before {
+    top: var(--space-5);
+    bottom: var(--space-5);
+    width: 5px;
+  }
+
+  .page-header-section {
+    margin-bottom: var(--space-10);
+    padding: var(--space-8) 0;
+  }
+
+  .page-header-section .header-content {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+
+  .page-header-section .header-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .page-header-section .header-actions .btn {
+    width: auto;
+    min-height: unset;
+  }
+
+  #app-content-wrapper .section-header {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  #app-content-wrapper .section__title {
+    font-size: var(--memocheck-font-size-xl);
+    line-height: var(--memocheck-line-height-tight);
+  }
+
+  .settings-container {
+    gap: var(--space-6);
+  }
+
+  .setting-item {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+
+  .info-box {
+    padding: var(--space-4) var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app-content-wrapper>.section::before {
+    transition: none;
+  }
+}
+
+/* ===== SETTINGS & SUBSECTIONS (clear, scannable blocks) ===== */
+
+.settings-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: none;
+  width: 100%;
+}
+
+/* Settings sections are dc-card blocks with the shared header/body
+   pattern (css/app.css .mmc-card__*) — no divider/padding decoration here. */
+
+.setting-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.setting-item:last-child {
+  margin-bottom: 0;
+}
+
+.setting-item label {
+  font-size: var(--memocheck-font-size-sm);
+  font-weight: var(--memocheck-font-weight-medium);
+  color: var(--memocheck-color-text-secondary);
+  min-width: 10ch;
+}
+
+.setting-value {
+  font-size: var(--memocheck-font-size-base);
+  color: var(--memocheck-color-text);
+}
+
+/* Info box: read-only notice (e.g. "assigned by admin") — high visibility, not only color */
+.info-box {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--mmc-border-strong, var(--memocheck-color-border));
+  background-color: var(--memocheck-color-background-secondary);
+  color: var(--memocheck-color-text);
+  line-height: var(--memocheck-line-height-relaxed);
+}
+
+.info-box h4,
+.info-box .info-box__title {
+  font-size: var(--memocheck-font-size-base);
+  font-weight: var(--memocheck-font-weight-semibold);
+  margin: 0 0 var(--space-2) 0;
+  color: var(--memocheck-color-text);
+}
+
+.info-box p,
+.info-box ul {
+  margin: 0 0 var(--space-2) 0;
+}
+
+.info-box ul:last-child,
+.info-box p:last-child {
+  margin-bottom: 0;
+}
+
+.info-box ul {
+  padding-left: var(--space-6);
+}
+
+/* Spacing between section content and actions */
+.settings-section .form,
+.settings-section .card-actions,
+.settings-section .form-actions {
+  margin-top: 0;
+}
+
+
+/* ===== AZ mid-desktop nav width (match arbeitszeitcheck responsive.css) ===== */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  #content.app-memocheck #app-navigation {
+    width: 240px;
+    min-width: 240px;
+    max-width: 240px;
+    flex: 0 0 240px;
+  }
+}

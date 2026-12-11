@@ -1,0 +1,356 @@
+{
+ "schemaVersion": 1,
+ "appId": "memocheck",
+ "agentExposure": "declared",
+ "tools": [
+  {
+   "name": "mmc_list_notebooks",
+   "kind": "read",
+   "riskClass": 0,
+   "route": "agent_tools#listNotebooks",
+   "method": "GET",
+   "path": "/agent/v1/tools/notebooks",
+   "scope": "memocheck:notebooks:read",
+   "label": "List notebooks",
+   "description": "Notebooks visible to the token owner: uuid, title, section count, start page. Inaccessible notebooks are indistinguishable from none."
+  },
+  {
+   "name": "mmc_list_pages",
+   "kind": "read",
+   "riskClass": 0,
+   "route": "agent_tools#listPages",
+   "method": "GET",
+   "path": "/agent/v1/tools/pages",
+   "scope": "memocheck:pages:read",
+   "label": "List pages",
+   "description": "Pages in a notebook or section with order, updatedAt and tags. Cursor pagination, at most 100 per call.",
+   "params": {
+    "notebookUuid": {
+     "type": "string",
+     "required": true,
+     "description": "Notebook uuid from mmc_list_notebooks."
+    },
+    "sectionUuid": {
+     "type": "string",
+     "required": false,
+     "description": "Restrict to one section."
+    },
+    "cursor": {
+     "type": "integer",
+     "required": false,
+     "description": "Pagination offset from a previous nextCursor."
+    },
+    "limit": {
+     "type": "integer",
+     "required": false,
+     "description": "Page size, default 50, maximum 100."
+    }
+   }
+  },
+  {
+   "name": "mmc_search_pages",
+   "kind": "read",
+   "riskClass": 0,
+   "route": "agent_tools#searchPages",
+   "method": "GET",
+   "path": "/agent/v1/tools/search",
+   "scope": "memocheck:pages:read",
+   "label": "Search pages",
+   "description": "Free-text search with tag: and prop:key=value qualifiers (FM-10). Permission-filtered, at most 50 results.",
+   "params": {
+    "q": {
+     "type": "string",
+     "required": true,
+     "description": "Free text, optionally prefixed with tag:<name> or prop:<key>=<value>."
+    },
+    "limit": {
+     "type": "integer",
+     "required": false,
+     "description": "Result cap, default 25, maximum 50."
+    }
+   }
+  },
+  {
+   "name": "mmc_read_page",
+   "kind": "read",
+   "riskClass": 0,
+   "route": "agent_tools#readPage",
+   "method": "GET",
+   "path": "/agent/v1/tools/pages/{pageUuid}",
+   "scope": "memocheck:pages:read",
+   "label": "Read page",
+   "description": "Plaintext extraction, object-type inventory, tags, properties, outgoing memocheck page links and backlink count. Canvas geometry is never exposed.",
+   "params": {
+    "pageUuid": {
+     "type": "string",
+     "required": true,
+     "description": "Path parameter."
+    }
+   }
+  },
+  {
+   "name": "mmc_list_backlinks",
+   "kind": "read",
+   "riskClass": 0,
+   "route": "agent_tools#listBacklinks",
+   "method": "GET",
+   "path": "/agent/v1/tools/pages/{pageUuid}/backlinks",
+   "scope": "memocheck:links:read",
+   "label": "List backlinks",
+   "description": "Incoming links with source-page context, permission-filtered exactly as FM-14.",
+   "params": {
+    "pageUuid": {
+     "type": "string",
+     "required": true,
+     "description": "Path parameter."
+    }
+   }
+  },
+  {
+   "name": "mmc_capture_note",
+   "kind": "write",
+   "riskClass": 1,
+   "route": "agent_tools#captureNote",
+   "method": "POST",
+   "path": "/agent/v1/tools/capture",
+   "scope": "memocheck:capture:write",
+   "idempotency": "clientRequestId",
+   "label": "Capture note",
+   "description": "Quick capture into the owner's Inbox notebook: title plus text/checklist blocks, optional tags and properties. Clip modes convert an HTML article (article|selection) or store a bare URL + note (bookmark). Returns the page uuid and deep link.",
+   "params": {
+    "title": {
+     "type": "string",
+     "required": false,
+     "description": "Page title (defaults to 'Captured note')."
+    },
+    "text": {
+     "type": "string",
+     "required": false,
+     "description": "Plain text shorthand — one paragraph block per non-empty line."
+    },
+    "blocks": {
+     "type": "array",
+     "required": false,
+     "description": "Structured blocks: {blockId, kind, indent?, text, checked?}. kind is a text kind or 'checkItem'."
+    },
+    "tags": {
+     "type": "array",
+     "required": false,
+     "description": "Page tags."
+    },
+    "properties": {
+     "type": "object",
+     "required": false,
+     "description": "Page properties (lowercase-dash keys)."
+    },
+    "mode": {
+     "type": "string",
+     "required": false,
+     "description": "article | selection | bookmark (default article)."
+    },
+    "source": {
+     "type": "string",
+     "required": false,
+     "description": "http(s) source URL; recorded in page properties."
+    },
+    "html": {
+     "type": "string",
+     "required": false,
+     "description": "Article/selection HTML - converted to text and checklist blocks."
+    },
+    "note": {
+     "type": "string",
+     "required": false,
+     "description": "Reader note for bookmark mode (falls back to text)."
+    }
+   }
+  },
+  {
+   "name": "mmc_create_page",
+   "kind": "write",
+   "riskClass": 1,
+   "route": "agent_tools#createPage",
+   "method": "POST",
+   "path": "/agent/v1/tools/pages",
+   "scope": "memocheck:pages:write",
+   "idempotency": "clientRequestId",
+   "label": "Create page",
+   "description": "Create a page in a target notebook/section with initial text/checklist content.",
+   "params": {
+    "notebookUuid": {
+     "type": "string",
+     "required": true,
+     "description": "Target notebook uuid."
+    },
+    "sectionUuid": {
+     "type": "string",
+     "required": false,
+     "description": "Target section uuid (notebook root when omitted)."
+    },
+    "title": {
+     "type": "string",
+     "required": true,
+     "description": "Page title."
+    },
+    "text": {
+     "type": "string",
+     "required": false,
+     "description": "Plain text shorthand — one paragraph block per non-empty line."
+    },
+    "blocks": {
+     "type": "array",
+     "required": false,
+     "description": "Structured blocks: {blockId, kind, indent?, text, checked?}. kind is a text kind or 'checkItem'."
+    },
+    "tags": {
+     "type": "array",
+     "required": false,
+     "description": "Page tags."
+    },
+    "properties": {
+     "type": "object",
+     "required": false,
+     "description": "Page properties (lowercase-dash keys)."
+    }
+   }
+  },
+  {
+   "name": "mmc_append_blocks",
+   "kind": "write",
+   "riskClass": 1,
+   "route": "agent_tools#appendBlocks",
+   "method": "POST",
+   "path": "/agent/v1/tools/pages/{pageUuid}/blocks",
+   "scope": "memocheck:pages:write",
+   "idempotency": "clientRequestId",
+   "label": "Append blocks",
+   "description": "Append text or checklist blocks with client-generated blockIds to an existing page. Additive-only by contract: existing blocks are never addressed, which makes the merge conflict-safe.",
+   "params": {
+    "pageUuid": {
+     "type": "string",
+     "required": true,
+     "description": "Path parameter."
+    },
+    "blocks": {
+     "type": "array",
+     "required": true,
+     "description": "Structured blocks: {blockId, kind, indent?, text, checked?}. kind is a text kind or 'checkItem'."
+    }
+   }
+  },
+  {
+   "name": "mmc_update_page_meta",
+   "kind": "write",
+   "riskClass": 2,
+   "route": "agent_tools#updatePageMeta",
+   "method": "POST",
+   "path": "/agent/v1/tools/pages/{pageUuid}/meta",
+   "scope": "memocheck:pages:write",
+   "confirm": "required",
+   "idempotency": "clientRequestId",
+   "label": "Update page metadata",
+   "description": "Replace title, tags or properties. Risk 2 because metadata overwrite destroys existing structure — confirm=true is required.",
+   "params": {
+    "pageUuid": {
+     "type": "string",
+     "required": true,
+     "description": "Path parameter."
+    },
+    "title": {
+     "type": "string",
+     "required": false,
+     "description": "Replacement title."
+    },
+    "tags": {
+     "type": "array",
+     "required": false,
+     "description": "Replacement tag list (overwrites)."
+    },
+    "properties": {
+     "type": "object",
+     "required": false,
+     "description": "Replacement properties object (overwrites)."
+    }
+   }
+  },
+  {
+   "name": "mmc_webhooks_list",
+   "kind": "read",
+   "riskClass": 0,
+   "method": "GET",
+   "path": "/agent/v1/webhooks",
+   "scope": "memocheck:webhooks:read",
+   "route": "agent_webhook#index",
+   "label": "List webhooks",
+   "description": "List outbound webhook subscriptions for the token owner."
+  },
+  {
+   "name": "mmc_webhooks_create",
+   "kind": "write",
+   "riskClass": 2,
+   "method": "POST",
+   "path": "/agent/v1/webhooks",
+   "scope": "memocheck:webhooks:write",
+   "route": "agent_webhook#create",
+   "confirm": "required",
+   "batch": "forbidden",
+   "idempotency": "clientRequestId",
+   "label": "Create webhook",
+   "description": "Subscribe to app events — creates an HTTPS endpoint subscription.",
+   "params": {
+    "url": {
+     "type": "string",
+     "required": true,
+     "description": "Public https endpoint."
+    },
+    "events": {
+     "type": "array",
+     "required": true,
+     "description": "Event names or ['*']."
+    }
+   }
+  },
+  {
+   "name": "mmc_webhooks_delete",
+   "kind": "write",
+   "riskClass": 2,
+   "method": "DELETE",
+   "path": "/agent/v1/webhooks/{id}",
+   "scope": "memocheck:webhooks:write",
+   "route": "agent_webhook#delete",
+   "confirm": "required",
+   "batch": "forbidden",
+   "idempotency": "natural",
+   "label": "Delete webhook",
+   "description": "Remove a webhook subscription.",
+   "params": {
+    "id": {
+     "type": "integer",
+     "required": true
+    }
+   }
+  },
+  {
+   "name": "mmc_webhooks_test",
+   "kind": "write",
+   "riskClass": 1,
+   "method": "POST",
+   "path": "/agent/v1/webhooks/{id}/test",
+   "scope": "memocheck:webhooks:write",
+   "route": "agent_webhook#test",
+   "idempotency": "natural",
+   "label": "Test webhook",
+   "description": "Queue a signed test delivery to a subscription.",
+   "params": {
+    "id": {
+     "type": "integer",
+     "required": true
+    }
+   }
+  }
+ ],
+ "events": [
+  "agent.write.completed",
+  "webhook.test"
+ ]
+}

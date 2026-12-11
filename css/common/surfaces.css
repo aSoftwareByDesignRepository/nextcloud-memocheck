@@ -1,0 +1,1001 @@
+/* MemoCheck app surfaces — tokens live in css/common/tokens.css
+ * (spacing/type scale, NC theme colors, tint + control vars).
+ * Mobile-first; ≥768px / ≥1024px widen. WCAG 2.1 AA: 44px touch targets,
+ * visible focus, forced-colors + reduced-motion variants at the bottom.
+ */
+
+/*
+ * The HTML `hidden` attribute alone loses to component display rules
+ * (DESIGN-SYSTEM §3: NC `section { display:block }` and flex utilities win).
+ * One scoped guard keeps every toggle honest.
+ */
+#app-content.mmc-app [hidden],
+.mmc-dialog [hidden] {
+	display: none !important;
+}
+
+/* ── Layout primitives ─────────────────────────────────────── */
+
+/* Uniform section rhythm: surface children space via the parent's gap,
+   not each child's own incidental margin (prevents 0px/24px mixes). */
+#app-content.mmc-app .mmc-surface {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-5);
+}
+
+#app-content.mmc-app .mmc-surface.mmc-surface > * {
+	margin-block: 0;
+}
+
+#app-content.mmc-app .mmc-card-grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: var(--mmc-space-4);
+	margin-block: var(--mmc-space-4);
+}
+
+#app-content.mmc-app .mmc-card-grid {
+	grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+
+#app-content.mmc-app .mmc-panel {
+	background: var(--mmc-bg-card);
+	border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-lg);
+	padding: var(--mmc-space-4);
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-3);
+	min-width: 0; /* grid overflow guard */
+}
+
+#app-content.mmc-app .mmc-panel--wide {
+	grid-column: 1 / -1;
+}
+
+#app-content.mmc-app .mmc-panel__title {
+	display: flex;
+	align-items: center;
+	gap: var(--mmc-space-2);
+	margin: 0;
+	font-size: var(--mmc-fs-lg);
+	line-height: var(--mmc-line-tight);
+}
+
+#app-content.mmc-app .mmc-panel__title svg {
+	width: var(--mmc-icon-md);
+	height: var(--mmc-icon-md);
+	stroke-width: var(--mmc-icon-stroke);
+	color: var(--mmc-muted);
+	flex-shrink: 0;
+}
+
+/* ── Stat strip ────────────────────────────────────────────── */
+
+#app-content.mmc-app .mmc-stat-row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--mmc-space-3);
+	margin-block: var(--mmc-space-4);
+}
+
+@media (min-width: 769px) {
+	#app-content.mmc-app .mmc-stat-row {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+#app-content.mmc-app a.mmc-stat {
+	text-decoration: none;
+	color: inherit;
+}
+#app-content.mmc-app a.mmc-stat:hover,
+#app-content.mmc-app a.mmc-stat:focus-visible {
+	border-color: var(--color-primary, var(--color-primary-element));
+}
+
+#app-content.mmc-app .mmc-stat {
+	background: var(--mmc-bg-card);
+	border: 1px solid var(--mmc-border);
+	border-left: 4px solid var(--mmc-border-strong);
+	border-radius: var(--mmc-radius-md);
+	padding: var(--mmc-space-3) var(--mmc-space-4);
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-1);
+}
+
+#app-content.mmc-app .mmc-stat--warn { border-left-color: var(--color-warning, #eca700); }
+#app-content.mmc-app .mmc-stat--danger { border-left-color: var(--color-error, #e9322d); }
+
+#app-content.mmc-app .mmc-stat__value {
+	font-size: var(--mmc-fs-2xl);
+	font-weight: 700;
+	line-height: var(--mmc-line-tight);
+	font-variant-numeric: var(--mmc-tab-num);
+}
+
+#app-content.mmc-app .mmc-stat__label {
+	font-size: var(--mmc-fs-sm);
+	color: var(--mmc-muted);
+}
+
+/* ── Badges (variants beyond the shared --neutral) ─────────── */
+
+#app-content.mmc-app .mmc-badge--success {
+	background: var(--mmc-tint-success);
+	color: var(--color-success-text, var(--color-success));
+}
+
+#app-content.mmc-app .mmc-badge--warn {
+	background: var(--mmc-tint-warning);
+	color: var(--color-warning-text, var(--color-warning, #8a6d00));
+}
+
+#app-content.mmc-app .mmc-badge--danger {
+	background: var(--mmc-tint-danger);
+	color: var(--color-error-text, var(--color-error));
+}
+
+/* ── Buttons (variants beyond shared primary/secondary/danger/ghost/sm) ── */
+
+#app-content.mmc-app .mmc-btn--warn {
+	background: var(--mmc-tint-warning);
+	color: var(--color-warning-text, var(--color-warning, #8a6d00));
+	border: 1px solid var(--mmc-border-strong);
+}
+
+#app-content.mmc-app .mmc-btn--small {
+	min-height: 36px;
+	padding: var(--mmc-space-1) var(--mmc-space-3);
+	font-size: var(--mmc-fs-sm);
+}
+
+#app-content.mmc-app .mmc-list-cards {
+	list-style: none;
+	margin: var(--mmc-space-3) 0 0;
+	padding: 0;
+	border-top: 1px solid var(--mmc-border);
+}
+
+#app-content.mmc-app .mmc-list-cards > li {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-2) var(--mmc-space-4);
+	padding: var(--mmc-space-3) var(--mmc-space-1);
+	border-bottom: 1px solid var(--mmc-border);
+}
+
+#app-content.mmc-app .mmc-list-cards > li > :first-child {
+	flex: 1 1 16rem;
+	min-width: 0;
+}
+
+#app-content.mmc-app .mmc-btn-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-3);
+}
+
+/* ── Form primitives ───────────────────────────────────────── */
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-fieldset {
+	border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-md);
+	padding: var(--mmc-space-4);
+	margin: 0 0 var(--mmc-space-4);
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-4);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-fieldset legend {
+	font-weight: 600;
+	/* NC core centres legends on #body-public — pin ours to the start edge */
+	text-align: start;
+	padding: 0 var(--mmc-space-2);
+}
+
+/* Stacked forms: the form owns the field rhythm. Without this, sibling
+   .mmc-field blocks have 0px between them while label→input inside each
+   field is larger — labels visually attach to the previous control. */
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-3);
+}
+/* Column stretch would balloon lone submit buttons to full width — keep
+   actions content-sized; .mmc-form-actions rows handle grouped buttons. */
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-form > .mmc-btn {
+	align-self: flex-start;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-1);
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-field-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-3);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-field-row > .mmc-field {
+	flex: 1 1 180px;
+	min-width: 0;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-label {
+	font-weight: 600;
+	font-size: var(--mmc-fs-sm);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-input,
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-select,
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-textarea {
+	width: 100%;
+	min-height: var(--mmc-touch);
+	padding: var(--mmc-space-2) var(--mmc-space-3);
+	border: 1px solid var(--mmc-form-border);
+	border-radius: var(--mmc-radius-sm);
+	background-color: var(--mmc-bg-card);
+	color: var(--mmc-text);
+	font-size: var(--mmc-fs-md);
+	font-family: inherit;
+	box-sizing: border-box;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-textarea {
+	min-height: 5.5rem;
+	resize: vertical;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-input:focus-visible,
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-select:focus-visible,
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-textarea:focus-visible {
+	outline: var(--mmc-focus);
+	outline-offset: var(--mmc-focus-offset);
+	border-color: var(--mmc-primary);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-input[aria-invalid="true"],
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-select[aria-invalid="true"],
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-textarea[aria-invalid="true"] {
+	border-color: var(--color-error);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-input--amount { max-width: 11rem; font-variant-numeric: var(--mmc-tab-num); }
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-input--currency { max-width: 5.5rem; text-transform: uppercase; }
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-field__hint {
+	margin: 0;
+	font-size: var(--mmc-fs-sm);
+	color: var(--mmc-muted);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-form-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-3);
+	margin-block-start: var(--mmc-space-4);
+}
+
+/* Checkbox chips (lead-day pickers) — large touch targets, no color-only cue */
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-check-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-2);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-check {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--mmc-space-2);
+	min-height: var(--mmc-touch);
+	padding: var(--mmc-space-1) var(--mmc-space-3);
+	border: 1px solid var(--mmc-control-border);
+	border-radius: var(--mmc-radius-pill);
+	cursor: pointer;
+	background: var(--mmc-bg-card);
+	font-size: var(--mmc-fs-md);
+	user-select: none;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-check input {
+	width: 1.125rem;
+	height: 1.125rem;
+	accent-color: var(--mmc-primary);
+	margin: 0;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-check:has(input:checked) {
+	background: var(--mmc-tint-info);
+	border-color: var(--mmc-primary);
+	font-weight: 600;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-check:focus-within {
+	outline: var(--mmc-focus);
+	outline-offset: var(--mmc-focus-offset);
+}
+
+/* Inline add-forms (cost rows, pickers) */
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-inline-form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-2);
+	align-items: center;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-inline-form .mmc-input { flex: 1 1 140px; width: auto; }
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-inline-form .mmc-select { width: auto; }
+
+/* ── Toolbar (search + filters above lists) ────────────────── */
+
+#app-content.mmc-app .mmc-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--mmc-space-3);
+	margin-block: var(--mmc-space-4);
+}
+
+#app-content.mmc-app .mmc-toolbar__search { flex: 1 1 220px; }
+#app-content.mmc-app .mmc-toolbar__actions {
+	display: flex;
+	gap: var(--mmc-space-2);
+	margin-inline-start: auto;
+}
+#app-content.mmc-app .mmc-toolbar__archived { align-self: center; }
+
+/* ── Tables ────────────────────────────────────────────────── */
+
+#app-content.mmc-app .mmc-table-wrap {
+	overflow-x: auto;
+	border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-md);
+	background: var(--mmc-bg-card);
+}
+
+#app-content.mmc-app .mmc-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--mmc-fs-md);
+}
+
+#app-content.mmc-app .mmc-table th {
+	text-align: start;
+	font-weight: 600;
+	font-size: var(--mmc-fs-sm);
+	color: var(--mmc-muted);
+	padding: var(--mmc-space-3) var(--mmc-space-4);
+	border-bottom: 1px solid var(--mmc-border-strong);
+	white-space: nowrap;
+}
+
+#app-content.mmc-app .mmc-table td {
+	padding: var(--mmc-space-3) var(--mmc-space-4);
+	border-bottom: 1px solid var(--mmc-border);
+	vertical-align: middle;
+}
+
+#app-content.mmc-app .mmc-table tbody tr:last-child td { border-bottom: none; }
+#app-content.mmc-app .mmc-table tbody tr:hover { background: var(--mmc-bg-soft); }
+#app-content.mmc-app .mmc-table--compact td,
+#app-content.mmc-app .mmc-table--compact th {
+	padding: var(--mmc-space-2) var(--mmc-space-3);
+}
+
+#app-content.mmc-app .mmc-table__actions {
+	text-align: end;
+	white-space: nowrap;
+}
+
+#app-content.mmc-app .mmc-table__actions .mmc-btn { margin-inline-start: var(--mmc-space-1); }
+#app-content.mmc-app .mmc-num { font-variant-numeric: var(--mmc-tab-num); text-align: end; }
+
+/* ── Deadline list (dashboard panels) ──────────────────────── */
+
+#app-content.mmc-app .mmc-deadline-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+#app-content.mmc-app .mmc-deadline-list__item + .mmc-deadline-list__item {
+	border-top: 1px solid var(--mmc-border);
+}
+
+#app-content.mmc-app .mmc-deadline-list__link,
+#app-content.mmc-app .mmc-deadline-list__item {
+	display: flex;
+	align-items: center;
+	gap: var(--mmc-space-3);
+	padding: var(--mmc-space-3) var(--mmc-space-2);
+	min-height: var(--mmc-touch);
+	border-radius: var(--mmc-radius-sm);
+}
+
+#app-content.mmc-app .mmc-deadline-list__link {
+	/* The link is a flex item inside display:flex __item — without flex+min-width:0
+	   it cannot shrink below min-content width and overflows narrow viewports. */
+	flex: 1 1 0;
+	min-width: 0;
+	text-decoration: none;
+	color: var(--mmc-text);
+}
+
+#app-content.mmc-app .mmc-deadline-list__link:hover {
+	background: var(--mmc-bg-soft);
+}
+
+#app-content.mmc-app .mmc-deadline-list__link:focus-visible {
+	outline: var(--mmc-focus);
+	outline-offset: var(--mmc-focus-offset);
+}
+
+#app-content.mmc-app .mmc-deadline-list__title {
+	font-weight: 600;
+	flex-shrink: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+#app-content.mmc-app .mmc-deadline-list__meta {
+	font-size: var(--mmc-fs-sm);
+	color: var(--mmc-muted);
+	/* Long meta text must ellipsize — without min-width:0 the flex item
+	   can't shrink below content width and shoves the status badge
+	   (flex-shrink:0, margin-inline-start:auto) fully off the card. */
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+#app-content.mmc-app .mmc-deadline-list__link .mmc-badge,
+#app-content.mmc-app .mmc-deadline-list__item > .mmc-badge {
+	margin-inline-start: auto;
+	flex-shrink: 0;
+}
+
+/* ── Contract hero (detail header) ─────────────────────────── */
+
+#app-content.mmc-app .mmc-hero {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-4);
+	align-items: flex-start;
+	justify-content: space-between;
+	background: var(--mmc-bg-card);
+	border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-lg);
+	padding: var(--mmc-space-5);
+}
+
+#app-content.mmc-app .mmc-hero__main { min-width: 0; flex: 1 1 240px; }
+
+#app-content.mmc-app .mmc-hero__title {
+	margin: 0 0 var(--mmc-space-1);
+	font-size: var(--mmc-fs-xl);
+	line-height: var(--mmc-line-tight);
+	/* Headings keep normal word breaks — anywhere tears mid-word on
+	   full lines (family defect nw-vis-mobile-h1-midword-break). */
+	overflow-wrap: break-word;
+	hyphens: auto;
+}
+
+#app-content.mmc-app .mmc-hero__meta {
+	margin: 0 0 var(--mmc-space-2);
+	color: var(--mmc-muted);
+}
+
+#app-content.mmc-app .mmc-hero__badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-2);
+}
+
+#app-content.mmc-app .mmc-hero__deadline {
+	flex: 0 1 auto;
+	min-width: 200px;
+	background: var(--mmc-bg-soft);
+	border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-md);
+	padding: var(--mmc-space-3) var(--mmc-space-4);
+}
+
+#app-content.mmc-app .mmc-hero__cancel-by {
+	margin: 0;
+	font-size: var(--mmc-fs-lg);
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	gap: var(--mmc-space-2);
+}
+
+#app-content.mmc-app .mmc-hero__deadline-note {
+	margin: var(--mmc-space-1) 0 0;
+	font-size: var(--mmc-fs-sm);
+	color: var(--mmc-muted);
+}
+
+#app-content.mmc-app .mmc-detail-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-2);
+	margin-block: var(--mmc-space-3);
+}
+
+/* ── Definition list (detail facts) ────────────────────────── */
+
+#app-content.mmc-app .mmc-dl {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+#app-content.mmc-app .mmc-dl__row {
+	display: flex;
+	gap: var(--mmc-space-3);
+	padding: var(--mmc-space-2) 0;
+	border-bottom: 1px solid var(--mmc-border);
+}
+
+#app-content.mmc-app .mmc-dl__row:last-child { border-bottom: none; }
+
+#app-content.mmc-app .mmc-dl__row dt {
+	flex: 0 0 9rem;
+	font-weight: 600;
+	color: var(--mmc-muted);
+	font-size: var(--mmc-fs-sm);
+	align-self: center;
+	/* NC core pins dl dt at 130px + nowrap + end-align (apps.css); the pin
+	   clips real labels. Logical-start text + wrap; flex-basis owns the box. */
+	width: auto;
+	max-width: 100%;
+	padding: 0;
+	text-align: start;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+#app-content.mmc-app .mmc-dl__row dd {
+	margin: 0;
+	flex: 1;
+	overflow-wrap: anywhere;
+}
+
+#app-content.mmc-app .mmc-cost-rollup {
+	margin: 0;
+	font-size: var(--mmc-fs-lg);
+	font-weight: 700;
+	font-variant-numeric: var(--mmc-tab-num);
+}
+
+/* ── Document + event lists ────────────────────────────────── */
+
+#app-content.mmc-app .mmc-doc-list,
+#app-content.mmc-app .mmc-event-list {
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+#app-content.mmc-app .mmc-doc-list { list-style: none; }
+#app-content.mmc-app .mmc-event-list { padding-inline-start: var(--mmc-space-5); }
+
+#app-content.mmc-app .mmc-doc-list__item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--mmc-space-2);
+	padding: var(--mmc-space-2) 0;
+	border-bottom: 1px solid var(--mmc-border);
+}
+
+#app-content.mmc-app .mmc-doc-list__item:last-child { border-bottom: none; }
+#app-content.mmc-app .mmc-doc-list__name {
+	font-weight: 600;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	flex: 1 1 160px;
+}
+
+#app-content.mmc-app .mmc-event-list__item {
+	padding: var(--mmc-space-1) 0;
+	display: flex;
+	gap: var(--mmc-space-3);
+	align-items: baseline;
+}
+
+#app-content.mmc-app .mmc-event-list__type { font-weight: 600; }
+
+/* ── Pickers (combobox + chips) ────────────────────────────── */
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-picker {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-2);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-picker__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-2);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-picker__chips:empty { display: none; }
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--mmc-space-1);
+	padding: var(--mmc-space-1) var(--mmc-space-2) var(--mmc-space-1) var(--mmc-space-3);
+	border: 1px solid var(--mmc-border-strong);
+	border-radius: var(--mmc-radius-pill);
+	background: var(--mmc-bg-soft);
+	font-size: var(--mmc-fs-sm);
+	max-width: 100%;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-chip__label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-chip__remove {
+	min-width: var(--mmc-touch);
+	min-height: var(--mmc-touch);
+	margin: calc(-1 * var(--mmc-space-1)) calc(-1 * var(--mmc-space-1)) calc(-1 * var(--mmc-space-1)) 0;
+	border: none;
+	background: transparent;
+	color: var(--mmc-muted);
+	font-size: var(--mmc-fs-lg);
+	line-height: 1;
+	cursor: pointer;
+	border-radius: var(--mmc-radius-pill);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-chip__remove:hover { color: var(--mmc-danger-ink); }
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-chip__remove:focus-visible {
+	outline: var(--mmc-focus);
+	outline-offset: var(--mmc-focus-offset);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-picker__results {
+	position: absolute;
+	inset-inline: 0;
+	top: 100%;
+	z-index: 20;
+	margin: var(--mmc-space-1) 0 0;
+	padding: var(--mmc-space-1);
+	list-style: none;
+	background: var(--mmc-bg-card);
+	border: 1px solid var(--mmc-border-strong);
+	border-radius: var(--mmc-radius-md);
+	box-shadow: var(--mmc-shadow-md);
+	max-height: 16rem;
+	overflow-y: auto;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-picker__result {
+	padding: var(--mmc-space-2) var(--mmc-space-3);
+	min-height: var(--mmc-touch);
+	display: flex;
+	align-items: center;
+	border-radius: var(--mmc-radius-sm);
+	cursor: pointer;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-picker__result:hover,
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-picker__result:focus {
+	background: var(--mmc-tint-info);
+	outline: none;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-picker__empty {
+	padding: var(--mmc-space-2) var(--mmc-space-3);
+	min-height: var(--mmc-touch);
+	display: flex;
+	align-items: center;
+	border-radius: var(--mmc-radius-sm);
+	color: var(--mmc-muted);
+	font-style: italic;
+	cursor: default;
+}
+
+/* ── Callouts (reuses tint tokens; border + icon, not color-only) ── */
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-callout {
+	border: 1px solid var(--mmc-border);
+	border-inline-start: 4px solid var(--mmc-primary);
+	border-radius: var(--mmc-radius-md);
+	padding: var(--mmc-space-4);
+	margin-block: var(--mmc-space-4);
+	background: var(--mmc-tint-info);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-callout--warning {
+	border-inline-start-color: var(--color-warning, #eca700);
+	background: var(--mmc-tint-warning);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-callout__title {
+	margin: 0 0 var(--mmc-space-2);
+	font-size: var(--mmc-fs-lg);
+}
+
+/* ── Misc text / state helpers ─────────────────────────────── */
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-empty {
+	padding: var(--mmc-space-5);
+	text-align: center;
+	color: var(--mmc-muted);
+	background: var(--mmc-bg-soft);
+	border: 1px dashed var(--mmc-border-strong);
+	border-radius: var(--mmc-radius-md);
+	margin: 0;
+}
+/* One frame per surface: inside a panel or card the dashed box becomes
+   box-in-a-box. Strip the chrome there; standalone list empties keep it. */
+#app-content.mmc-app .mmc-panel .mmc-empty,
+#app-content.mmc-app .mmc-card .mmc-empty {
+	background: none;
+	border: none;
+	padding: var(--mmc-space-3) var(--mmc-space-2);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-loading {
+	padding: var(--mmc-space-5);
+	color: var(--mmc-muted);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-muted { color: var(--mmc-muted); }
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-text--danger { color: var(--mmc-danger-ink); }
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-link {
+	color: var(--mmc-primary);
+	text-decoration: none;
+	font-weight: 600;
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-link:hover { text-decoration: underline; }
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-link:focus-visible {
+	outline: var(--mmc-focus);
+	outline-offset: var(--mmc-focus-offset);
+	border-radius: var(--mmc-radius-sm);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-copy-row {
+	display: flex;
+	gap: var(--mmc-space-2);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-copy-row .mmc-input { flex: 1; }
+
+#app-content.mmc-app .mmc-steps {
+	margin: 0;
+	padding-inline-start: var(--mmc-space-5);
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-2);
+}
+
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-import-result { margin-block-start: var(--mmc-space-4); }
+
+/* ── Native dialog (party modal) ───────────────────────────── */
+
+dialog.mmc-dialog {
+	border: 1px solid var(--mmc-border-strong);
+	border-radius: var(--mmc-radius-lg);
+	padding: var(--mmc-space-5);
+	width: min(34rem, calc(100vw - 2 * var(--mmc-space-4)));
+	max-height: 85dvh;
+	overflow-y: auto;
+	background: var(--mmc-bg-card);
+	color: var(--mmc-text);
+}
+
+dialog.mmc-dialog::backdrop {
+	background: var(--mmc-scrim);
+}
+
+dialog.mmc-dialog form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-3);
+}
+
+.mmc-dialog__title {
+	margin: 0 0 var(--mmc-space-2);
+	font-size: var(--mmc-fs-xl);
+}
+
+/* ── Responsive: tables scroll; hero + toolbar stack on phones ── */
+
+@media (max-width: 768.98px) {
+	/* ≤768px (Nextcloud mobile boundary): row-action buttons get the same
+	   44px touch floor as primary controls — 36px is a desktop-pointer
+	   compromise, unusable on touchscreens. */
+	.mmc-btn--small { min-height: var(--mmc-touch, 44px); min-width: var(--mmc-touch, 44px); }
+	/* Filter chips are buttons too — same 44px floor on touch. */
+	.mmc-chip--filter { min-height: var(--mmc-touch, 44px); }
+
+	#app-content.mmc-app .mmc-hero { flex-direction: column; }
+	#app-content.mmc-app .mmc-hero__deadline { width: 100%; }
+	#app-content.mmc-app .mmc-dl__row { flex-direction: column; gap: 0; }
+	#app-content.mmc-app .mmc-dl__row dt { flex-basis: auto; }
+	:is(#app-content.mmc-app, .mmc-dialog) .mmc-inline-form { flex-direction: column; align-items: stretch; }
+	:is(#app-content.mmc-app, .mmc-dialog) .mmc-inline-form .mmc-input,
+	:is(#app-content.mmc-app, .mmc-dialog) .mmc-inline-form .mmc-select { width: 100%; max-width: 100%; }
+}
+
+/* ── Forced colors + reduced motion ────────────────────────── */
+
+@media (forced-colors: active) {
+	#app-content.mmc-app .mmc-panel,
+	#app-content.mmc-app .mmc-stat,
+	#app-content.mmc-app .mmc-hero,
+	:is(#app-content.mmc-app, .mmc-dialog) .mmc-check,
+	:is(#app-content.mmc-app, .mmc-dialog) .mmc-chip,
+	:is(#app-content.mmc-app, .mmc-dialog) .mmc-callout,
+	:is(#app-content.mmc-app, .mmc-dialog) .mmc-picker__results {
+		border: 1px solid ButtonBorder;
+	}
+	:is(#app-content.mmc-app, .mmc-dialog) .mmc-check:has(input:checked) {
+		outline: 2px solid Highlight;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#app-content.mmc-app .mmc-deadline-list__link,
+	:is(#app-content.mmc-app, .mmc-dialog) .mmc-picker__result,
+	:is(#app-content.mmc-app, .mmc-dialog) .mmc-chip__remove {
+		transition: none;
+	}
+}
+
+/* ── Shell additions: dialog internals + filter summary ────── */
+
+.mmc-dialog__form {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	min-width: 0;
+}
+
+.mmc-dialog__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--mmc-space-3);
+	padding-block-end: var(--mmc-space-3);
+	border-bottom: 1px solid var(--mmc-border);
+}
+
+.mmc-dialog__close {
+	/* 44px touch target, icon-only */
+	min-width: var(--mmc-touch, 44px);
+	min-height: var(--mmc-touch, 44px);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--mmc-fs-xl);
+	line-height: 1;
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: var(--mmc-radius-sm);
+	color: var(--mmc-muted);
+	cursor: pointer;
+}
+
+.mmc-dialog__close:hover {
+	background: var(--mmc-bg-soft);
+	color: var(--mmc-text);
+}
+
+.mmc-dialog__close:focus-visible {
+	outline: 3px solid var(--color-primary-element);
+	outline-offset: -2px;
+}
+
+/* Overlay armor (overlay_toast_button_armor_gap): the close is a <button> on
+ * a body-mounted overlay — core repaints width/margin/padding/border on
+ * button:not(.button-vue,[class^=vs__]) (0,1,1) and margin on
+ * :not(.app-navigation-entry-button) (0,2,1). Pin the repainted properties
+ * !important on overlay-scoped selectors. */
+dialog.mmc-dialog button.mmc-dialog__close,
+.mmc-dialog button.mmc-dialog__close,
+[role="dialog"] button.mmc-dialog__close,
+[role="alertdialog"] button.mmc-dialog__close {
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+	border: 1px solid transparent !important;
+	border-radius: var(--mmc-radius-sm);
+	min-width: var(--mmc-touch);
+	min-height: var(--mmc-touch);
+}
+
+.mmc-dialog__body {
+	padding-block: var(--mmc-space-4);
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-4);
+	overflow-y: auto;
+	min-height: 0;
+}
+
+.mmc-dialog__text {
+	margin: 0;
+	color: var(--mmc-text);
+	line-height: var(--mmc-line-base, 1.45);
+}
+
+.mmc-dialog__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--mmc-space-3);
+	padding-block-start: var(--mmc-space-4);
+	border-top: 1px solid var(--mmc-border);
+}
+
+dialog.mmc-dialog--wide {
+	width: min(52rem, calc(100vw - 2 * var(--mmc-space-4)));
+}
+
+/* Active-filter summary under a mmc-filter-panel (§3.6b) */
+#app-content.mmc-app .mmc-filter-summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--mmc-space-2);
+	padding: var(--mmc-space-3) var(--mmc-space-5);
+	border-top: 1px dashed var(--mmc-border);
+}
+
+#app-content.mmc-app .mmc-filter-summary__label {
+	font-size: var(--mmc-fs-sm);
+	font-weight: 600;
+	color: var(--mmc-muted);
+}
+
+#app-content.mmc-app .mmc-chip--filter {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--mmc-space-1);
+	min-height: 32px;
+	padding: 0 var(--mmc-space-3);
+	border: 1px solid var(--mmc-form-border, var(--color-border-maxcontrast));
+	border-radius: 999px;
+	background: var(--mmc-bg-soft);
+	color: var(--mmc-text);
+	font-size: var(--mmc-fs-sm);
+	cursor: pointer;
+}
+
+#app-content.mmc-app .mmc-chip--filter:hover { background: var(--mmc-bg-hover, var(--color-background-hover)); }
+
+@media (max-width: 768.98px) {
+	.mmc-dialog__actions { flex-direction: column-reverse; align-items: stretch; }
+	.mmc-dialog__actions .mmc-btn { width: 100%; }
+}

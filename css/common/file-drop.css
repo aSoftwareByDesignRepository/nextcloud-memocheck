@@ -1,0 +1,98 @@
+/* File upload controls — canonical recipe (DESIGN-SYSTEM file-upload).
+ * Shared component: apps/_shared/file-drop (synced — do not edit in-app).
+ *
+ * The native picker chrome is never user-facing (native_file_input_unstyled):
+ * the real <input type="file"> stays clipped (.mmc-visually-hidden) while a
+ * deliberate trigger does the job — a drop zone on import-style surfaces or
+ * a compact button+filename row for in-form fields. js/common/file-drop.js
+ * self-wires zones marked [data-file-drop]. */
+
+/* Zone variant — primary upload/import surfaces (drag & drop target). */
+.mmc-file-drop {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--mmc-space-1, 4px);
+	min-height: 96px;
+	padding: var(--mmc-space-3, 12px) var(--mmc-space-4, 16px);
+	border: 2px dashed var(--mmc-form-border, var(--color-border-maxcontrast, var(--color-border)));
+	border-radius: var(--mmc-radius-md, 8px);
+	background: var(--color-main-background);
+	color: var(--color-main-text);
+	text-align: center;
+	cursor: pointer;
+	transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+.mmc-file-drop:hover,
+.mmc-file-drop.is-dragover {
+	border-color: var(--color-primary-element);
+	background: var(--color-background-hover);
+}
+.mmc-file-drop:focus-visible {
+	outline: var(--mmc-focus, 3px solid var(--color-primary-element));
+	outline-offset: var(--mmc-focus-offset, 2px);
+}
+.mmc-file-drop__icon {
+	color: var(--color-primary-element);
+}
+.mmc-file-drop__title {
+	font-weight: 600;
+}
+.mmc-file-drop__subtitle {
+	font-size: var(--mmc-fs-sm, 0.875rem);
+	color: var(--color-text-maxcontrast);
+}
+.mmc-file-drop.is-filled .mmc-file-drop__subtitle {
+	color: var(--color-main-text);
+	font-weight: 600;
+}
+
+/* The real input is clipped, not display:none — clip keeps it
+   keyboard-focusable (and label-for/.click()/setInputFiles working). Use
+   this class OR the app's *-visually-hidden/*-sr-only utility. */
+.mmc-file-drop__input,
+.mmc-file-pick__input {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip-path: inset(50%) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+/* Compact variant — in-form single-file fields (button + filename row). */
+.mmc-file-pick {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--mmc-space-2, 8px);
+	flex-wrap: wrap;
+}
+.mmc-file-pick__name {
+	font-size: var(--mmc-fs-sm, 0.875rem);
+	color: var(--color-text-maxcontrast);
+}
+.mmc-file-pick.is-filled .mmc-file-pick__name {
+	color: var(--color-main-text);
+	font-weight: 600;
+}
+
+/* Label-wrapped variant: the clipped input keeps tab order, so the zone's
+   :focus-within must light the visible trigger (WCAG 2.4.7). */
+[data-file-drop]:focus-within .mmc-file-pick .mmc-btn,
+[data-file-drop]:focus-within .mmc-file-pick [data-file-drop-trigger] {
+	outline: var(--mmc-focus, 3px solid var(--color-primary-element));
+	outline-offset: var(--mmc-focus-offset, 2px);
+}
+
+@media (forced-colors: active) {
+	.mmc-file-drop { border-color: ButtonBorder; }
+	.mmc-file-drop:hover, .mmc-file-drop.is-dragover { border-color: Highlight; }
+	.mmc-file-pick__name { color: ButtonText; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.mmc-file-drop { transition: none; }
+}

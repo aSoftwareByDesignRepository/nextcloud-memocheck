@@ -1,0 +1,883 @@
+/* Shell chrome parity with arbeitszeitcheck (prefix dc-). */
+/* ── Skip link / live regions ─────────────────────────────── */
+.mmc-skip-link {
+	min-height: var(--mmc-touch, 44px);
+	position: absolute;
+	left: -9999px;
+	top: var(--mmc-space-2);
+	padding: var(--mmc-space-2) var(--mmc-space-4);
+	background: var(--color-primary-element);
+	color: var(--color-primary-element-text);
+	border-radius: var(--mmc-radius-sm);
+	z-index: 1000;
+	font-weight: 600;
+	text-decoration: none;
+}
+.mmc-skip-link:focus,
+.mmc-skip-link:focus-visible {
+	left: var(--mmc-space-3);
+	outline: 3px solid var(--color-primary-element-text);
+	outline-offset: 2px;
+}
+
+/* ===== Skip links (AZ parity) — CRITICAL =====
+ * The nav skip link is the first child of the flex app wrapper. Without
+ * position:absolute it becomes a full-height flex column and destroys the
+ * sidebar/content layout. Hide off-screen until :focus / :focus-visible.
+ */
+#content.app-memocheck .skip-link,
+#content.app-memocheck a.mmc-skip-link--nav {
+	position: absolute !important;
+	left: -9999px;
+	top: var(--mmc-space-2, 8px);
+	z-index: 10000;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	min-height: 44px;
+	width: max-content;
+	max-width: calc(100vw - 1rem);
+	height: auto;
+	margin: 0;
+	padding: var(--mmc-space-2, 8px) var(--mmc-space-4, 16px);
+	flex: none;
+	align-self: flex-start;
+	box-sizing: border-box;
+	background: var(--color-primary-element);
+	color: var(--color-primary-element-text);
+	border-radius: var(--mmc-radius-sm, 6px);
+	font-weight: 600;
+	text-decoration: none;
+	line-height: 1.3;
+}
+#content.app-memocheck .skip-link:focus,
+#content.app-memocheck .skip-link:focus-visible,
+#content.app-memocheck a.mmc-skip-link--nav:focus,
+#content.app-memocheck a.mmc-skip-link--nav:focus-visible {
+	left: 6px;
+	top: 6px;
+	outline: 3px solid var(--color-primary-element-text);
+	outline-offset: 2px;
+}
+#content.app-memocheck #memocheck-app,
+#content.app-memocheck .memocheck-app {
+	position: relative;
+}
+
+/* Buttons — AZ components.css touch targets (WCAG 2.5.5) */
+#content.app-memocheck .mmc-btn,
+#content.app-memocheck .button,
+#content.app-memocheck button.button,
+#content.app-memocheck a.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--mmc-space-2, 0.5rem);
+	/* px token, not rem: NC root font-size can be 15px → 2.75rem = 41.25px,
+	 * below the 44px touch floor. --mmc-touch is an absolute guarantee. */
+	min-height: var(--mmc-touch, 44px);
+	min-width: var(--mmc-touch, 44px);
+	padding: 0.625rem 1.15rem;
+	box-sizing: border-box;
+	border-radius: var(--mmc-radius-md, 12px);
+	font-weight: 600;
+	line-height: 1.25;
+	text-decoration: none;
+	cursor: pointer;
+}
+#content.app-memocheck .mmc-btn--sm,
+#content.app-memocheck .button.small,
+#content.app-memocheck .button--sm {
+	/* WCAG / product: touch targets ≥44×44 — never ship 36px “compact” chrome */
+	min-height: var(--mmc-touch, 44px);
+	min-width: var(--mmc-touch, 44px);
+	padding: 0.35rem 0.75rem;
+}
+/* ===== END AZ skip/btn parity ===== */
+
+/* ===== AZ content surfaces — cards/sections/buttons (match azc-card / azc-btn) ===== */
+#content.app-memocheck #app-content .mmc-card,
+#content.app-memocheck #app-content .mmc-section,
+#content.app-memocheck #app-content .mmc-filter-panel {
+	background: var(--mmc-bg-card, var(--color-main-background));
+	border: 1px solid var(--mmc-border, var(--mmc-form-border));
+	border-radius: var(--mmc-radius-md, 12px);
+	box-shadow: var(--mmc-shadow-sm, 0 1px 2px color-mix(in srgb, var(--color-main-text) 8%, transparent));
+	box-sizing: border-box;
+}
+#content.app-memocheck #app-content .mmc-card,
+#content.app-memocheck #app-content .mmc-section {
+	padding: var(--mmc-space-5, 24px);
+	margin-top: var(--mmc-space-5, 24px);
+}
+#content.app-memocheck #app-content .mmc-section:first-child,
+#content.app-memocheck #app-content .mmc-main > .mmc-section:first-of-type,
+#content.app-memocheck #app-content .mmc-main > .mmc-card:first-of-type,
+#content.app-memocheck #app-content .mmc-main > .mmc-filter-panel:first-of-type {
+	margin-top: 0;
+}
+#content.app-memocheck #app-content .mmc-section__title,
+#content.app-memocheck #app-content .mmc-card__title {
+	margin: 0 0 var(--mmc-space-3, 12px);
+	font-size: var(--mmc-fs-lg, 1.125rem);
+	font-weight: 600;
+	line-height: var(--mmc-line-tight, 1.2);
+	color: var(--mmc-text, var(--color-main-text));
+}
+/*
+ * Bachus / AZ parity: structured cards must match Filter panel chrome.
+ * Plain .mmc-card { padding } above is (2,2,0) — without this peer rule, list
+ * headers stay inset on white and look nothing like dc-filter-panel__head.
+ */
+#content.app-memocheck #app-content .mmc-card:has(.mmc-card__header),
+#content.app-memocheck #app-content .mmc-card:has(.mmc-card__body),
+#content.app-memocheck #app-content .mmc-filter-panel {
+	padding: 0;
+	overflow: hidden;
+}
+#content.app-memocheck #app-content .mmc-filter-panel__head,
+#content.app-memocheck #app-content .mmc-filter-panel > header,
+#content.app-memocheck #app-content .mmc-card__header {
+	padding: var(--mmc-space-5, 24px);
+	border-bottom: 1px solid var(--mmc-border, var(--color-border));
+	background: var(--mmc-bg-soft, color-mix(in srgb, var(--color-main-background) 96%, var(--color-main-text) 4%));
+}
+#content.app-memocheck #app-content .mmc-card__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--mmc-space-3, 12px) var(--mmc-space-4, 16px);
+}
+#content.app-memocheck #app-content .mmc-card__header .mmc-card__title {
+	margin: 0;
+}
+#content.app-memocheck #app-content .mmc-card__header .mmc-card__lead {
+	margin: var(--mmc-space-2, 8px) 0 0;
+	max-width: 65ch;
+	font-size: var(--mmc-fs-sm, 0.875rem);
+	line-height: var(--mmc-line-base, 1.5);
+	color: var(--mmc-muted, var(--color-text-maxcontrast));
+}
+#content.app-memocheck #app-content .mmc-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-4, 16px);
+	padding: var(--mmc-space-5, 24px);
+}
+/* Empty JS mount points must not consume a gap slot — an empty list region
+   would add a phantom band inside the card body. :empty un-matches as soon
+   as JS fills the node. */
+#content.app-memocheck #app-content .mmc-card__body > :empty {
+	display: none;
+}
+#content.app-memocheck #app-content .mmc-card__body--table {
+	padding: 0;
+}
+#content.app-memocheck #app-content .mmc-filter-panel__form,
+#content.app-memocheck #app-content .mmc-filter-panel__body,
+#content.app-memocheck #app-content .mmc-filter-panel > form,
+#content.app-memocheck #app-content .mmc-filter-panel > .form {
+	padding: var(--mmc-space-5, 24px);
+}
+/* Body already pads — nested form must not double the inset (Claim / Assets). */
+#content.app-memocheck #app-content .mmc-filter-panel__body > .mmc-filter-panel__form,
+#content.app-memocheck #app-content .mmc-filter-panel__body > form.mmc-filter-panel__form,
+#content.app-memocheck #app-content .mmc-filter-panel__body > form {
+	padding: 0;
+}
+/* Buttons — AZ azc-btn uses radius-md (12px), not sm */
+#content.app-memocheck #app-content .mmc-btn,
+#content.app-memocheck #app-content .button,
+#content.app-memocheck #app-content button.button,
+#content.app-memocheck #app-content a.button {
+	border-radius: var(--mmc-radius-md, 12px);
+	min-height: var(--mmc-touch, 44px);
+	padding: 0.625rem 1.15rem;
+	font-weight: 600;
+}
+#content.app-memocheck #app-content .mmc-btn--sm,
+#content.app-memocheck #app-content .button.small,
+#content.app-memocheck #app-content .button--sm {
+	border-radius: var(--mmc-radius-sm, 6px);
+	min-height: 44px;
+	min-width: 44px;
+	padding: 0.35rem 0.75rem;
+}
+#content.app-memocheck #app-content .mmc-table-wrap {
+	border: 1px solid var(--mmc-border, var(--color-border));
+	border-radius: var(--mmc-radius-md, 12px);
+	overflow-x: auto;
+	overflow-y: visible;
+	background: var(--mmc-bg-card, var(--color-main-background));
+}
+/* §3.7 one frame: inside a card/section/dialog the wrap drops its own
+   box — the outer frame is the only frame. Dialog rules stay bare:
+   <dialog> renders in the top layer outside #content. */
+#content.app-memocheck #app-content .mmc-card .mmc-table-wrap,
+#content.app-memocheck #app-content .section .mmc-table-wrap,
+#content.app-memocheck #app-content .mmc-card .table-container,
+#content.app-memocheck #app-content .mmc-card .table-responsive,
+.mmc-dialog .mmc-table-wrap {
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+/* Empty states — AZ-like bordered soft panel (never page how-to guides) */
+#content.app-memocheck #app-content .mmc-empty:not(.mmc-page-guide),
+#content.app-memocheck #app-content .mmc-empty-state {
+	border: 1px solid var(--mmc-border-strong, var(--color-border));
+	border-radius: var(--mmc-radius-md, 12px);
+	padding: var(--mmc-space-7, 48px) var(--mmc-space-5, 24px);
+	text-align: center;
+	background: var(--mmc-bg-soft, transparent);
+}
+/* ===== END AZ content surfaces ===== */
+
+
+/* ===== AZ table parity (prefix dc) =====
+ * Matches arbeitszeitcheck/css/common/components.css table chrome.
+ * Covers both .mmc-table and legacy .table / .grid-table.
+ */
+#content.app-memocheck .mmc-table-wrap,
+#content.app-memocheck .table-container,
+#content.app-memocheck .table-responsive {
+	overflow-x: auto;
+	overflow-y: visible;
+	border: 1px solid var(--mmc-border, var(--color-border));
+	border-radius: var(--mmc-radius-md, 12px);
+	background-color: var(--mmc-bg-card, var(--color-main-background));
+	-webkit-overflow-scrolling: touch;
+	width: 100%;
+	box-sizing: border-box;
+}
+/* Same one-frame rule for the flat wrap selectors above (1-ID tier). */
+#content.app-memocheck .mmc-card .mmc-table-wrap,
+#content.app-memocheck .section .mmc-table-wrap,
+#content.app-memocheck .mmc-card .table-container,
+#content.app-memocheck .mmc-card .table-responsive,
+.mmc-dialog .mmc-table-wrap,
+.mmc-dialog .table-container,
+.mmc-dialog .table-responsive {
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+#content.app-memocheck .mmc-table,
+#content.app-memocheck .table,
+#content.app-memocheck .grid-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--mmc-fs-sm, 0.875rem);
+	margin-bottom: 0;
+}
+#content.app-memocheck .mmc-table thead,
+#content.app-memocheck .table thead,
+#content.app-memocheck .grid-table thead {
+	background-color: var(--color-background-dark, var(--mmc-bg-stripe, transparent));
+}
+#content.app-memocheck .mmc-table th,
+#content.app-memocheck .table th,
+#content.app-memocheck .grid-table th {
+	padding: var(--mmc-space-3, 0.75rem) var(--mmc-space-4, 1rem);
+	text-align: left;
+	font-weight: 600;
+	color: var(--mmc-text, var(--color-main-text));
+	border-bottom: 1px solid var(--mmc-border, var(--color-border));
+	white-space: normal;
+	overflow-wrap: break-word;
+	vertical-align: middle;
+	background-color: var(--color-background-dark, var(--mmc-bg-stripe, color-mix(in srgb, var(--color-main-text) 12%, transparent)));
+}
+#content.app-memocheck .mmc-table td,
+#content.app-memocheck .table td,
+#content.app-memocheck .grid-table td {
+	padding: var(--mmc-space-3, 0.75rem) var(--mmc-space-4, 1rem);
+	border-bottom: 1px solid var(--mmc-border, var(--color-border));
+	color: var(--mmc-text, var(--color-main-text));
+	vertical-align: middle;
+}
+#content.app-memocheck .mmc-table tbody tr:last-child td,
+#content.app-memocheck .table tbody tr:last-child td,
+#content.app-memocheck .grid-table tbody tr:last-child td {
+	border-bottom: none;
+}
+#content.app-memocheck .mmc-table.table--hover tbody tr:hover,
+#content.app-memocheck .mmc-table--hover tbody tr:hover,
+#content.app-memocheck .table--hover tbody tr:hover,
+#content.app-memocheck .grid-table.table--hover tbody tr:hover {
+	background-color: var(--color-background-hover);
+}
+/* ===== END AZ table parity ===== */
+
+
+.mmc-sr-only {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	min-width: 0 !important;
+	min-height: 0 !important;
+	max-width: 1px !important;
+	max-height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0 0 0 0) !important;
+	clip-path: inset(50%) !important;
+	white-space: nowrap !important;
+	inset-inline-start: 0 !important;
+	inset-block-start: 0 !important;
+}
+
+/* ── App shell ─────────────────────────────────────────────── */
+/* Sidebar alignment: see navigation.css (canonical); keep minimal guard here too */
+#content.app-memocheck #app-navigation .nav-menu a,
+#content.app-memocheck #app-navigation .nav-submenu a,
+#content.app-memocheck #app-navigation .nav-parent-toggle {
+	justify-content: flex-start;
+	text-align: left;
+}
+
+#app-content.mmc-app {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	text-align: left;
+	min-height: 100%;
+	background: var(--mmc-bg-soft);
+}
+#app-content.mmc-app #app-content-wrapper.mmc-shell {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	text-align: left;
+	width: 100%;
+	max-width: none;
+	/* The wrapper is a flex item of the scrollport's column above. Default
+	   flex-shrink:1 + NC core's explicit min-height:100% let it shrink to
+	   exactly one viewport when content is taller — the bottom padding then
+	   sits inside the shrunken box while main overflows past it, painting
+	   pages flush to the scrollport edge (shell_wrapper_shrink_bottom_gap).
+	   flex:0 0 auto keeps the item at max(content, min-height:100%) so the
+	   space-7 bottom padding is real on every page. */
+	flex: 0 0 auto;
+	margin: 0;
+	padding: var(--mmc-space-5) var(--mmc-space-5) var(--mmc-space-7);
+	/* Notched phones: keep CTAs clear of home indicator (NC mobile) */
+	padding-left: max(var(--mmc-space-5), env(safe-area-inset-left, 0px));
+	padding-right: max(var(--mmc-space-5), env(safe-area-inset-right, 0px));
+	padding-bottom: max(var(--mmc-space-7), env(safe-area-inset-bottom, 0px));
+	box-sizing: border-box;
+}
+#app-content.mmc-app--dashboard .mmc-dashboard-alerts .mmc-callout {
+	margin: 0;
+}
+#app-content.mmc-app #mmc-main-content.mmc-main,
+#app-content.mmc-app #mmc-main-content.mmc-main {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	text-align: left;
+	gap: var(--mmc-space-5);
+	outline: none;
+}
+#app-content.mmc-app--admin-notifications #mmc-main-content,
+#app-content.mmc-app--admin-settings #mmc-main-content {
+	gap: var(--mmc-space-4);
+}
+#mmc-main-content.mmc-main:focus-visible,
+#mmc-main-content.mmc-main:focus-visible {
+	outline: var(--mmc-focus, 3px solid var(--color-primary-element));
+	outline-offset: var(--mmc-focus-offset, 2px);
+}
+
+/* Heading contrast in all NC themes */
+#app-content.mmc-app h1,
+#app-content.mmc-app h2,
+#app-content.mmc-app h3 {
+	color: var(--mmc-text) !important;
+	opacity: 1 !important;
+}
+
+/* ── Header / breadcrumb ───────────────────────────────────── */
+.mmc-page-header {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-3);
+	margin-bottom: var(--mmc-space-5);
+}
+#app-content.mmc-app .mmc-breadcrumb {
+	font-size: var(--mmc-fs-sm);
+	line-height: var(--mmc-line-tight);
+	color: var(--mmc-muted);
+}
+#app-content.mmc-app .mmc-breadcrumb__list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+#app-content.mmc-app .mmc-breadcrumb__item {
+	display: inline-flex;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	max-width: 100%;
+}
+#app-content.mmc-app .mmc-breadcrumb__item:not(:last-child)::after {
+	content: '/';
+	margin-inline: var(--mmc-space-2);
+	color: var(--mmc-muted);
+	font-weight: 400;
+	opacity: 0.65;
+	pointer-events: none;
+	user-select: none;
+}
+#app-content.mmc-app .mmc-breadcrumb__link {
+	color: var(--color-primary-element);
+	font-weight: 600;
+	text-decoration: none;
+	border-radius: var(--mmc-radius-sm);
+	padding-block: 2px;
+	/* WCAG 2.5.8: the anchor is the target — give it a >=24px box
+	   (was ~20px text-line; ds_chrome sweep touch probe). */
+	display: inline-flex;
+	align-items: center;
+	min-block-size: 24px;
+}
+#app-content.mmc-app .mmc-breadcrumb__link:hover {
+	text-decoration: underline;
+}
+#app-content.mmc-app .mmc-breadcrumb__link:focus-visible {
+	outline: var(--mmc-focus);
+	outline-offset: var(--mmc-focus-offset);
+}
+#app-content.mmc-app .mmc-breadcrumb__text {
+	color: var(--mmc-muted);
+	font-weight: 500;
+}
+#app-content.mmc-app .mmc-breadcrumb__item--current {
+	color: var(--mmc-text);
+	min-width: 0;
+}
+#app-content.mmc-app .mmc-breadcrumb__current {
+	font-weight: 600;
+	color: var(--mmc-text);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: min(100%, 28rem);
+}
+/* Mobile-first: icon + title; actions full-width below (no 3-col squeeze at 320px) */
+.mmc-page-header__main {
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr);
+	gap: var(--mmc-space-3) var(--mmc-space-4);
+	align-items: start;
+}
+.mmc-page-header__actions {
+	grid-column: 1 / -1;
+	justify-content: flex-start;
+}
+/* ≥768px tablet+: icon | title | actions on one row (NC tablet / desktop) */
+@media (min-width: 769px) {
+	.mmc-page-header__main {
+		/* minmax(0,…) — the title column must be able to shrink below its
+		   min-content (long compounds, inline chips), else it shoves the
+		   actions column off the card. Same rule as the mobile track. */
+		grid-template-columns: 56px minmax(0, 1fr) auto;
+		gap: var(--mmc-space-4);
+	}
+	.mmc-page-header__actions {
+		grid-column: auto;
+		justify-content: flex-end;
+	}
+}
+.mmc-page-header__icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	border-radius: var(--mmc-radius-md);
+	background: var(--mmc-tint-info);
+	color: var(--color-primary-element);
+}
+.mmc-page-header__icon-svg {
+	width: 28px;
+	height: 28px;
+	max-width: none;
+	stroke: currentColor;
+	fill: none;
+	color: inherit;
+	stroke-width: var(--mmc-icon-stroke, 2);
+}
+.mmc-page-header__text h1 {
+	margin: 0 0 var(--mmc-space-1);
+	font-size: var(--mmc-fs-2xl);
+	line-height: var(--mmc-line-tight);
+	/* Long compounds (de "Zugriffssteuerung") must wrap or hyphenate —
+	   never clip mid-glyph at the 320px viewport edge. break-word (not
+	   anywhere): headings keep normal word breaks and only split as a
+	   last resort — anywhere tears mid-word on full lines. */
+	overflow-wrap: break-word;
+	hyphens: auto;
+}
+/* ≤480px phone: the title track is ~200px (viewport − shell padding − 56px
+   icon − gap). fs-2xl brand compounds ("NachweisCheck" ≈ 215px) overflow
+   it and break-word tears mid-word — family defect
+   nw-vis-mobile-h1-midword-break. fs-xl keeps the word inside the track;
+   break-word stays last-resort for genuinely overlong words. */
+@media (max-width: 480px) {
+	.mmc-page-header__text h1 {
+		font-size: var(--mmc-fs-xl);
+	}
+}
+.mmc-page-header__lead {
+	margin: 0;
+	color: var(--mmc-muted);
+	font-size: var(--mmc-fs-md);
+	line-height: var(--mmc-line-base);
+	max-width: 60ch;
+}
+.mmc-page-header__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--mmc-space-2);
+	align-items: center;
+	/* grid-column / justify set with .mmc-page-header__main (mobile-first above) */
+}
+
+/* ── Scope strip ───────────────────────────────────────────── */
+.mmc-scope-strip {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--mmc-space-2);
+	padding: var(--mmc-space-2) var(--mmc-space-3);
+	border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-sm);
+	background: var(--mmc-bg-card);
+	font-size: var(--mmc-fs-sm);
+}
+.mmc-scope-strip--quiet {
+	padding: var(--mmc-space-1) var(--mmc-space-3);
+	border-style: dashed;
+	/* Never dim the whole strip — opacity tanks WCAG contrast on muted labels. */
+}
+.mmc-scope-strip__label {
+	color: var(--mmc-text, var(--color-main-text));
+	font-weight: 600;
+}
+.mmc-scope-strip__value {
+	font-weight: 600;
+	color: var(--mmc-text);
+}
+.mmc-scope-strip__sep {
+	color: var(--mmc-muted);
+}
+.mmc-scope-strip__chip {
+	text-decoration: none;
+}
+.mmc-scope-strip__select {
+	min-height: 44px;
+	min-width: min(12rem, 100%);
+	padding: 0.5rem 2.25rem 0.5rem 0.75rem;
+	border: 1px solid var(--mmc-border-strong);
+	border-radius: var(--mmc-radius-sm);
+	background-color: var(--mmc-bg-card);
+	color: var(--mmc-text);
+	font: inherit;
+	font-weight: 600;
+}
+.mmc-scope-strip__select:focus-visible {
+	outline: 3px solid var(--color-primary-element);
+	outline-offset: 2px;
+}
+
+/* ── Buttons (dc-btn taxonomy) ──────────────────────────────── */
+.mmc-btn,
+.mmc-app .btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--mmc-space-2);
+	min-height: 44px;
+	min-width: 44px;
+	padding: var(--mmc-space-2) var(--mmc-space-4);
+	border-radius: var(--mmc-radius-sm);
+	font-size: var(--mmc-fs-md);
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	border: 1px solid transparent;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.mmc-btn:focus-visible,
+.mmc-app .btn:focus-visible {
+	outline: var(--mmc-focus, 3px solid var(--color-primary-element));
+	outline-offset: var(--mmc-focus-offset, 2px);
+}
+.mmc-btn--primary,
+.mmc-app .btn--primary {
+	background: var(--color-primary-element);
+	color: var(--color-primary-element-text);
+	/* Border == fill: painted edge like .mmc-btn--danger — the boundary is the
+	   fill vs the surface (WCAG 1.4.11), never a transparent border. */
+	border-color: var(--color-primary-element);
+}
+.mmc-btn--secondary,
+.mmc-app .btn--secondary {
+	background: color-mix(in srgb, var(--color-main-background) 82%, var(--color-main-text) 18%);
+	color: var(--mmc-text);
+	border-color: var(--mmc-control-border, var(--mmc-border-strong));
+}
+/* NC core `button:not(.button-vue)` (0-1-1) repaints every <button> with
+   --color-primary-element-light + border:none, and its :hover/:focus leg
+   (0-2-1) repaints again — every single-class variant rule (0-1-0) loses,
+   so all <button> elements collapse to the identical pale tint. Same fix
+   as .mmc-btn--danger: ID-scope + !important, full border shorthand (core
+   sets border-style:none, so border-color alone would paint nothing).
+   `#content.app-memocheck` also reaches guest/public pages — layout.public.php
+   has no #app-content wrapper. */
+
+/* Base .mmc-btn: same core-repaint guard as the variants — an unguarded
+   single-class base collapses to --color-primary-element-light on <button>
+   while <a> siblings stay transparent (button_variant_specificity_collapse).
+   .mmc-dialog scope included: JS-built dialogs mount on document.body,
+   outside every ID-scoped root.
+   ORDER MATTERS: this block must precede the variant blocks — same
+   specificity, so the variant fill/border rules below must win the
+   declaration order for `.mmc-btn .mmc-btn--*` composites. */
+#app-content.mmc-app .mmc-btn,
+#app-content-wrapper .mmc-btn,
+#content.app-memocheck .mmc-btn,
+.mmc-dialog .mmc-btn,
+#app-content.mmc-app .btn,
+#app-content-wrapper .btn,
+#content.app-memocheck .btn {
+	background: transparent !important;
+	color: var(--mmc-text) !important;
+	border: 1px solid transparent !important;
+	/* NC core `button:not(.button-vue)` (0-1-1) also forces margin:3px — in a
+	   flex `gap` row that inflates the line box and stretches margin-less
+	   <a.mmc-btn> siblings taller (anchor buttons render 6px oversize). */
+	margin: 0 !important;
+}
+#app-content.mmc-app .mmc-btn--primary,
+#app-content-wrapper .mmc-btn--primary,
+#content.app-memocheck .mmc-btn--primary,
+.mmc-dialog .mmc-btn--primary,
+#app-content.mmc-app .btn--primary,
+#app-content-wrapper .btn--primary,
+#content.app-memocheck .btn--primary {
+	background: var(--color-primary-element) !important;
+	color: var(--color-primary-element-text) !important;
+	border: 1px solid var(--color-primary-element) !important;
+}
+#app-content.mmc-app .mmc-btn--secondary,
+#app-content-wrapper .mmc-btn--secondary,
+#content.app-memocheck .mmc-btn--secondary,
+.mmc-dialog .mmc-btn--secondary,
+#app-content.mmc-app .btn--secondary,
+#app-content-wrapper .btn--secondary,
+#content.app-memocheck .btn--secondary {
+	background: color-mix(in srgb, var(--color-main-background) 82%, var(--color-main-text) 18%) !important;
+	color: var(--mmc-text) !important;
+	border: 1px solid var(--mmc-control-border, var(--mmc-border-strong)) !important;
+}
+#app-content.mmc-app .mmc-btn--ghost,
+#app-content-wrapper .mmc-btn--ghost,
+#content.app-memocheck .mmc-btn--ghost,
+.mmc-dialog .mmc-btn--ghost {
+	background: transparent !important;
+	color: var(--mmc-text) !important;
+	border: 1px solid var(--mmc-control-border, var(--mmc-border-strong)) !important;
+}
+.mmc-btn--flat {
+	background: transparent;
+	color: var(--mmc-text);
+	border-color: transparent;
+}
+#app-content.mmc-app .mmc-btn--flat,
+#app-content-wrapper .mmc-btn--flat,
+#content.app-memocheck .mmc-btn--flat,
+.mmc-dialog .mmc-btn--flat {
+	background: transparent !important;
+	color: var(--mmc-text) !important;
+	border: 1px solid transparent !important;
+}
+/* Core hover repaint is also blocked by !important — restore hover feedback
+   the way .mmc-btn--danger does (filter survives because core sets none). */
+.mmc-btn--primary:hover,
+.mmc-app .btn--primary:hover,
+.mmc-btn--secondary:hover,
+.mmc-app .btn--secondary:hover,
+.mmc-btn--ghost:hover,
+.mmc-btn--flat:hover {
+	filter: brightness(0.94);
+}
+#app-content.mmc-app .mmc-btn--danger,
+#app-content-wrapper .mmc-btn--danger,
+#content.app-memocheck .mmc-btn--danger,
+.mmc-dialog .mmc-btn--danger,
+.mmc-app .btn--danger {
+	/* Solid fill — never pale --color-error tint (WCAG 1.4.3 / design-system §3.3).
+	   ID-scoped + !important: NC core button:not(...) (0-1-1) otherwise paints
+	   --color-primary-element-light over the danger fill. */
+	background: var(--mmc-danger-fill) !important;
+	color: var(--mmc-danger-on-fill) !important;
+	/* Border == fill so the control keeps a painted edge (boundary = fill vs
+	   surface, WCAG 1.4.11) instead of a transparent border. Full shorthand:
+	   core's `border:none` wins border-style at 0-1-1, so border-color alone
+	   paints nothing. */
+	border: 1px solid var(--mmc-danger-fill) !important;
+}
+.mmc-btn--danger:hover,
+.mmc-app .btn--danger:hover {
+	filter: brightness(0.92);
+}
+.mmc-btn--danger:focus-visible,
+.mmc-app .btn--danger:focus-visible {
+	filter: brightness(0.92);
+	outline: 3px solid var(--mmc-danger-fill);
+	outline-offset: var(--mmc-focus-offset);
+}
+.mmc-btn--ghost {
+	background: transparent;
+	color: var(--mmc-text);
+	border-color: var(--mmc-control-border, var(--mmc-border-strong));
+}
+.mmc-btn--sm {
+	min-height: 44px;
+	min-width: 44px;
+	padding: var(--mmc-space-1) var(--mmc-space-3);
+	font-size: var(--mmc-fs-sm);
+}
+.mmc-btn[aria-busy="true"] {
+	opacity: 0.7;
+	pointer-events: none;
+}
+
+/* Badges: css/common/badges.css (loaded after app-vanilla to override legacy rules) */
+
+/* ── Cards / callouts ──────────────────────────────────────── */
+.mmc-card {
+	background: var(--mmc-bg-card);
+	border: 1px solid var(--mmc-border);
+	border-radius: var(--mmc-radius-md);
+	padding: var(--mmc-space-5);
+	box-shadow: var(--mmc-shadow-sm);
+}
+#app-content.mmc-app .mmc-card:has(.mmc-card__header),
+#app-content.mmc-app .mmc-card:has(.mmc-card__body) {
+	padding: 0;
+}
+#app-content.mmc-app .mmc-card__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--mmc-space-3) var(--mmc-space-4);
+	padding: var(--mmc-space-5);
+	border-bottom: 1px solid var(--mmc-border);
+	background: var(--mmc-bg-soft);
+}
+#app-content.mmc-app .mmc-card__header-text {
+	flex: 1 1 14rem;
+	min-width: 0;
+}
+#app-content.mmc-app .mmc-card__header-actions {
+	flex: 0 0 auto;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--mmc-space-2);
+}
+#app-content.mmc-app .mmc-card__title {
+	margin: 0;
+	font-size: var(--mmc-fs-lg);
+	font-weight: 600;
+	line-height: var(--mmc-line-tight);
+	color: var(--mmc-text);
+}
+#app-content.mmc-app .mmc-card__lead {
+	margin: var(--mmc-space-2) 0 0;
+	max-width: 52rem;
+	font-size: var(--mmc-fs-sm);
+	line-height: var(--mmc-line-base);
+	color: var(--mmc-muted);
+}
+#app-content.mmc-app .mmc-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mmc-space-4);
+	padding: var(--mmc-space-5);
+}
+/* Empty JS mount points must not consume a gap slot — otherwise an empty
+   list region adds a phantom space-4 band inside every card body. :empty
+   un-matches automatically once JS fills the node. */
+#app-content.mmc-app .mmc-card__body > :empty {
+	display: none;
+}
+#app-content.mmc-app .mmc-btn .mmc-btn__icon,
+#app-content.mmc-app .mmc-btn .mmc-icon {
+	width: var(--mmc-icon-md);
+	height: var(--mmc-icon-md);
+	flex-shrink: 0;
+}
+#app-content.mmc-app .mmc-btn--sm .mmc-btn__icon,
+#app-content.mmc-app .mmc-btn--sm .mmc-icon {
+	width: var(--mmc-icon-sm);
+	height: var(--mmc-icon-sm);
+}
+/* Legacy card header shim (compliance/dashboard until fully migrated) */
+#app-content.mmc-app .card-header--with-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--mmc-space-3) var(--mmc-space-4);
+	padding: var(--mmc-space-4) var(--mmc-space-5);
+	margin-bottom: 0;
+	border-bottom: 1px solid var(--mmc-border);
+	background: var(--mmc-bg-soft);
+}
+#app-content.mmc-app .card-header--with-actions .card-title {
+	margin: 0;
+	font-size: var(--mmc-fs-lg);
+	font-weight: 600;
+	color: var(--mmc-text);
+}
+#app-content.mmc-app .card-header--with-actions .mmc-btn {
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+#app-content.mmc-app .mmc-card + .mmc-card {
+	margin-top: var(--mmc-space-5);
+}
+/* Gap-managed grids own their spacing: the stacked-card margin must not leak
+   into grid cells, otherwise every card after the first is pushed down inside
+   its row (floating/staggered tiles — ticketcheck setup cards, 2026-12-07).
+   Scoped to app-prefixed *grid* containers so plain stacked sections keep the
+   rhythm. The unconditional .mmc-card margin-top carries #content.app-memocheck
+   specificity, so the reset must repeat that ID pair to actually win. */
+#content.app-memocheck #app-content [class*="mmc-"][class*="grid"] > .mmc-card,
+#app-content.mmc-app [class*="mmc-"][class*="grid"] > .mmc-card + .mmc-card {
+	margin-top: 0;
+}
+#app-content.mmc-app .compliance-dashboard__status .mmc-callout {
+	margin-bottom: 0;
+}
+

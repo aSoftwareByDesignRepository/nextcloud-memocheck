@@ -1,0 +1,55 @@
+/*
+ * MemoCheck badges — SnackCheck/AZC info pill + leading cue (WCAG 1.4.1).
+ */
+#content.app-memocheck .mmc-badge,
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--mmc-space-1, 4px);
+	min-height: 0;
+	padding: var(--mmc-space-1, 4px) var(--mmc-space-2, 8px);
+	font-size: var(--mmc-fs-xs, 0.75rem);
+	font-weight: 700;
+	line-height: 1.35;
+	border-radius: var(--mmc-radius-pill, 999px);
+	border: none;
+	background: var(--mmc-tint-info);
+	color: var(--mmc-text, var(--color-main-text));
+	box-sizing: border-box;
+}
+
+/* Leading dot for brand / scope pills (status badges use .mmc-badge__dot) */
+#content.app-memocheck .mmc-brand .mmc-badge::before,
+#content.app-memocheck .mmc-scope-strip__badge::before,
+#app-content.mmc-app .mmc-scope-strip__badge::before {
+	content: '';
+	display: inline-block;
+	width: 0.45em;
+	height: 0.45em;
+	border-radius: 50%;
+	flex-shrink: 0;
+	/* brand badge is inline-block (wraps) so flex `gap` does not apply —
+	   keep the dot off the first glyph */
+	margin-inline-end: var(--mmc-space-1, 4px);
+	background: var(--mmc-primary, var(--color-primary-element));
+}
+
+#content.app-memocheck .mmc-badge--neutral,
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-badge--neutral {
+	background: var(--mmc-tint-info);
+	color: var(--mmc-text, var(--color-main-text));
+}
+
+#content.app-memocheck .mmc-badge__dot,
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-badge__dot {
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	flex: 0 0 auto;
+	background: var(--color-border-maxcontrast, var(--mmc-muted));
+}
+
+#content.app-memocheck .mmc-scope-strip__badge,
+#app-content.mmc-app .mmc-scope-strip__badge {
+	font-size: var(--mmc-fs-xs, 0.75rem);
+}

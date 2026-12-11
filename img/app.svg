@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 Software by Design
+  SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+	<g transform="scale(.75)">
+		<path fill="#ffffff" d="M7 4h14a3 3 0 013 3v18a1 1 0 01-1 1H9a3 3 0 01-3-3V5a1 1 0 011-1zm2 2v18a1 1 0 001 1h12V7a1 1 0 00-1-1h-1v5l-2-1.5L16 11V6H9zm3 10h8v2h-8v-2zm0 4h6v2h-6v-2z"/>
+	</g>
+</svg>
