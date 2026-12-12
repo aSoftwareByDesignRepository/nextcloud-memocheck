@@ -8,6 +8,7 @@
 	<summary lang="es">Capture notas en cuadernos nativos de archivos en su Nextcloud con lienzo, tinta, enlaces y herramientas de IA.</summary>
 	<summary lang="nl">Leg notities vast in notitieboeken die als bestanden zijn opgeslagen in uw Nextcloud, met canvas, inkt, koppelingen en AI-tools</summary>
 	<summary lang="it">Acquisisca note in quaderni nativi su file nella Sua Nextcloud con canvas, inchiostro, collegamenti e strumenti di AI.</summary>
+	<summary lang="pl">Proszę zapisywać notatki w plikowych notatnikach w Państwa Nextcloud z płótnem, pismem odręcznym, linkami i narzędziami AI.</summary>
 	<description><![CDATA[
 # Capture and link notes in file-native notebooks in your Nextcloud
 
@@ -72,6 +73,17 @@ Lavori in flussi di lavoro second-brain con wikilink e backlink, tag/proprietà,
 Utilizzi l’AI tramite la TaskProcessing di Nextcloud, neutrale rispetto ai fornitori, e il contratto agent/MCP con ambito limitato della suite (disattivata per impostazione predefinita, fail-closed, senza vendor lock-in).
 
 Utilizzi l’app web gratuitamente — nessuna quota di licenza (AGPL-3.0-or-later). Un’app mobile è prevista come componente aggiuntivo soggetto a licenza (prima su Android).
+	]]></description>
+	<description lang="pl"><![CDATA[
+# Zapisywanie i łączenie notatek w plikowych notatnikach w Państwa Nextcloud
+
+Proszę organizować MemoCheck jako plikowy notatnik dla Nextcloud od notatnika przez sekcje do stron, z pozycjonowanym płótnem na tekst, listy kontrolne, tabele, pismo odręczne, obrazy, pliki i dźwięk.
+
+Proszę pracować w procesach second-brain z wikilinkami i linkami zwrotnymi, tagami/właściwościami, notatkami dziennymi, szybkim wyszukiwaniem/uruchamianiem poleceń oraz bezpieczną synchronizacją między webem a urządzeniami mobilnymi. Treść kanoniczną proszę przechowywać jako zwykłe pliki w Nextcloud Files (przenośne, przyjazne tworzeniu kopii zapasowych, bezpieczne przy odinstalowaniu), a tabele bazy danych proszę używać wyłącznie jako odtwarzalnych indeksów.
+
+Proszę używać AI za pośrednictwem neutralnego wobec dostawców TaskProcessing w Nextcloud oraz ograniczonego kontraktu agent/MCP zestawu (domyślnie wyłączone, fail-closed, bez uzależnienia od dostawcy).
+
+Proszę korzystać z aplikacji webowej bezpłatnie — bez opłaty licencyjnej (AGPL-3.0-or-later). Aplikacja mobilna jest planowana jako licencjonowany dodatek (najpierw Android).
 	]]></description>
 	<version>0.1.6</version>
 	<licence>agpl</licence>
