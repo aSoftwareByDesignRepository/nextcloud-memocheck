@@ -13,6 +13,7 @@
 	<summary lang="sv">Fånga anteckningar i filbaserade anteckningsböcker i er Nextcloud med canvas, bläck, länkar och AI-verktyg.</summary>
 	<summary lang="nb">Fang notater i filbaserte notatbøker i deres Nextcloud med lerret, penn, lenker og KI-verktøy</summary>
 	<summary lang="pt">Registem notas em cadernos nativos de ficheiros no vosso Nextcloud com tela, tinta, ligações e ferramentas de IA.</summary>
+	<summary lang="tr">Yakalayın notlarınızı dosya tabanlı defterlerinizde Nextcloud'unuzda; tuval, mürekkep, bağlantılar ve yapay zekâ araçlarıyla birlikte kullanın.</summary>
 	<description><![CDATA[
 # Capture and link notes in file-native notebooks in your Nextcloud
 
@@ -133,6 +134,17 @@ Utilizem IA através da TaskProcessing neutra em relação a fornecedores do Nex
 
 Utilizem a aplicação web gratuitamente — sem taxa de licença (AGPL-3.0-or-later). Está planeada uma aplicação móvel como extensão licenciada (Android primeiro).
 	]]></description>
+	<description lang="tr"><![CDATA[
+# Yakalayın ve bağlayın notlarınızı Nextcloud'unuzda dosya tabanlı defterlerde
+
+MemoCheck'i Nextcloud için dosya tabanlı bir defter olarak düzenleyin; defter → bölümler → sayfalar akışıyla, metin, denetim listeleri, tablolar, mürekkep, görseller, dosyalar ve ses için konumlandırılmış bir tuval kullanın.
+
+İkinci beyin iş akışlarında wikilink'ler ve geri bağlantılar, etiketler/özellikler, günlük notlar, hızlı arama/komut başlatıcısı ve web ile mobil arasında güvenli eşitlemeyle çalışın. Kanonik içeriği Nextcloud Files içinde sıradan dosyalar olarak tutun (taşınabilir, yedeklemeye uygun, kaldırma güvenli), veritabanı tablolarını yalnızca yeniden oluşturulabilir dizinler olarak kullanın.
+
+Nextcloud'un sağlayıcıdan bağımsız TaskProcessing'i ve paketin kapsamlı aracı/MCP sözleşmesiyle yapay zekâ kullanın (varsayılan kapalı, hataya kapalı, satıcı bağımlılığı yok).
+
+Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL-3.0-or-later). Bir mobil uygulama, lisanslı bir eklenti olarak planlanmaktadır (önce Android).
+]]></description>
 	<version>0.1.6</version>
 	<licence>agpl</licence>
 	<author>Software by Design</author>
