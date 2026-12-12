@@ -5,6 +5,7 @@
 	<summary>Capture notes in file-native notebooks in your Nextcloud with canvas, ink, links and AI tools</summary>
 	<summary lang="de">Organisieren Sie Ihre Notizen dateibasiert in Nextcloud – mit Canvas, Handschrift, Verknüpfungen, KI und ergänzender Mobile-App</summary>
 	<summary lang="fr">Capturez des notes dans des carnets natifs aux fichiers dans votre Nextcloud avec canvas, encre, liens et outils d’IA</summary>
+	<summary lang="es">Capture notas en cuadernos nativos de archivos en su Nextcloud con lienzo, tinta, enlaces y herramientas de IA.</summary>
 	<description><![CDATA[
 # Capture and link notes in file-native notebooks in your Nextcloud
 
@@ -36,6 +37,17 @@ Travaillez en flux « second cerveau » avec wikiliens et liens retour, tags/pro
 Utilisez l’IA via la TaskProcessing neutre vis-à-vis des fournisseurs de Nextcloud et le contrat agent/MCP à périmètre limité de la suite (désactivé par défaut, « fail-closed », sans verrouillage fournisseur).
 
 Utilisez l’application web gratuitement — sans frais de licence (AGPL-3.0-or-later). Une application mobile est prévue comme module sous licence (Android en premier).
+	]]></description>
+	<description lang="es"><![CDATA[
+# Capture y enlace notas en cuadernos nativos de archivos en su Nextcloud
+
+Organice MemoCheck como un cuaderno nativo de archivos para Nextcloud, de cuaderno → secciones → páginas, con un lienzo posicionado para texto, listas de comprobación, tablas, tinta, imágenes, archivos y audio.
+
+Trabaje en flujos de segundo cerebro con wikienlaces y enlaces de retorno, etiquetas/propiedades, notas diarias, una búsqueda y un lanzador de comandos rápidos, y sincronización segura entre web y móvil. Conserve el contenido canónico como archivos ordinarios en Nextcloud Files (portable, apto para copias de seguridad, seguro ante la desinstalación) y utilice las tablas de base de datos solo como índices reconstruibles.
+
+Utilice la IA mediante TaskProcessing neutral respecto a proveedores de Nextcloud y el contrato de agente/MCP acotado de la suite (desactivado por defecto, seguro ante fallos, sin dependencia de proveedor).
+
+Utilice la aplicación web sin coste — sin canon de licencia (AGPL-3.0-or-later). Se planea una aplicación móvil como complemento con licencia (primero para Android).
 	]]></description>
 	<version>0.1.6</version>
 	<licence>agpl</licence>
