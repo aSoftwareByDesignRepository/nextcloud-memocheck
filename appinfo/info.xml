@@ -6,6 +6,7 @@
 	<summary lang="de">Organisieren Sie Ihre Notizen dateibasiert in Nextcloud – mit Canvas, Handschrift, Verknüpfungen, KI und ergänzender Mobile-App</summary>
 	<summary lang="fr">Capturez des notes dans des carnets natifs aux fichiers dans votre Nextcloud avec canvas, encre, liens et outils d’IA</summary>
 	<summary lang="es">Capture notas en cuadernos nativos de archivos en su Nextcloud con lienzo, tinta, enlaces y herramientas de IA.</summary>
+	<summary lang="nl">Leg notities vast in notitieboeken die als bestanden zijn opgeslagen in uw Nextcloud, met canvas, inkt, koppelingen en AI-tools</summary>
 	<description><![CDATA[
 # Capture and link notes in file-native notebooks in your Nextcloud
 
@@ -48,6 +49,17 @@ Trabaje en flujos de segundo cerebro con wikienlaces y enlaces de retorno, etiqu
 Utilice la IA mediante TaskProcessing neutral respecto a proveedores de Nextcloud y el contrato de agente/MCP acotado de la suite (desactivado por defecto, seguro ante fallos, sin dependencia de proveedor).
 
 Utilice la aplicación web sin coste — sin canon de licencia (AGPL-3.0-or-later). Se planea una aplicación móvil como complemento con licencia (primero para Android).
+	]]></description>
+	<description lang="nl"><![CDATA[
+# Leg notities vast en koppel ze in notitieboeken die als bestanden zijn opgeslagen in uw Nextcloud
+
+Organiseer MemoCheck als een in bestanden opgeslagen notitieboek voor Nextcloud, van notitieboek → secties → pagina’s, met een canvas met vaste posities voor tekst, checklists, tabellen, inkt, afbeeldingen, bestanden en audio.
+
+Werk in second-brain-workflows met wikilinks en terugkoppelingen, tags en eigenschappen, dagelijkse notities, een snelle zoek- en commandostarter en veilige synchronisatie tussen web en mobiel. Bewaar de canonieke inhoud als gewone bestanden in Nextcloud Files (draagbaar, back-upvriendelijk en veilig bij verwijderen van de app) en gebruik databasetabellen alleen als opnieuw opbouwbare indexen.
+
+Gebruik AI via de providerneutrale TaskProcessing van Nextcloud en het begrensde agent-/MCP-contract van de suite (standaard uitgeschakeld, fail-closed, geen vendor-lock-in).
+
+Gebruik de webapp gratis — geen licentiekosten (AGPL-3.0-or-later). Een mobiele app is gepland als gelicentieerde add-on (eerst voor Android).
 	]]></description>
 	<version>0.1.6</version>
 	<licence>agpl</licence>
