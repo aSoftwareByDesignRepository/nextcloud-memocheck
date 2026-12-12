@@ -11,6 +11,7 @@
 	<summary lang="it">Acquisisca note in quaderni nativi su file nella Sua Nextcloud con canvas, inchiostro, collegamenti e strumenti di AI.</summary>
 	<summary lang="pl">Proszę zapisywać notatki w plikowych notatnikach w Państwa Nextcloud z płótnem, pismem odręcznym, linkami i narzędziami AI.</summary>
 	<summary lang="sv">Fånga anteckningar i filbaserade anteckningsböcker i er Nextcloud med canvas, bläck, länkar och AI-verktyg.</summary>
+	<summary lang="nb">Fang notater i filbaserte notatbøker i deres Nextcloud med lerret, penn, lenker og KI-verktøy</summary>
 	<summary lang="pt">Registem notas em cadernos nativos de ficheiros no vosso Nextcloud com tela, tinta, ligações e ferramentas de IA.</summary>
 	<description><![CDATA[
 # Capture and link notes in file-native notebooks in your Nextcloud
@@ -109,6 +110,17 @@ Arbeta i second-brain-arbetsflöden med wikilänkar och baklänkar, taggar/egens
 Använd AI via Nextclouds leverantörsneutrala TaskProcessing och svitens avgränsade agent-/MCP-kontrakt (av som standard, stängd vid fel, ingen leverantörslåsning).
 
 Använd webbappen gratis — ingen licensavgift (AGPL-3.0-or-later). En mobilapp är planerad som ett licensierat tillägg (Android först).]]></description>
+	<description lang="nb"><![CDATA[
+# Fang og lenk notater i filbaserte notatbøker i deres Nextcloud
+
+Organiser MemoCheck som en filbasert notatbok for Nextcloud fra notatbok → seksjoner → sider, med et posisjonert lerret for tekst, sjekklister, tabeller, penn, bilder, filer og lyd.
+
+Arbeid i second-brain-flyter med wikilenker og tilbakelenker, tagger/egenskaper, daglige notater, en rask søke-/kommando-starter og sikker synkronisering på tvers av web og mobil. Hold kanonisk innhold som vanlige filer i Nextcloud Files (portabelt, sikkerhetskopieringsvennlig, trygt ved avinstallasjon), og bruk databasetabeller kun som gjenoppbyggbare indekser.
+
+Bruk KI gjennom Nextclouds leverandørnøytrale TaskProcessing og suitens avgrensede agent-/MCP-kontrakt (av som standard, feiler lukket, ingen leverandørbinding).
+
+Bruk nettappen gratis — ingen lisensavgift (AGPL-3.0-or-later). En mobilapp er planlagt som et lisensiert tillegg (først for Android).
+	]]></description>
 	<description lang="pt"><![CDATA[
 
 # Registem e liguem notas em cadernos nativos de ficheiros no vosso Nextcloud
