@@ -7,6 +7,7 @@
 	<summary lang="fr">Capturez des notes dans des carnets natifs aux fichiers dans votre Nextcloud avec canvas, encre, liens et outils d’IA</summary>
 	<summary lang="es">Capture notas en cuadernos nativos de archivos en su Nextcloud con lienzo, tinta, enlaces y herramientas de IA.</summary>
 	<summary lang="nl">Leg notities vast in notitieboeken die als bestanden zijn opgeslagen in uw Nextcloud, met canvas, inkt, koppelingen en AI-tools</summary>
+	<summary lang="it">Acquisisca note in quaderni nativi su file nella Sua Nextcloud con canvas, inchiostro, collegamenti e strumenti di AI.</summary>
 	<description><![CDATA[
 # Capture and link notes in file-native notebooks in your Nextcloud
 
@@ -60,6 +61,17 @@ Werk in second-brain-workflows met wikilinks en terugkoppelingen, tags en eigens
 Gebruik AI via de providerneutrale TaskProcessing van Nextcloud en het begrensde agent-/MCP-contract van de suite (standaard uitgeschakeld, fail-closed, geen vendor-lock-in).
 
 Gebruik de webapp gratis — geen licentiekosten (AGPL-3.0-or-later). Een mobiele app is gepland als gelicentieerde add-on (eerst voor Android).
+	]]></description>
+	<description lang="it"><![CDATA[
+# Acquisisca e colleghi note in quaderni nativi su file nella Sua Nextcloud
+
+Organizzi MemoCheck come un quaderno nativo su file per Nextcloud, da quaderno → sezioni → pagine, con un canvas posizionato per testo, checklist, tabelle, inchiostro, immagini, file e audio.
+
+Lavori in flussi di lavoro second-brain con wikilink e backlink, tag/proprietà, note giornaliere, una ricerca/lanciatore di comandi rapido e una sincronizzazione sicura tra web e mobile. Conservi il contenuto canonico come file ordinari in Nextcloud Files (portabile, adatto al backup, sicuro alla disinstallazione) e utilizzi le tabelle del database solo come indici ricostruibili.
+
+Utilizzi l’AI tramite la TaskProcessing di Nextcloud, neutrale rispetto ai fornitori, e il contratto agent/MCP con ambito limitato della suite (disattivata per impostazione predefinita, fail-closed, senza vendor lock-in).
+
+Utilizzi l’app web gratuitamente — nessuna quota di licenza (AGPL-3.0-or-later). Un’app mobile è prevista come componente aggiuntivo soggetto a licenza (prima su Android).
 	]]></description>
 	<version>0.1.6</version>
 	<licence>agpl</licence>
