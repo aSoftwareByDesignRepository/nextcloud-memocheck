@@ -4,6 +4,7 @@
 	<name>MemoCheck</name>
 	<summary>Capture notes in file-native notebooks in your Nextcloud with canvas, ink, links and AI tools</summary>
 	<summary lang="de">Organisieren Sie Ihre Notizen dateibasiert in Nextcloud – mit Canvas, Handschrift, Verknüpfungen, KI und ergänzender Mobile-App</summary>
+	<summary lang="fr">Capturez des notes dans des carnets natifs aux fichiers dans votre Nextcloud avec canvas, encre, liens et outils d’IA</summary>
 	<description><![CDATA[
 # Capture and link notes in file-native notebooks in your Nextcloud
 
@@ -25,6 +26,17 @@ KI arbeitet über die providerneutrale TaskProcessing-Schnittstelle von Nextclou
 
 Die Web-App steht unter der AGPL-3.0-or-later. Eine Mobile-App ist als lizenzierte Ergänzung geplant (zuerst für Android).
 ]]></description>
+	<description lang="fr"><![CDATA[
+# Capturez et reliez des notes dans des carnets natifs aux fichiers dans votre Nextcloud.
+
+Organisez MemoCheck comme un carnet natif aux fichiers pour Nextcloud, de carnet → sections → pages, avec un canvas positionné pour le texte, les listes de contrôle, les tableaux, l’encre, les images, les fichiers et l’audio.
+
+Travaillez en flux « second cerveau » avec wikiliens et liens retour, tags/propriétés, notes quotidiennes, une recherche/lanceur de commandes rapide et une synchronisation sûre entre web et mobile. Gardez le contenu canonique comme des fichiers ordinaires dans Nextcloud Files (portable, adapté aux sauvegardes, sûr à la désinstallation), et utilisez les tables de base de données uniquement comme index reconstruisibles.
+
+Utilisez l’IA via la TaskProcessing neutre vis-à-vis des fournisseurs de Nextcloud et le contrat agent/MCP à périmètre limité de la suite (désactivé par défaut, « fail-closed », sans verrouillage fournisseur).
+
+Utilisez l’application web gratuitement — sans frais de licence (AGPL-3.0-or-later). Une application mobile est prévue comme module sous licence (Android en premier).
+	]]></description>
 	<version>0.1.6</version>
 	<licence>agpl</licence>
 	<author>Software by Design</author>
