@@ -15,6 +15,7 @@
 	<summary lang="pt">Registem notas em cadernos nativos de ficheiros no vosso Nextcloud com tela, tinta, ligações e ferramentas de IA.</summary>
 	<summary lang="tr">Yakalayın notlarınızı dosya tabanlı defterlerinizde Nextcloud'unuzda; tuval, mürekkep, bağlantılar ve yapay zekâ araçlarıyla birlikte kullanın.</summary>
 	<summary lang="ru">Фиксируйте заметки в файловых блокнотах в вашем Nextcloud с холстом, рукописным вводом, ссылками и инструментами ИИ.</summary>
+	<summary lang="zh-hans">捕捉并链接您 Nextcloud 中的笔记，在文件原生笔记本中使用画布、墨迹、链接和 AI 工具</summary>
 	<description><![CDATA[
 # Capture and link notes in file-native notebooks in your Nextcloud
 
@@ -157,6 +158,17 @@ Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL-3.0-or-later
 Используйте ИИ через нейтральную по отношению к провайдерам TaskProcessing в Nextcloud и ограниченный по области контракт агента/MCP пакета (по умолчанию выключен, закрыт при сбоях, без привязки к поставщику).
 
 Используйте веб-приложение бесплатно — без лицензионного сбора (AGPL-3.0-or-later). Мобильное приложение запланировано как лицензируемое дополнение (сначала Android).
+	]]></description>
+	<description lang="zh-hans"><![CDATA[
+# 在您的 Nextcloud 中以文件原生笔记本捕捉并链接笔记
+
+将 MemoCheck 组织为 Nextcloud 的文件原生笔记本，按笔记本 → 章节 → 页面的层级整理，并使用可定位的画布记录文本、清单、表格、墨迹、图片、文件和音频。
+
+在第二大脑工作流中使用维基链接和反向链接、标签/属性、每日笔记、快速搜索/命令启动器，并在网页和移动应用之间安全同步。将权威内容以普通文件的形式保存在 Nextcloud Files 中（便于携带、备份且卸载后安全），仅将数据库表用作可重建的索引。
+
+通过 Nextcloud 供应商中立的 TaskProcessing 以及套件范围受限的智能体/MCP 契约使用 AI（默认关闭、失败时默认拒绝、无供应商锁定）。
+
+免费使用网页应用 — 无许可证费（AGPL-3.0-or-later）。移动应用正在计划中，将作为授权附加组件推出（先推出 Android 版）。
 	]]></description>
 	<version>0.1.6</version>
 	<licence>agpl</licence>
