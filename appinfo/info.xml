@@ -9,6 +9,7 @@
 	<summary lang="nl">Leg notities vast in notitieboeken die als bestanden zijn opgeslagen in uw Nextcloud, met canvas, inkt, koppelingen en AI-tools</summary>
 	<summary lang="it">Acquisisca note in quaderni nativi su file nella Sua Nextcloud con canvas, inchiostro, collegamenti e strumenti di AI.</summary>
 	<summary lang="pl">Proszę zapisywać notatki w plikowych notatnikach w Państwa Nextcloud z płótnem, pismem odręcznym, linkami i narzędziami AI.</summary>
+	<summary lang="pt">Registem notas em cadernos nativos de ficheiros no vosso Nextcloud com tela, tinta, ligações e ferramentas de IA.</summary>
 	<description><![CDATA[
 # Capture and link notes in file-native notebooks in your Nextcloud
 
@@ -84,6 +85,18 @@ Proszę pracować w procesach second-brain z wikilinkami i linkami zwrotnymi, ta
 Proszę używać AI za pośrednictwem neutralnego wobec dostawców TaskProcessing w Nextcloud oraz ograniczonego kontraktu agent/MCP zestawu (domyślnie wyłączone, fail-closed, bez uzależnienia od dostawcy).
 
 Proszę korzystać z aplikacji webowej bezpłatnie — bez opłaty licencyjnej (AGPL-3.0-or-later). Aplikacja mobilna jest planowana jako licencjonowany dodatek (najpierw Android).
+	]]></description>
+	<description lang="pt"><![CDATA[
+
+# Registem e liguem notas em cadernos nativos de ficheiros no vosso Nextcloud
+
+Organizem o MemoCheck como um caderno nativo de ficheiros para o Nextcloud, de caderno → secções → páginas, com uma tela posicionada para texto, listas de verificação, tabelas, tinta, imagens, ficheiros e áudio.
+
+Trabalhem em fluxos de trabalho de segundo cérebro com wikilinks e backlinks, etiquetas/propriedades, notas diárias, uma pesquisa rápida/iniciador de comandos e uma sincronização segura entre web e telemóvel. Mantenham o conteúdo canónico como ficheiros comuns no Files do Nextcloud (portável, adequado para cópias de segurança, seguro à desinstalação), e utilizem tabelas de base de dados apenas como índices reconstruíveis.
+
+Utilizem IA através da TaskProcessing neutra em relação a fornecedores do Nextcloud e do contrato agente/MCP com âmbito delimitado da suite (desligado por omissão, fail-closed, sem dependência de fornecedor).
+
+Utilizem a aplicação web gratuitamente — sem taxa de licença (AGPL-3.0-or-later). Está planeada uma aplicação móvel como extensão licenciada (Android primeiro).
 	]]></description>
 	<version>0.1.6</version>
 	<licence>agpl</licence>
