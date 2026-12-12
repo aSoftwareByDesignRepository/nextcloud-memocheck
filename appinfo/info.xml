@@ -14,6 +14,7 @@
 	<summary lang="nb">Fang notater i filbaserte notatbøker i deres Nextcloud med lerret, penn, lenker og KI-verktøy</summary>
 	<summary lang="pt">Registem notas em cadernos nativos de ficheiros no vosso Nextcloud com tela, tinta, ligações e ferramentas de IA.</summary>
 	<summary lang="tr">Yakalayın notlarınızı dosya tabanlı defterlerinizde Nextcloud'unuzda; tuval, mürekkep, bağlantılar ve yapay zekâ araçlarıyla birlikte kullanın.</summary>
+	<summary lang="ru">Фиксируйте заметки в файловых блокнотах в вашем Nextcloud с холстом, рукописным вводом, ссылками и инструментами ИИ.</summary>
 	<description><![CDATA[
 # Capture and link notes in file-native notebooks in your Nextcloud
 
@@ -145,6 +146,18 @@ Nextcloud'un sağlayıcıdan bağımsız TaskProcessing'i ve paketin kapsamlı a
 
 Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL-3.0-or-later). Bir mobil uygulama, lisanslı bir eklenti olarak planlanmaktadır (önce Android).
 ]]></description>
+	<description lang="ru"><![CDATA[
+
+# Фиксируйте и связывайте заметки в файловых блокнотах в вашем Nextcloud
+
+Организуйте MemoCheck как файловый блокнот для Nextcloud по структуре блокнот → разделы → страницы, с позиционируемым холстом для текста, контрольных списков, таблиц, рукописного ввода, изображений, файлов и аудио.
+
+Работайте в процессах «второй мозг» с викиссылками и обратными ссылками, тегами и свойствами, ежедневными заметками, быстрым поиском и запуском команд и безопасной синхронизацией между вебом и мобильными устройствами. Храните каноническое содержимое как обычные файлы в Nextcloud Files (портативно, удобно для резервного копирования, безопасно при удалении приложения) и используйте таблицы базы данных только как перестраиваемые индексы.
+
+Используйте ИИ через нейтральную по отношению к провайдерам TaskProcessing в Nextcloud и ограниченный по области контракт агента/MCP пакета (по умолчанию выключен, закрыт при сбоях, без привязки к поставщику).
+
+Используйте веб-приложение бесплатно — без лицензионного сбора (AGPL-3.0-or-later). Мобильное приложение запланировано как лицензируемое дополнение (сначала Android).
+	]]></description>
 	<version>0.1.6</version>
 	<licence>agpl</licence>
 	<author>Software by Design</author>
