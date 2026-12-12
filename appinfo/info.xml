@@ -2,18 +2,28 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>memocheck</id>
 	<name>MemoCheck</name>
-	<summary>File-native second-brain notebooks for Nextcloud, canvas, ink, links, and AI, with a mobile companion</summary>
-	<summary lang="de">Dateibasierte Second-Brain-Notizbücher für Nextcloud, Canvas, Handschrift, Verknüpfungen und KI, mit mobiler Begleit-App</summary>
+	<summary>Capture notes in file-native notebooks in your Nextcloud with canvas, ink, links and AI tools</summary>
+	<summary lang="de">Organisieren Sie Ihre Notizen dateibasiert in Nextcloud – mit Canvas, Handschrift, Verknüpfungen, KI und ergänzender Mobile-App</summary>
 	<description><![CDATA[
-# MemoCheck: your second brain in Nextcloud
+# Capture and link notes in file-native notebooks in your Nextcloud
 
-MemoCheck is a file-native notebook for Nextcloud: notebook → sections → pages, with a positioned canvas for text, checklists, tables, ink, images, files, and audio.
+Organize MemoCheck as a file-native notebook for Nextcloud from notebook → sections → pages, with a positioned canvas for text, checklists, tables, ink, images, files, and audio.
 
-It is built for second-brain workflows: wikilinks and backlinks, tags/properties, daily notes, fast search/command launcher, and safe sync across web and mobile. Canonical content stays as ordinary files in Nextcloud Files (portable, backup-friendly, uninstall-safe). Database tables are rebuildable indexes only.
+Work in second-brain workflows with wikilinks and backlinks, tags/properties, daily notes, a fast search/command launcher, and safe sync across web and mobile. Keep canonical content as ordinary files in Nextcloud Files (portable, backup-friendly, uninstall-safe), and use database tables only as rebuildable indexes.
 
-AI works through Nextcloud's provider-neutral TaskProcessing and the suite's scoped agent/MCP contract (off by default, fail-closed, no vendor lock-in).
+Use AI through Nextcloud's provider-neutral TaskProcessing and the suite's scoped agent/MCP contract (off by default, fail-closed, no vendor lock-in).
 
-Web app is AGPL-3.0-or-later. Mobile companion is planned as a licensed add-on (Android first).
+Use the web app free of charge — no licence fee (AGPL-3.0-or-later). A mobile app is planned as a licensed add-on (Android first).]]></description>
+	<description lang="de"><![CDATA[
+# MemoCheck: Ihr digitales Notizbuch auf Dateibasis
+
+MemoCheck führt Notizbücher als Dateien in Nextcloud: Notizbuch → Abschnitte → Seiten, mit einer Canvas-Fläche für Text, Checklisten, Tabellen, Handschrift, Bilder, Dateien und Audio.
+
+Die App ist für Second-Brain-Abläufe gebaut: Wikilinks und Backlinks, Tags und Eigenschaften, Tagesnotizen, schnelle Suche mit Befehlsstarter sowie sichere Synchronisierung zwischen Web und Mobilgeräten. Die eigentlichen Inhalte bleiben als gewöhnliche Dateien in Nextcloud Files – portabel, backupfreundlich und auch nach einer Deinstallation erhalten. Die Datenbanktabellen enthalten nur wiederherstellbare Indizes.
+
+KI arbeitet über die providerneutrale TaskProcessing-Schnittstelle von Nextcloud und den bereichsbeschränkten Agenten- und MCP-Vertrag der Suite (standardmäßig deaktiviert, im Fehlerfall gesperrt, ohne Anbieterbindung).
+
+Die Web-App steht unter der AGPL-3.0-or-later. Eine Mobile-App ist als lizenzierte Ergänzung geplant (zuerst für Android).
 ]]></description>
 	<version>0.1.6</version>
 	<licence>agpl</licence>
