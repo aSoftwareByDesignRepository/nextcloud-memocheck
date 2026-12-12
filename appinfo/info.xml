@@ -2,8 +2,8 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>memocheck</id>
 	<name>MemoCheck</name>
-	<summary>File-native second-brain notebooks for Nextcloud — canvas, ink, links, and AI, with a mobile companion</summary>
-	<summary lang="de">Dateibasierte Second-Brain-Notizbücher für Nextcloud — Canvas, Handschrift, Verknüpfungen und KI, mit mobiler Begleit-App</summary>
+	<summary>File-native second-brain notebooks for Nextcloud, canvas, ink, links, and AI, with a mobile companion</summary>
+	<summary lang="de">Dateibasierte Second-Brain-Notizbücher für Nextcloud, Canvas, Handschrift, Verknüpfungen und KI, mit mobiler Begleit-App</summary>
 	<description><![CDATA[
 # MemoCheck: your second brain in Nextcloud
 
