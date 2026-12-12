@@ -9,6 +9,7 @@
 	<summary lang="nl">Leg notities vast in notitieboeken die als bestanden zijn opgeslagen in uw Nextcloud, met canvas, inkt, koppelingen en AI-tools</summary>
 	<summary lang="it">Acquisisca note in quaderni nativi su file nella Sua Nextcloud con canvas, inchiostro, collegamenti e strumenti di AI.</summary>
 	<summary lang="pl">Proszę zapisywać notatki w plikowych notatnikach w Państwa Nextcloud z płótnem, pismem odręcznym, linkami i narzędziami AI.</summary>
+	<summary lang="sv">Fånga anteckningar i filbaserade anteckningsböcker i er Nextcloud med canvas, bläck, länkar och AI-verktyg.</summary>
 	<summary lang="pt">Registem notas em cadernos nativos de ficheiros no vosso Nextcloud com tela, tinta, ligações e ferramentas de IA.</summary>
 	<description><![CDATA[
 # Capture and link notes in file-native notebooks in your Nextcloud
@@ -86,6 +87,16 @@ Proszę używać AI za pośrednictwem neutralnego wobec dostawców TaskProcessin
 
 Proszę korzystać z aplikacji webowej bezpłatnie — bez opłaty licencyjnej (AGPL-3.0-or-later). Aplikacja mobilna jest planowana jako licencjonowany dodatek (najpierw Android).
 	]]></description>
+	<description lang="sv"><![CDATA[
+# Fånga och länka anteckningar i filbaserade anteckningsböcker i er Nextcloud
+
+Organisera MemoCheck som en filbaserad anteckningsbok för Nextcloud från anteckningsbok → avsnitt → sidor, med en positionerad canvas för text, checklistor, tabeller, bläck, bilder, filer och ljud.
+
+Arbeta i second-brain-arbetsflöden med wikilänkar och baklänkar, taggar/egenskaper, dagsanteckningar, en snabb sök-/kommando-startare och säker synkronisering mellan webb och mobil. Behåll kanoniskt innehåll som vanliga filer i Nextcloud Files (portabelt, backupvänligt, säkert vid avinstallation), och använd databastabeller endast som återuppbyggbara index.
+
+Använd AI via Nextclouds leverantörsneutrala TaskProcessing och svitens avgränsade agent-/MCP-kontrakt (av som standard, stängd vid fel, ingen leverantörslåsning).
+
+Använd webbappen gratis — ingen licensavgift (AGPL-3.0-or-later). En mobilapp är planerad som ett licensierat tillägg (Android först).]]></description>
 	<description lang="pt"><![CDATA[
 
 # Registem e liguem notas em cadernos nativos de ficheiros no vosso Nextcloud
