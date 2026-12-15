@@ -3,185 +3,185 @@
 	<id>memocheck</id>
 	<name>MemoCheck</name>
 	<summary>Capture notes in file-native notebooks in your Nextcloud with canvas, ink, links and AI tools</summary>
-	<summary lang="de">Organisieren Sie Ihre Notizen dateibasiert in Nextcloud – mit Canvas, Handschrift, Verknüpfungen, KI und ergänzender Mobile-App</summary>
-	<summary lang="fr">Capturez des notes dans des carnets natifs aux fichiers dans votre Nextcloud avec canvas, encre, liens et outils d’IA</summary>
+	<summary lang="de">Organisieren Sie Ihre Notizen dateibasiert in Nextcloud mit Canvas, Handschrift, Verknüpfungen und KI</summary>
+	<summary lang="fr">Capturez des notes dans des carnets natifs aux fichiers dans votre Nextcloud, avec canvas, encre, liens et outils d’IA.</summary>
 	<summary lang="es">Capture notas en cuadernos nativos de archivos en su Nextcloud con lienzo, tinta, enlaces y herramientas de IA.</summary>
-	<summary lang="da">Registrér noter i filbaserede notesbøger i Jeres Nextcloud med lærred, håndskrift, links og AI-værktøjer.</summary>
-	<summary lang="nl">Leg notities vast in notitieboeken die als bestanden zijn opgeslagen in uw Nextcloud, met canvas, inkt, koppelingen en AI-tools</summary>
-	<summary lang="it">Acquisisca note in quaderni nativi su file nella Sua Nextcloud con canvas, inchiostro, collegamenti e strumenti di AI.</summary>
-	<summary lang="pl">Proszę zapisywać notatki w plikowych notatnikach w Państwa Nextcloud z płótnem, pismem odręcznym, linkami i narzędziami AI.</summary>
-	<summary lang="sv">Fånga anteckningar i filbaserade anteckningsböcker i er Nextcloud med canvas, bläck, länkar och AI-verktyg.</summary>
-	<summary lang="nb">Fang notater i filbaserte notatbøker i deres Nextcloud med lerret, penn, lenker og KI-verktøy</summary>
-	<summary lang="pt">Registem notas em cadernos nativos de ficheiros no vosso Nextcloud com tela, tinta, ligações e ferramentas de IA.</summary>
-	<summary lang="tr">Yakalayın notlarınızı dosya tabanlı defterlerinizde Nextcloud'unuzda; tuval, mürekkep, bağlantılar ve yapay zekâ araçlarıyla birlikte kullanın.</summary>
-	<summary lang="ru">Фиксируйте заметки в файловых блокнотах в вашем Nextcloud с холстом, рукописным вводом, ссылками и инструментами ИИ.</summary>
+	<summary lang="da">Organisér dine noter filbaseret i Nextcloud med canvas, håndskrift, links og AI</summary>
+	<summary lang="nl">Organiseer je notities op bestandbasis in Nextcloud met canvas, handschrift, koppelingen en AI.</summary>
+	<summary lang="it">Note in quaderni nativi su file in Nextcloud, con canvas, inchiostro, collegamenti e strumenti di IA.</summary>
+	<summary lang="pl">Zapisywanie notatek w plikowych notatnikach w Nextcloud: płótno, pismo odręczne, linki i narzędzia AI.</summary>
+	<summary lang="sv">Fånga anteckningar i filbaserade anteckningsböcker i din Nextcloud, med canvas, bläck, länkar och AI-verktyg.</summary>
+	<summary lang="nb">Fang notater i filbaserte notatbøker i din Nextcloud, med lerret, penn, lenker og KI-verktøy.</summary>
+	<summary lang="pt">Registe notas em cadernos nativos de ficheiros no seu Nextcloud, com área de desenho, tinta, ligações e ferramentas de IA.</summary>
+	<summary lang="tr">Nextcloud'unuzda tuval, mürekkep, bağlantılar ve yapay zekâ araçlarıyla dosya tabanlı defterlerde notları yakalayın ve bağlayın</summary>
+	<summary lang="ru">Организуйте заметки файловым способом в Nextcloud с холстом, рукописным вводом, связями и ИИ</summary>
 	<summary lang="zh-hans">捕捉并链接您 Nextcloud 中的笔记，在文件原生笔记本中使用画布、墨迹、链接和 AI 工具</summary>
-	<summary lang="zh-hant">在您的 Nextcloud 中以檔案原生筆記本擷取筆記，具畫布、墨跡、連結與 AI 工具</summary>
+	<summary lang="zh-hant">在您的 Nextcloud 以檔案原生筆記本擷取筆記，包含畫布、書寫墨跡、連結與 AI 工具。</summary>
 	<description><![CDATA[
 # Capture and link notes in file-native notebooks in your Nextcloud
 
-Organize MemoCheck as a file-native notebook for Nextcloud from notebook → sections → pages, with a positioned canvas for text, checklists, tables, ink, images, files, and audio.
+Organise MemoCheck as a file-native notebook for Nextcloud, from notebook to sections to pages, with a positioned canvas for text, checklists, tables, ink, images, files, and audio.
 
-Work in second-brain workflows with wikilinks and backlinks, tags/properties, daily notes, a fast search/command launcher, and safe sync across web and mobile. Keep canonical content as ordinary files in Nextcloud Files (portable, backup-friendly, uninstall-safe), and use database tables only as rebuildable indexes.
+Work in second-brain workflows with wikilinks and backlinks, tags and properties, daily notes, a fast search and command launcher, and safe sync across web and mobile. Keep canonical content as ordinary files in Nextcloud Files. Files stay portable, backup-friendly, and uninstall-safe. Use database tables only as rebuildable indexes.
 
-Use AI through Nextcloud's provider-neutral TaskProcessing and the suite's scoped agent/MCP contract (off by default, fail-closed, no vendor lock-in).
+Use AI through Nextcloud's provider-neutral TaskProcessing and the suite's scoped agent/MCP contract. AI stays off by default, fails closed, and creates no vendor lock-in.
 
-Use the web app free of charge — no licence fee (AGPL-3.0-or-later). A mobile app is planned as a licensed add-on (Android first).]]></description>
+Use the web app free of charge. No licence fee applies (AGPL-3.0-or-later).
+]]></description>
 	<description lang="de"><![CDATA[
 # MemoCheck: Ihr digitales Notizbuch auf Dateibasis
 
-MemoCheck führt Notizbücher als Dateien in Nextcloud: Notizbuch → Abschnitte → Seiten, mit einer Canvas-Fläche für Text, Checklisten, Tabellen, Handschrift, Bilder, Dateien und Audio.
+MemoCheck führt Notizbücher als Dateien in Nextcloud. Die Struktur lautet Notizbuch, Abschnitte, Seiten. Eine Canvas-Fläche nimmt Text, Checklisten, Tabellen, Handschrift, Bilder, Dateien und Audio auf.
 
-Die App ist für Second-Brain-Abläufe gebaut: Wikilinks und Backlinks, Tags und Eigenschaften, Tagesnotizen, schnelle Suche mit Befehlsstarter sowie sichere Synchronisierung zwischen Web und Mobilgeräten. Die eigentlichen Inhalte bleiben als gewöhnliche Dateien in Nextcloud Files – portabel, backupfreundlich und auch nach einer Deinstallation erhalten. Die Datenbanktabellen enthalten nur wiederherstellbare Indizes.
+Die App ist für Second-Brain-Abläufe gebaut. Dazu gehören Wikilinks und Backlinks, Tags und Eigenschaften, Tagesnotizen, schnelle Suche mit Befehlsstarter sowie sichere Synchronisierung zwischen Web und Mobilgeräten. Die eigentlichen Inhalte bleiben als gewöhnliche Dateien in Nextcloud Files. Sie bleiben portabel und backupfreundlich und sind auch nach einer Deinstallation erhalten. Die Datenbanktabellen enthalten nur wiederherstellbare Indizes.
 
-KI arbeitet über die providerneutrale TaskProcessing-Schnittstelle von Nextcloud und den bereichsbeschränkten Agenten- und MCP-Vertrag der Suite (standardmäßig deaktiviert, im Fehlerfall gesperrt, ohne Anbieterbindung).
+KI arbeitet über die providerneutrale TaskProcessing-Schnittstelle von Nextcloud und den bereichsbeschränkten Agenten- und MCP-Vertrag der Suite. Standardmäßig ist diese Funktion deaktiviert. Im Fehlerfall ist sie gesperrt. Eine Anbieterbindung besteht nicht.
 
-Die Web-App steht unter der AGPL-3.0-or-later. Eine Mobile-App ist als lizenzierte Ergänzung geplant (zuerst für Android).
+Die Web-App steht unter der AGPL-3.0-or-later.
 ]]></description>
 	<description lang="fr"><![CDATA[
-# Capturez et reliez des notes dans des carnets natifs aux fichiers dans votre Nextcloud.
+# Capturez et reliez des notes dans des carnets natifs aux fichiers dans votre Nextcloud
 
-Organisez MemoCheck comme un carnet natif aux fichiers pour Nextcloud, de carnet → sections → pages, avec un canvas positionné pour le texte, les listes de contrôle, les tableaux, l’encre, les images, les fichiers et l’audio.
+Organisez MemoCheck comme un carnet natif aux fichiers pour Nextcloud, de carnet, puis sections, puis pages, avec un canvas positionné pour le texte, les checklists, les tableaux, l’encre, les images, les fichiers et l’audio.
 
-Travaillez en flux « second cerveau » avec wikiliens et liens retour, tags/propriétés, notes quotidiennes, une recherche/lanceur de commandes rapide et une synchronisation sûre entre web et mobile. Gardez le contenu canonique comme des fichiers ordinaires dans Nextcloud Files (portable, adapté aux sauvegardes, sûr à la désinstallation), et utilisez les tables de base de données uniquement comme index reconstruisibles.
+Travaillez en flux de second cerveau avec des wikiliens et des liens retour, étiquettes et propriétés, notes quotidiennes, une recherche et un lanceur de commandes rapides, et une synchronisation sûre entre web et mobile. Gardez le contenu canonique comme des fichiers ordinaires dans Nextcloud Files (portable, adapté aux sauvegardes, sûr à la désinstallation), et n’utilisez les tables de base de données que comme index reconstruisibles.
 
-Utilisez l’IA via la TaskProcessing neutre vis-à-vis des fournisseurs de Nextcloud et le contrat agent/MCP à périmètre limité de la suite (désactivé par défaut, « fail-closed », sans verrouillage fournisseur).
+Utilisez l’IA via la TaskProcessing neutre vis-à-vis des fournisseurs de Nextcloud et le contrat agent/MCP à périmètre limité de la suite (désactivé par défaut, fermé en cas d’échec, sans verrouillage fournisseur).
 
-Utilisez l’application web gratuitement — sans frais de licence (AGPL-3.0-or-later). Une application mobile est prévue comme module sous licence (Android en premier).
+L’application web est gratuite, sans frais de licence (AGPL-3.0-or-later).
 	]]></description>
 	<description lang="es"><![CDATA[
 # Capture y enlace notas en cuadernos nativos de archivos en su Nextcloud
 
-Organice MemoCheck como un cuaderno nativo de archivos para Nextcloud, de cuaderno → secciones → páginas, con un lienzo posicionado para texto, listas de comprobación, tablas, tinta, imágenes, archivos y audio.
+Organice MemoCheck como un cuaderno nativo de archivos para Nextcloud, de cuaderno a secciones a páginas, con un lienzo posicionado para texto, listas de verificación, tablas, tinta, imágenes, archivos y audio.
 
-Trabaje en flujos de segundo cerebro con wikienlaces y enlaces de retorno, etiquetas/propiedades, notas diarias, una búsqueda y un lanzador de comandos rápidos, y sincronización segura entre web y móvil. Conserve el contenido canónico como archivos ordinarios en Nextcloud Files (portable, apto para copias de seguridad, seguro ante la desinstalación) y utilice las tablas de base de datos solo como índices reconstruibles.
+Trabaje en flujos de segundo cerebro con enlaces wiki y enlaces inversos, etiquetas y propiedades, notas diarias, un lanzador rápido de búsqueda y comandos, y sincronización segura entre web y móvil. Mantenga el contenido canónico como archivos ordinarios en Archivos de Nextcloud (portable, apto para copias de seguridad y seguro al desinstalar), y use las tablas de base de datos solo como índices reconstruibles.
 
-Utilice la IA mediante TaskProcessing neutral respecto a proveedores de Nextcloud y el contrato de agente/MCP acotado de la suite (desactivado por defecto, seguro ante fallos, sin dependencia de proveedor).
+Use la IA mediante el TaskProcessing neutral del proveedor de Nextcloud y el contrato acotado de agente y MCP de la suite (desactivado por defecto, cerrado ante fallos y sin dependencia de proveedores).
 
-Utilice la aplicación web sin coste — sin canon de licencia (AGPL-3.0-or-later). Se planea una aplicación móvil como complemento con licencia (primero para Android).
+Use la app web sin coste, sin canon de licencia (AGPL-3.0-or-later). Licencie por separado la app móvil complementaria (Android primero).
 	]]></description>
 	<description lang="da"><![CDATA[
-# Registrér og link noter i filbaserede notesbøger i Jeres Nextcloud
+# MemoCheck: dit digitale notesbog på filbasis
 
-Organisér MemoCheck som en filbaseret notesbog til Nextcloud fra notesbog → afsnit → sider med et placeret lærred til tekst, tjeklister, tabeller, håndskrift, billeder, filer og lyd.
+MemoCheck fører notesbøger som filer i Nextcloud. Strukturen lyder notesbog, afsnit, sider. En canvas flade optager tekst, tjeklister, tabeller, håndskrift, billeder, filer og lyd.
 
-Arbejd i second-brain-arbejdsgange med wikilinks og backlinks, tags/egenskaber, daglige noter, en hurtig søgning/kommando-starter og sikker synkronisering på tværs af web og mobil. Behold det kanoniske indhold som almindelige filer i Nextcloud Files (portabelt, backup-venligt, sikkert ved afinstallation), og brug kun databastabeller som genopbygkelige indekser.
+Appen er bygget til second brain forløb. Dertil hører wikilinks og tilbage links, tags og egenskaber, dagnoter, hurtig søgning med kommandostarter samt sikker synkronisering mellem web og mobilenheder. Selve indholdet forbliver som almindelige filer i Nextcloud Filer. De forbliver portable og backup venlige og er også bevaret efter en afinstallation. Databasetabellerne indeholder kun gendannelige indeks.
 
-Brug AI via Nextclouds leverandørneutrale TaskProcessing og suitens afgrænsede agent-/MCP-kontrakt (slået fra som standard, lukket ved fejl, ingen leverandørlåsning).
+AI arbejder over Nextclouds udbyderneutrale TaskProcessing grænseflade og suitens områdebegrænsede agent og MCP kontrakt. Som standard er denne funktion deaktiveret. I tilfælde af fejl er den spærret. En udbyderbinding består ikke.
 
-Brug webappen gratis — ingen licensafgift (AGPL-3.0-or-later). En mobilapp er planlagt som et licensieret tillæg (Android først).
-	]]></description>
+Webappen står under AGPL-3.0-or-later.
+]]></description>
 	<description lang="nl"><![CDATA[
-# Leg notities vast en koppel ze in notitieboeken die als bestanden zijn opgeslagen in uw Nextcloud
+# MemoCheck: je digitale notitieboek op bestandbasis
 
-Organiseer MemoCheck als een in bestanden opgeslagen notitieboek voor Nextcloud, van notitieboek → secties → pagina’s, met een canvas met vaste posities voor tekst, checklists, tabellen, inkt, afbeeldingen, bestanden en audio.
+MemoCheck voert notitieboeken als bestanden in Nextcloud. De structuur luidt notitieboek, secties, pagina's. Een canvasvlak neemt tekst, checklists, tabellen, handschrift, afbeeldingen, bestanden en audio op.
 
-Werk in second-brain-workflows met wikilinks en terugkoppelingen, tags en eigenschappen, dagelijkse notities, een snelle zoek- en commandostarter en veilige synchronisatie tussen web en mobiel. Bewaar de canonieke inhoud als gewone bestanden in Nextcloud Files (draagbaar, back-upvriendelijk en veilig bij verwijderen van de app) en gebruik databasetabellen alleen als opnieuw opbouwbare indexen.
+De app is gebouwd voor Second-Brain-flows. Daarbij horen wikilinks en backlinks, tags en eigenschappen, dagnotities, snel zoeken met een opdrachtstarter en veilige synchronisatie tussen web en mobiele apparaten. De eigenlijke inhoud blijft als gewone bestanden in Nextcloud Bestanden. Ze blijven draagbaar en backupvriendelijk en blijven ook na een deïnstallatie behouden. De databasetabellen bevatten alleen herstelbare indexen.
 
-Gebruik AI via de providerneutrale TaskProcessing van Nextcloud en het begrensde agent-/MCP-contract van de suite (standaard uitgeschakeld, fail-closed, geen vendor-lock-in).
+AI werkt via de providerneutrale TaskProcessing-interface van Nextcloud en het domeinbeperkte agenten- en MCP-contract van de suite. Standaard is deze functie uitgeschakeld. Bij een fout is ze vergrendeld. Een providerbinding bestaat niet.
 
-Gebruik de webapp gratis — geen licentiekosten (AGPL-3.0-or-later). Een mobiele app is gepland als gelicentieerde add-on (eerst voor Android).
-	]]></description>
+De webapp staat onder AGPL-3.0-or-later.
+]]></description>
 	<description lang="it"><![CDATA[
-# Acquisisca e colleghi note in quaderni nativi su file nella Sua Nextcloud
+# MemoCheck: acquisisca e colleghi note in quaderni nativi su file nella Sua Nextcloud
 
-Organizzi MemoCheck come un quaderno nativo su file per Nextcloud, da quaderno → sezioni → pagine, con un canvas posizionato per testo, checklist, tabelle, inchiostro, immagini, file e audio.
+Organizzi MemoCheck come un quaderno nativo su file per Nextcloud, da quaderno a sezioni a pagine, con un canvas posizionato per testo, checklist, tabelle, inchiostro, immagini, file e audio.
 
-Lavori in flussi di lavoro second-brain con wikilink e backlink, tag/proprietà, note giornaliere, una ricerca/lanciatore di comandi rapido e una sincronizzazione sicura tra web e mobile. Conservi il contenuto canonico come file ordinari in Nextcloud Files (portabile, adatto al backup, sicuro alla disinstallazione) e utilizzi le tabelle del database solo come indici ricostruibili.
+Lavori in flussi di lavoro second-brain con wikilink e backlink, tag e proprietà, note giornaliere, una ricerca rapida con lanciatore di comandi e una sincronizzazione sicura tra web e mobile. Conservi il contenuto canonico come file ordinari in Nextcloud Files: portabile, adatto al backup e sicuro alla disinstallazione. Le tabelle del database servono soltanto come indici ricostruibili.
 
-Utilizzi l’AI tramite la TaskProcessing di Nextcloud, neutrale rispetto ai fornitori, e il contratto agent/MCP con ambito limitato della suite (disattivata per impostazione predefinita, fail-closed, senza vendor lock-in).
+Utilizzi l'IA tramite la Task Processing di Nextcloud, neutrale rispetto ai fornitori, e il contratto agent/MCP con ambito limitato della suite: disattivato per impostazione predefinita, fail-closed e senza vendor lock-in.
 
-Utilizzi l’app web gratuitamente — nessuna quota di licenza (AGPL-3.0-or-later). Un’app mobile è prevista come componente aggiuntivo soggetto a licenza (prima su Android).
+Utilizzi l'app web gratuitamente. Nessuna quota di licenza (AGPL-3.0-or-later). Un'app mobile companion è prevista come componente aggiuntivo soggetto a licenza, prima su Android.
 	]]></description>
 	<description lang="pl"><![CDATA[
-# Zapisywanie i łączenie notatek w plikowych notatnikach w Państwa Nextcloud
+# Zapisywanie i łączenie notatek w plikowych notatnikach w Nextcloud
 
-Proszę organizować MemoCheck jako plikowy notatnik dla Nextcloud od notatnika przez sekcje do stron, z pozycjonowanym płótnem na tekst, listy kontrolne, tabele, pismo odręczne, obrazy, pliki i dźwięk.
+MemoCheck organizuje się jako plikowy notatnik dla Nextcloud: notatnik, sekcje i strony, z pozycjonowanym płótnem na tekst, listy kontrolne, tabele, pismo odręczne, obrazy, pliki i dźwięk.
 
-Proszę pracować w procesach second-brain z wikilinkami i linkami zwrotnymi, tagami/właściwościami, notatkami dziennymi, szybkim wyszukiwaniem/uruchamianiem poleceń oraz bezpieczną synchronizacją między webem a urządzeniami mobilnymi. Treść kanoniczną proszę przechowywać jako zwykłe pliki w Nextcloud Files (przenośne, przyjazne tworzeniu kopii zapasowych, bezpieczne przy odinstalowaniu), a tabele bazy danych proszę używać wyłącznie jako odtwarzalnych indeksów.
+Praca odbywa się w procesach second-brain z wikilinkami i linkami zwrotnymi, tagami i właściwościami, notatkami dziennymi, szybkim wyszukiwaniem i uruchamianiem poleceń oraz bezpieczną synchronizacją między aplikacją internetową a mobilną. Treść kanoniczna pozostaje zwykłymi plikami w Plikach Nextcloud, przenośnymi, przyjaznymi kopiom zapasowym i bezpiecznymi przy odinstalowaniu. Tabele bazy danych służą wyłącznie jako odtwarzalne indeksy.
 
-Proszę używać AI za pośrednictwem neutralnego wobec dostawców TaskProcessing w Nextcloud oraz ograniczonego kontraktu agent/MCP zestawu (domyślnie wyłączone, fail-closed, bez uzależnienia od dostawcy).
+AI działa przez neutralne wobec dostawców TaskProcessing w Nextcloud oraz ograniczony zakresem kontrakt agent/MCP zestawu aplikacji, domyślnie wyłączone, w trybie fail-closed i bez uzależnienia od dostawcy.
 
-Proszę korzystać z aplikacji webowej bezpłatnie — bez opłaty licencyjnej (AGPL-3.0-or-later). Aplikacja mobilna jest planowana jako licencjonowany dodatek (najpierw Android).
+Aplikacja webowa jest bezpłatna. Nie pobiera opłaty licencyjnej (AGPL-3.0-or-later). Aplikacja mobilna jest licencjonowanym dodatkiem, najpierw na Androida.
 	]]></description>
 	<description lang="sv"><![CDATA[
-# Fånga och länka anteckningar i filbaserade anteckningsböcker i er Nextcloud
+# Fånga och länka anteckningar i filbaserade anteckningsböcker i din Nextcloud
 
-Organisera MemoCheck som en filbaserad anteckningsbok för Nextcloud från anteckningsbok → avsnitt → sidor, med en positionerad canvas för text, checklistor, tabeller, bläck, bilder, filer och ljud.
+Organisera MemoCheck som en filbaserad anteckningsbok för Nextcloud, från anteckningsbok till avsnitt till sidor, med en positionerad canvas för text, checklistor, tabeller, bläck, bilder, filer och ljud.
 
-Arbeta i second-brain-arbetsflöden med wikilänkar och baklänkar, taggar/egenskaper, dagsanteckningar, en snabb sök-/kommando-startare och säker synkronisering mellan webb och mobil. Behåll kanoniskt innehåll som vanliga filer i Nextcloud Files (portabelt, backupvänligt, säkert vid avinstallation), och använd databastabeller endast som återuppbyggbara index.
+Arbeta i second brain-flöden med wikilänkar och baklänkar, taggar och egenskaper, dagsanteckningar, en snabb sök- och kommandostartare samt säker synkronisering mellan webb och mobil. Behåll det kanoniska innehållet som vanliga filer i Nextcloud Files (portabelt, backupvänligt och säkert vid avinstallation), och använd databastabeller endast som återuppbyggbara index.
 
-Använd AI via Nextclouds leverantörsneutrala TaskProcessing och svitens avgränsade agent-/MCP-kontrakt (av som standard, stängd vid fel, ingen leverantörslåsning).
+Använd AI via Nextclouds leverantörsneutrala TaskProcessing och svitens avgränsade agent- och MCP-kontrakt (av som standard, stängd vid fel, ingen leverantörslåsning).
 
-Använd webbappen gratis — ingen licensavgift (AGPL-3.0-or-later). En mobilapp är planerad som ett licensierat tillägg (Android först).]]></description>
+Webbappen är kostnadsfri, utan licensavgift (AGPL-3.0-or-later). Mobilappen är ett licensierat tillägg med Android först.
+]]></description>
 	<description lang="nb"><![CDATA[
-# Fang og lenk notater i filbaserte notatbøker i deres Nextcloud
+# Fang og lenk notater i filbaserte notatbøker i din Nextcloud
 
-Organiser MemoCheck som en filbasert notatbok for Nextcloud fra notatbok → seksjoner → sider, med et posisjonert lerret for tekst, sjekklister, tabeller, penn, bilder, filer og lyd.
+Organiser MemoCheck som en filbasert notatbok for Nextcloud fra notatbok til seksjoner til sider, med et posisjonert lerret for tekst, sjekklister, tabeller, penn, bilder, filer og lyd.
 
-Arbeid i second-brain-flyter med wikilenker og tilbakelenker, tagger/egenskaper, daglige notater, en rask søke-/kommando-starter og sikker synkronisering på tvers av web og mobil. Hold kanonisk innhold som vanlige filer i Nextcloud Files (portabelt, sikkerhetskopieringsvennlig, trygt ved avinstallasjon), og bruk databasetabeller kun som gjenoppbyggbare indekser.
+Arbeid i second brain flyter, med wikilenker og tilbakelenker, tagger og egenskaper, daglige notater, en rask søke- og kommandostarter og trygg synkronisering på tvers av web og mobil. Hold kanonisk innhold som vanlige filer i Nextcloud Files. Det er portabelt, sikkerhetskopieringsvennlig og trygt ved avinstallasjon. Bruk databasetabeller kun som gjenoppbyggbare indekser.
 
-Bruk KI gjennom Nextclouds leverandørnøytrale TaskProcessing og suitens avgrensede agent-/MCP-kontrakt (av som standard, feiler lukket, ingen leverandørbinding).
+Bruk KI gjennom den leverandørnøytrale TaskProcessing i Nextcloud og pakkens avgrensede agent- og MCP-kontrakt. Den er av som standard, feiler lukket og binder deg ikke til én leverandør.
 
-Bruk nettappen gratis — ingen lisensavgift (AGPL-3.0-or-later). En mobilapp er planlagt som et lisensiert tillegg (først for Android).
-	]]></description>
+Bruk nettappen gratis, uten lisensavgift (AGPL-3.0-or-later). Det finnes ingen mobilapp for MemoCheck i dag.
+]]></description>
 	<description lang="pt"><![CDATA[
+# Notas registadas e ligadas em cadernos nativos de ficheiros no seu Nextcloud
 
-# Registem e liguem notas em cadernos nativos de ficheiros no vosso Nextcloud
+Organize o MemoCheck como um caderno nativo de ficheiros para o Nextcloud, do caderno às secções e às páginas, com uma área de desenho posicionada para texto, listas de verificação, tabelas, tinta, imagens, ficheiros e áudio.
 
-Organizem o MemoCheck como um caderno nativo de ficheiros para o Nextcloud, de caderno → secções → páginas, com uma tela posicionada para texto, listas de verificação, tabelas, tinta, imagens, ficheiros e áudio.
+Trabalhe em fluxos de trabalho de segundo cérebro com wikilinks e backlinks, etiquetas e propriedades, notas diárias, uma pesquisa rápida e um iniciador de comandos, e uma sincronização segura entre a web e o telemóvel. Mantenha o conteúdo canónico como ficheiros comuns nos Ficheiros do Nextcloud. Os ficheiros ficam portáveis, adequados para cópias de segurança e seguros à desinstalação. Use tabelas da base de dados apenas como índices reconstruíveis.
 
-Trabalhem em fluxos de trabalho de segundo cérebro com wikilinks e backlinks, etiquetas/propriedades, notas diárias, uma pesquisa rápida/iniciador de comandos e uma sincronização segura entre web e telemóvel. Mantenham o conteúdo canónico como ficheiros comuns no Files do Nextcloud (portável, adequado para cópias de segurança, seguro à desinstalação), e utilizem tabelas de base de dados apenas como índices reconstruíveis.
+Use IA através da TaskProcessing neutra quanto a fornecedores do Nextcloud e do contrato de agente/MCP com âmbito delimitado da suite. A IA fica desligada por omissão, falha fechada e não cria dependência de fornecedor.
 
-Utilizem IA através da TaskProcessing neutra em relação a fornecedores do Nextcloud e do contrato agente/MCP com âmbito delimitado da suite (desligado por omissão, fail-closed, sem dependência de fornecedor).
-
-Utilizem a aplicação web gratuitamente — sem taxa de licença (AGPL-3.0-or-later). Está planeada uma aplicação móvel como extensão licenciada (Android primeiro).
+Utilize a aplicação web sem custos. Não há taxa de licença (AGPL-3.0-or-later).
 	]]></description>
 	<description lang="tr"><![CDATA[
-# Yakalayın ve bağlayın notlarınızı Nextcloud'unuzda dosya tabanlı defterlerde
+# Nextcloud'unuzda dosya tabanlı defterlerde notları yakalayın ve bağlayın
 
-MemoCheck'i Nextcloud için dosya tabanlı bir defter olarak düzenleyin; defter → bölümler → sayfalar akışıyla, metin, denetim listeleri, tablolar, mürekkep, görseller, dosyalar ve ses için konumlandırılmış bir tuval kullanın.
+MemoCheck'i Nextcloud için dosya tabanlı bir defter olarak düzenleyin. Defterden bölümlere ve sayfalara ilerlersiniz. Metin, denetim listeleri, tablolar, mürekkep, görüntüler, dosyalar ve ses için konumlandırılmış bir tuval kullanırsınız.
 
-İkinci beyin iş akışlarında wikilink'ler ve geri bağlantılar, etiketler/özellikler, günlük notlar, hızlı arama/komut başlatıcısı ve web ile mobil arasında güvenli eşitlemeyle çalışın. Kanonik içeriği Nextcloud Files içinde sıradan dosyalar olarak tutun (taşınabilir, yedeklemeye uygun, kaldırma güvenli), veritabanı tablolarını yalnızca yeniden oluşturulabilir dizinler olarak kullanın.
+İkinci beyin iş akışlarında wikilinkler ve geri bağlantılar, etiketler ve özellikler, günlük notlar, hızlı arama ve komut başlatıcısı ile çalışırsınız. Web ve mobil arasında güvenli eşitleme dahildir. Kanonik içeriği Nextcloud Dosyalar içinde sıradan dosyalar olarak tutarsınız. Dosyalar taşınabilir, yedeklemeye uygun ve kaldırma güvenlidir. Veritabanı tablolarını yalnızca yeniden oluşturulabilir dizinler olarak kullanırsınız.
 
-Nextcloud'un sağlayıcıdan bağımsız TaskProcessing'i ve paketin kapsamlı aracı/MCP sözleşmesiyle yapay zekâ kullanın (varsayılan kapalı, hataya kapalı, satıcı bağımlılığı yok).
+AI'yı Nextcloud'un sağlayıcıdan bağımsız TaskProcessing'i ve paketin kapsamlı agent/MCP sözleşmesi üzerinden kullanırsınız. AI varsayılan olarak kapalıdır, hatada kapanır ve satıcı bağımlılığı yaratmaz.
 
-Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL-3.0-or-later). Bir mobil uygulama, lisanslı bir eklenti olarak planlanmaktadır (önce Android).
+Web uygulamasını ücretsiz kullanın. Lisans ücreti yoktur (AGPL-3.0-or-later).
 ]]></description>
 	<description lang="ru"><![CDATA[
+# MemoCheck: ваш цифровой блокнот на файловых началах
 
-# Фиксируйте и связывайте заметки в файловых блокнотах в вашем Nextcloud
+MemoCheck ведёт блокноты как файлы в Nextcloud. Структура такова: блокнот, разделы, страницы. Холст принимает текст, чек листы, таблицы, рукописный ввод, изображения, файлы и аудио.
 
-Организуйте MemoCheck как файловый блокнот для Nextcloud по структуре блокнот → разделы → страницы, с позиционируемым холстом для текста, контрольных списков, таблиц, рукописного ввода, изображений, файлов и аудио.
+Приложение построено для сценариев «второй мозг». К ним относятся вики ссылки и обратные ссылки, теги и свойства, дневные заметки, быстрый поиск с запуском команд и безопасная синхронизация между вебом и мобильными устройствами. Сами содержания остаются обычными файлами в Файлах Nextcloud. Они остаются переносимыми и удобными для резервного копирования и сохраняются также после удаления. Таблицы базы данных содержат только восстанавливаемые индексы.
 
-Работайте в процессах «второй мозг» с викиссылками и обратными ссылками, тегами и свойствами, ежедневными заметками, быстрым поиском и запуском команд и безопасной синхронизацией между вебом и мобильными устройствами. Храните каноническое содержимое как обычные файлы в Nextcloud Files (портативно, удобно для резервного копирования, безопасно при удалении приложения) и используйте таблицы базы данных только как перестраиваемые индексы.
+ИИ работает через нейтральный к провайдеру интерфейс TaskProcessing в Nextcloud и ограниченный областью агентский и MCP контракт семейства. По умолчанию эта функция отключена. В случае ошибки она заблокирована. Привязки к провайдеру нет.
 
-Используйте ИИ через нейтральную по отношению к провайдерам TaskProcessing в Nextcloud и ограниченный по области контракт агента/MCP пакета (по умолчанию выключен, закрыт при сбоях, без привязки к поставщику).
-
-Используйте веб-приложение бесплатно — без лицензионного сбора (AGPL-3.0-or-later). Мобильное приложение запланировано как лицензируемое дополнение (сначала Android).
-	]]></description>
+Веб приложение под AGPL-3.0-or-later.
+]]></description>
 	<description lang="zh-hans"><![CDATA[
 # 在您的 Nextcloud 中以文件原生笔记本捕捉并链接笔记
 
-将 MemoCheck 组织为 Nextcloud 的文件原生笔记本，按笔记本 → 章节 → 页面的层级整理，并使用可定位的画布记录文本、清单、表格、墨迹、图片、文件和音频。
+MemoCheck 是 Nextcloud 里的文件原生笔记本：笔记本、章节、页面三级整理。画布上可以定位地放文本、清单、表格、手写墨迹、图片、文件和音频。
 
-在第二大脑工作流中使用维基链接和反向链接、标签/属性、每日笔记、快速搜索/命令启动器，并在网页和移动应用之间安全同步。将权威内容以普通文件的形式保存在 Nextcloud Files 中（便于携带、备份且卸载后安全），仅将数据库表用作可重建的索引。
+第二大脑那套工作流也能用：维基链接和反向链接、标签和属性、每日笔记、快速搜索和命令启动器，网页和手机之间安全同步。正文内容以普通文件保存在 Nextcloud Files 里，方便携带和备份，卸载应用也不会丢。数据库表只当可重建的索引。
 
 通过 Nextcloud 供应商中立的 TaskProcessing 以及套件范围受限的智能体/MCP 契约使用 AI（默认关闭、失败时默认拒绝、无供应商锁定）。
 
-免费使用网页应用 — 无许可证费（AGPL-3.0-or-later）。移动应用正在计划中，将作为授权附加组件推出（先推出 Android 版）。
+网页应用免费使用，无许可证费（AGPL-3.0-or-later）。移动应用是单独授权的附加组件，先推出 Android 版。
 	]]></description>
 	<description lang="zh-hant"><![CDATA[
 # 在您的 Nextcloud 檔案原生筆記本中擷取並連結筆記
 
-將 MemoCheck 整理為 Nextcloud 的檔案原生筆記本，從筆記本 → 章節 → 頁面，以定位畫布處理文字、清單、表格、墨跡、圖片、檔案與音訊。
+將 MemoCheck 整理為 Nextcloud 的檔案原生筆記本，結構為筆記本、章節、頁面，並以定位畫布處理文字、檢查清單、表格、墨跡、圖片、檔案與音訊。
 
-以 wikilinks 與 backlinks、標籤／屬性、每日筆記、快速搜尋／指令啟動器，以及網頁與行動裝置之間的安全同步，在「第二大腦」工作流程中工作。將正規內容保存為 Nextcloud Files 中的普通檔案（可攜、方便備份、解除安裝後仍安全），資料庫表格僅作為可重建索引使用。
+在第二大腦工作流程中使用 wikilinks 與反向連結、標籤與屬性、每日筆記、快速搜尋與指令啟動器，並在網頁版與行動版之間安全同步。將正規內容保存為 Nextcloud 檔案中的一般檔案，方便攜帶、備份，解除安裝後仍安全。資料庫表格僅作為可重建的索引。
 
-透過 Nextcloud 供應商中立的 TaskProcessing，以及套件限定範圍的 agent/MCP 契約使用 AI（預設關閉、失敗即關閉、無供應商鎖定）。
+透過 Nextcloud 供應商中立的 TaskProcessing，以及套件限定範圍的代理與 MCP 契約使用 AI。預設關閉，失敗即關閉，不綁定特定供應商。
 
-使用網頁應用程式免費 — 無授權費（AGPL-3.0-or-later）。行動應用程式將以需授權的附加元件推出（先推出 Android 版）。
-	]]></description>
+網頁應用程式免費使用，沒有授權費（AGPL-3.0-or-later）。本套件目前不含行動應用程式。
+]]></description>
 	<version>0.1.6</version>
 	<licence>agpl</licence>
 	<author>Software by Design</author>
