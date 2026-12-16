@@ -308,3 +308,45 @@ button.mmc-stat-tile:hover, button.mmc-stat-tile:focus-visible {
 	.mmc-table--cards td[colspan] { display: block; text-align: center; }
 	.mmc-table--cards td[colspan]::before { content: none; }
 }
+
+/* ── UX-02 row-action kebab (sync: app prefixes mmc = kzc …) ── */
+/* Discovery without permanent chrome: hidden on pointer:fine until the
+   row is hovered or focused-within; always visible on touch (hover:none)
+   and forced-colors. Esc/click-outside handled by CheckViewComponents.kebabMenu. */
+.mmc-kebab__host { position: relative; display: inline-flex; }
+.mmc-kebab {
+	width: 44px; height: 44px; min-width: 44px;
+	display: inline-flex; align-items: center; justify-content: center;
+	font-size: var(--mmc-fs-lg, 1.125rem); line-height: 1;
+	color: var(--mmc-muted, var(--color-text-maxcontrast));
+	background: transparent; border: 0; border-radius: var(--mmc-radius-md, 8px);
+	cursor: pointer; padding: 0;
+	opacity: 0;
+	transition: opacity .12s ease;
+}
+.mmc-kebab:focus-visible { opacity: 1; outline: 2px solid var(--mmc-primary, var(--color-primary-element)); outline-offset: -2px; }
+.mmc-kebab[aria-expanded="true"] { opacity: 1; background: var(--color-background-hover); }
+@media (hover: none) { .mmc-kebab { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mmc-kebab { transition: none; } }
+.mmc-kebab-menu {
+	position: absolute; inset-inline-end: 0; top: 100%; z-index: 30;
+	min-width: 160px;
+	display: flex; flex-direction: column; gap: 2px;
+	padding: var(--mmc-space-1, 4px);
+	background: var(--mmc-card, var(--color-main-background));
+	border: 1px solid var(--mmc-border, var(--color-border));
+	border-radius: var(--mmc-radius-md, 8px);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+}
+.mmc-kebab-menu__item {
+	display: block; width: 100%; min-height: 40px; text-align: start;
+	padding: var(--mmc-space-2, 8px) var(--mmc-space-3, 12px);
+	font: inherit; color: inherit; background: transparent; border: 0;
+	border-radius: var(--mmc-radius-sm, 6px); cursor: pointer;
+}
+.mmc-kebab-menu__item:hover, .mmc-kebab-menu__item:focus-visible { background: var(--color-background-hover); outline: none; }
+.mmc-kebab-menu__item--danger { color: var(--mmc-danger, var(--color-error)); }
+@media (forced-colors: active) {
+	.mmc-kebab { opacity: 1; }
+	.mmc-kebab-menu { border: 1px solid ButtonText; box-shadow: none; }
+}
