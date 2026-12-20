@@ -21,6 +21,13 @@ docker compose exec -T -e OC_PASS='mmc-e2e-passphrase-2026' \
 docker compose exec -T -e OC_PASS='mmc-e2e-passphrase-2026-b' \
   -u www-data nextcloud php occ user:add --password-from-env \
   --display-name='MemoCheck E2E B' mmc_e2e_b
+
+# Dedicated admin for the admin-only suites (agent, companion, license, ...).
+# The shared `admin` account's password drifts between sessions; the harness
+# owns its own admin instead. Override with NC_E2E_ADMIN / NC_E2E_ADMIN_PASS.
+docker compose exec -T -e OC_PASS='mmc-admin-pass-2026' \
+  -u www-data nextcloud php occ user:add --password-from-env \
+  --display-name='MemoCheck Admin' --group admin mmc_admin
 ```
 
 Playwright resolves from the workspace `website/node_modules`. If it lives

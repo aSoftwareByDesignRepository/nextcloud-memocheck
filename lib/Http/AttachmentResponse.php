@@ -20,6 +20,19 @@ use OCP\AppFramework\Http\Response;
  * regardless of cache state (existing attachments heal immediately).
  */
 final class AttachmentResponse extends Response implements ICallbackResponse {
+	/**
+	 * Inline delivery allowlist (FM-06): image/audio/PDF/plain text only.
+	 * Anything else is active or unknown content (HTML, SVG, XHTML, XML,
+	 * JS…) and is forced to a download with a generic type, so a file
+	 * renamed at the Files layer can never render as a document on the
+	 * Nextcloud origin. CSP is defense in depth, not the boundary.
+	 */
+	private const INLINE_SAFE = [
+		'image/jpeg', 'image/png', 'image/gif', 'image/webp',
+		'audio/mpeg', 'audio/mp4', 'audio/aac', 'audio/wav', 'audio/x-wav', 'audio/ogg', 'audio/webm',
+		'application/pdf', 'text/plain',
+	];
+
 	/** @var resource|null */
 	private mixed $stream;
 
@@ -31,10 +44,16 @@ final class AttachmentResponse extends Response implements ICallbackResponse {
 		$this->stream = $stream;
 		$safeName = basename(str_replace("\0", '', $name));
 		$safeName = str_replace(['"', "\r", "\n"], '', $safeName);
+		// Normalize to a bare, header-safe type token before deciding.
+		$baseMime = strtolower(trim(explode(';', $mime)[0]));
+		$safeMime = preg_match('/^[a-z0-9][a-z0-9.+-]*\/[a-z0-9][a-z0-9.+-]*$/', $baseMime) === 1
+			? $baseMime
+			: 'application/octet-stream';
+		$inline = in_array($safeMime, self::INLINE_SAFE, true);
 		$headers = [
-			'Content-Type' => $mime !== '' ? $mime : 'application/octet-stream',
+			'Content-Type' => $inline ? $safeMime : 'application/octet-stream',
 			'Content-Length' => (string)max(0, $size),
-			'Content-Disposition' => 'inline; filename="' . $safeName . '"',
+			'Content-Disposition' => ($inline ? 'inline' : 'attachment') . '; filename="' . $safeName . '"',
 			'Cache-Control' => 'private, max-age=0, no-store',
 			'X-Content-Type-Options' => 'nosniff',
 		];

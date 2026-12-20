@@ -10,7 +10,7 @@
  *  6. Audit rows are written for allowed + denied calls
  *  7. Seat gate: token dies when the owner's license seat is revoked
  */
-import { chromium, BASE, reporter, login } from './helpers.mjs';
+import { APP, chromium, BASE, reporter, login, ADMIN_USER, ADMIN_PASS } from './helpers.mjs';
 import { execSync } from 'node:child_process';
 
 const r = reporter('agent-smoke');
@@ -35,7 +35,7 @@ echo "MMC2.".\\OCA\\MemoCheck\\Config\\VendorPublicKey::base64urlEncode($bytes).
 
 const browser = await chromium.launch();
 // Token-admin surfaces (mint/policy/audit/webhooks) are session+CSRF only.
-const { api } = await login(browser, { user: 'admin', pass: 'mmc-admin-pass-2026', appPath: '/settings/user' });
+const { api } = await login(browser, { user: ADMIN_USER, pass: ADMIN_PASS, appPath: '/settings/user' });
 // Tool surfaces are #[PublicPage]+#[NoCSRFRequired] agent-header auth — a real
 // agent has no session cookie, so tool calls go through a cookie-less context.
 const agentCtx = await browser.newContext();
@@ -52,7 +52,7 @@ try {
 	r.check(resp.status() === 200, 'setup: license applied', { s: resp.status() });
 
 	resp = await api('/index.php/apps/memocheck/api/v1/admin/license/seats', {
-		method: 'POST', headers: { 'content-type': 'application/json' }, data: { userId: 'admin' },
+		method: 'POST', headers: { 'content-type': 'application/json' }, data: { userId: ADMIN_USER },
 	});
 	r.check(resp.status() === 200, 'setup: admin seat assigned', { s: resp.status() });
 
@@ -76,7 +76,13 @@ try {
 	resp = await agent('/index.php/apps/memocheck/agent/v1/tools/notebooks', { headers: AG });
 	const nbBody = await json(resp);
 	r.check(resp.status() === 200 && Array.isArray(nbBody.notebooks), 'tools: list notebooks', { s: resp.status(), body: nbBody });
-	const nbUuid = nbBody.notebooks?.[0]?.notebookUuid || nbBody.notebooks?.[0]?.uuid;
+	let nbUuid = nbBody.notebooks?.[0]?.notebookUuid || nbBody.notebooks?.[0]?.uuid;
+	if (!nbUuid) {
+		// Fresh admin account has no notebook yet: seed one through the ordinary web API.
+		resp = await api(APP + '/api/v1/notebooks', { method: 'POST', headers: { 'content-type': 'application/json' }, data: { title: 'e2e agent seed ' + Date.now(), blueprint: 'blank' } });
+		const seeded = await json(resp);
+		nbUuid = seeded.notebook?.uuid || seeded.notebookUuid || '';
+	}
 	r.check(!!nbUuid, 'seed: a notebook exists for tool calls', nbBody.notebooks?.[0]);
 
 	resp = await agent('/index.php/apps/memocheck/agent/v1/tools/pages?notebookUuid=' + nbUuid, { headers: AG });
@@ -168,7 +174,7 @@ try {
 		'audit: allowed + denied rows recorded', { s: resp.status(), count: rows.length, results: results.slice(0, 10) });
 
 	/* ── 7. Seat gate — revoke seat → token dies ────────────────────── */
-	resp = await api('/index.php/apps/memocheck/api/v1/admin/license/seats/admin', { method: 'DELETE' });
+	resp = await api(`/index.php/apps/memocheck/api/v1/admin/license/seats/${ADMIN_USER}`, { method: 'DELETE' });
 	r.check(resp.status() === 200, 'seat: admin seat revoked', { s: resp.status() });
 
 	resp = await agent('/index.php/apps/memocheck/agent/v1/tools/notebooks', { headers: AG });
@@ -180,7 +186,7 @@ try {
 	if (mintBody.token?.id) await api(`/index.php/apps/memocheck/agent/v1/tokens/${mintBody.token.id}/revoke`, { method: 'POST' });
 	if (roBody.token?.id) await api(`/index.php/apps/memocheck/agent/v1/tokens/${roBody.token.id}/revoke`, { method: 'POST' });
 	// restore the pre-test state: no seats assigned, no license stored
-	await api('/index.php/apps/memocheck/api/v1/admin/license/seats/admin', { method: 'DELETE' });
+	await api(`/index.php/apps/memocheck/api/v1/admin/license/seats/${ADMIN_USER}`, { method: 'DELETE' });
 	await api('/index.php/apps/memocheck/api/v1/admin/license', { method: 'DELETE' });
 } catch (e) {
 	r.check(false, 'exception: ' + e.message);

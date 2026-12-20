@@ -22,7 +22,17 @@ const uid = () => crypto.randomUUID();
 /* Repo root = nextcloud/ (tests/e2e → apps/memocheck → apps → nextcloud). */
 const COMPOSE = new URL('../../../../docker-compose.yml', import.meta.url).pathname;
 const sh = (cmd) => execSync(cmd, { encoding: 'utf8', shell: '/bin/bash' }).trim();
-const maria = (sql) => sh(`docker compose -f ${COMPOSE} exec -T mariadb mariadb -unextcloud -pnextcloud_password nextcloud -N -e ${JSON.stringify(sql)}`);
+/* DB credential follows the lab's nextcloud/.env (NCDEV_MYSQL_PASSWORD);
+ * the old hardcoded default drifted when the lab password rotated. */
+const ENV_FILE = new URL('../../../../.env', import.meta.url).pathname;
+const dbPass = (() => {
+	if (process.env.NCDEV_MYSQL_PASSWORD) return process.env.NCDEV_MYSQL_PASSWORD;
+	try {
+		const line = execSync(`grep -m1 '^NCDEV_MYSQL_PASSWORD=' ${ENV_FILE}`, { encoding: 'utf8' }).trim();
+		return line.replace(/^NCDEV_MYSQL_PASSWORD=/, '').replace(/^["']|["']$/g, '');
+	} catch (e) { return 'nextcloud_password'; }
+})();
+const maria = (sql) => sh(`docker compose -f ${COMPOSE} exec -T mariadb mariadb -unextcloud -p'${dbPass}' nextcloud -N -e ${JSON.stringify(sql)}`);
 const occ = (args) => sh(`docker compose -f ${COMPOSE} exec -T nextcloud php occ ${args}`);
 
 /* `due` values are calendar dates in the reader's timezone (SPEC DD-03);

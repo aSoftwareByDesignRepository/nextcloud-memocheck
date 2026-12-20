@@ -5,7 +5,7 @@
  * Run:
  *   node nextcloud/apps/memocheck/tests/e2e/template-export-smoke.mjs
  */
-import { APP, BASE, OTHER_PASS, OTHER_USER, chromium, login, reporter, stamp } from './helpers.mjs';
+import { APP, BASE, OTHER_PASS, OTHER_USER, chromium, login, reporter, stamp, ADMIN_USER, ADMIN_PASS } from './helpers.mjs';
 
 const { check, finish } = reporter('Template/export smoke');
 const ts = stamp();
@@ -81,12 +81,12 @@ try {
 	j = await r.json();
 	check(r.status() === 404 && j.success === false && j.error === 'not_found', 'access door hidden from non-app-admins (uniform 404)', { status: r.status(), j });
 
-	const adminLogin = await login(browser, { user: process.env.NC_E2E_ADMIN || 'admin', pass: process.env.NC_E2E_ADMIN_PASS || 'mmc-admin-pass-2026' });
+	const adminLogin = await login(browser, { user: ADMIN_USER, pass: ADMIN_PASS });
 	r = await adminLogin.api(APP + '/api/v1/admin/access');
 	j = await r.json();
 	check(r.status() === 200 && j.success === true && typeof j.accessDoor?.mode === 'string', 'admin GET access door returns mode', { status: r.status(), j });
 
-	r = await adminLogin.api(APP + '/api/v1/admin/access', { method: 'PUT', data: { mode: 'restricted', allowedUserIds: ['mmc_e2e'], allowedGroupIds: [], appAdminUserIds: ['admin'] } });
+	r = await adminLogin.api(APP + '/api/v1/admin/access', { method: 'PUT', data: { mode: 'restricted', allowedUserIds: ['mmc_e2e'], allowedGroupIds: [], appAdminUserIds: [ADMIN_USER] } });
 	j = await r.json();
 	check(r.status() === 200 && j.success === true && j.accessDoor?.mode === 'restricted', 'admin PUT restricted door -> 200', { status: r.status(), j });
 
@@ -108,7 +108,7 @@ try {
 	await denied.context.close();
 
 	/* Restore open mode so later runs are unaffected. */
-	r = await adminLogin.api(APP + '/api/v1/admin/access', { method: 'PUT', data: { mode: 'open', allowedUserIds: [], allowedGroupIds: [], appAdminUserIds: ['admin'] } });
+	r = await adminLogin.api(APP + '/api/v1/admin/access', { method: 'PUT', data: { mode: 'open', allowedUserIds: [], allowedGroupIds: [], appAdminUserIds: [ADMIN_USER] } });
 	j = await r.json();
 	check(r.status() === 200 && j.accessDoor?.mode === 'open', 'door restored to open', { status: r.status(), j });
 	await adminLogin.context.close();

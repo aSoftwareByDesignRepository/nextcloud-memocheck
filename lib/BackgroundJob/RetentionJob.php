@@ -65,6 +65,14 @@ class RetentionJob extends TimedJob {
 		} catch (\Throwable $e) {
 			$this->logger->warning('MemoCheck remind-sent purge failed', ['exception' => $e]);
 		}
+		try {
+			// FM-16: agent audit is a forensic trail with a bounded horizon.
+			$this->index->purgeAgentAuditBefore(
+				(new \DateTimeImmutable('now', new \DateTimeZone('UTC')))->modify('-180 days')
+			);
+		} catch (\Throwable $e) {
+			$this->logger->warning('MemoCheck agent-audit purge failed', ['exception' => $e]);
+		}
 
 		// Phase 2: orphan attachment scan per seen user (bounded by notebook count).
 		$this->userManager->callForSeenUsers(function ($user) {

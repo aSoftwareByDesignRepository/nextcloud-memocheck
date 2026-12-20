@@ -15,7 +15,7 @@
  *
  * Run: node tests/e2e/exit-drills.mjs
  */
-import { APP, BASE, chromium, login, reporter, stamp } from './helpers.mjs';
+import { APP, BASE, chromium, login, reporter, stamp, ADMIN_USER, ADMIN_PASS } from './helpers.mjs';
 import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -29,8 +29,19 @@ const oc = (cmd, extraEnv = '') => execSync(
 	{ cwd: composeDir, encoding: 'utf8' },
 ).trim();
 
+/* DB credential follows the lab's nextcloud/.env (password rotates). */
+const dbPass = (() => {
+	if (process.env.NCDEV_MYSQL_PASSWORD) return process.env.NCDEV_MYSQL_PASSWORD;
+	try {
+		const line = execSync(`grep -m1 '^NCDEV_MYSQL_PASSWORD=' ${composeDir}.env`, { encoding: 'utf8' }).trim();
+		return line.replace(/^NCDEV_MYSQL_PASSWORD=/, '').replace(/^["']|["']$/g, '');
+	} catch (e) {
+		return 'nextcloud_password';
+	}
+})();
+
 const sql = (q) => execSync(
-	`docker compose -f docker-compose.yml exec -T mariadb mariadb -unextcloud -pnextcloud_password nextcloud -e ${JSON.stringify(q)}`,
+	`docker compose -f docker-compose.yml exec -T mariadb mariadb -unextcloud -p'${dbPass}' nextcloud -e ${JSON.stringify(q)}`,
 	{ cwd: composeDir, encoding: 'utf8' },
 ).trim();
 
@@ -50,7 +61,7 @@ echo "MMC2.".\\OCA\\MemoCheck\\Config\\VendorPublicKey::base64urlEncode($bytes).
 
 const browser = await chromium.launch({ headless: true });
 const { api } = await login(browser);
-const admin = await login(browser, { user: 'admin', pass: 'mmc-admin-pass-2026' });
+const admin = await login(browser, { user: ADMIN_USER, pass: ADMIN_PASS });
 const json = async (r) => r.json().catch(() => ({}));
 
 try {

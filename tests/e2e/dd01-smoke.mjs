@@ -19,7 +19,7 @@
  * Run: node tests/e2e/dd01-smoke.mjs
  */
 import { execSync } from 'node:child_process';
-import { APP, BASE, chromium, login, OTHER_PASS, OTHER_USER, reporter, stamp, USER } from './helpers.mjs';
+import { APP, BASE, chromium, login, OTHER_PASS, OTHER_USER, reporter, stamp, USER, ADMIN_USER, ADMIN_PASS } from './helpers.mjs';
 
 const ts = stamp();
 const { check, finish } = reporter('DD-01 smoke');
@@ -37,7 +37,7 @@ try {
 	/* Two sessions: admin drives AI settings through the web process
 	 * (APCu-coherent — occ writes hit a different cache pool), mmc_e2e
 	 * owns the fixture pages and submits the ask. */
-	const { api: aApi } = await login(browser, { user: 'admin', pass: 'mmc-admin-pass-2026', appPath: '/settings/user' });
+	const { api: aApi } = await login(browser, { user: ADMIN_USER, pass: ADMIN_PASS, appPath: '/settings/user' });
 	apiAdmin = aApi;
 	const setAi = (body) => apiAdmin(`${APP}/api/v1/admin/ai`, { method: 'PUT', data: body });
 	const { page, api } = await login(browser);

@@ -1,4 +1,4 @@
-import { chromium, login, reporter, BASE } from './helpers.mjs';
+import { chromium, login, reporter, BASE, ADMIN_USER, ADMIN_PASS } from './helpers.mjs';
 import { execSync } from 'node:child_process';
 
 function mintLicense(seats) {
@@ -18,13 +18,13 @@ echo "MMC2.".\\OCA\\MemoCheck\\Config\\VendorPublicKey::base64urlEncode($bytes).
 
 const { check, finish } = reporter('fm17');
 const browser = await chromium.launch();
-const { api, context } = await login(browser, { user: 'admin', pass: 'mmc-admin-pass-2026' });
+const { api, context } = await login(browser, { user: ADMIN_USER, pass: ADMIN_PASS });
 const agentCtx = await browser.newContext();
 const agent = (path, opts) => agentCtx.request.fetch(BASE + path, opts);
 
 // seat + token
 await api('/index.php/apps/memocheck/api/v1/admin/license', { method: 'POST', headers: { 'content-type': 'application/json' }, data: { licenseKey: mintLicense(2) } });
-await api('/index.php/apps/memocheck/api/v1/admin/license/seats', { method: 'POST', headers: { 'content-type': 'application/json' }, data: { userId: 'admin' } });
+await api('/index.php/apps/memocheck/api/v1/admin/license/seats', { method: 'POST', headers: { 'content-type': 'application/json' }, data: { userId: ADMIN_USER } });
 const mint = await api('/index.php/apps/memocheck/agent/v1/tokens', { method: 'POST', headers: { 'content-type': 'application/json' }, data: { label: 'clip-' + Date.now(), preset: 'act' } });
 const TOKEN = (await mint.json()).secret;
 check(typeof TOKEN === 'string', 'token minted');

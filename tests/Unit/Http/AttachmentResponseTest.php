@@ -63,4 +63,48 @@ final class AttachmentResponseTest extends TestCase {
 		$resp = new AttachmentResponse($this->stream('x'), 1, 'image/png', "../evil\"\r\n.png");
 		self::assertSame('inline; filename="evil.png"', $resp->getHeaders()['Content-Disposition']);
 	}
+
+	/**
+	 * Active or unknown content is never rendered as a document on the
+	 * Nextcloud origin, whatever MIME the stored file reports (a Files
+	 * rename can flip it). CSP is defense in depth, not the boundary.
+	 *
+	 * @dataProvider activeContentProvider
+	 */
+	public function testActiveContentIsNeverDeliveredInline(string $mime): void {
+		$resp = new AttachmentResponse($this->stream('active'), 6, $mime, 'evil.bin');
+		$headers = $resp->getHeaders();
+		self::assertSame('application/octet-stream', $headers['Content-Type']);
+		self::assertStringStartsWith('attachment;', $headers['Content-Disposition']);
+	}
+
+	public function activeContentProvider(): array {
+		return [
+			['text/html'],
+			['text/html; charset=UTF-8'],
+			['image/svg+xml'],
+			['application/xhtml+xml'],
+			['text/xml'],
+			['application/javascript'],
+			['application/x-httpd-php'],
+		];
+	}
+
+	/** @dataProvider supportedMediaProvider */
+	public function testSupportedMediaStaysInline(string $mime): void {
+		$resp = new AttachmentResponse($this->stream('media'), 5, $mime, 'ok.bin');
+		$headers = $resp->getHeaders();
+		self::assertSame($mime, $headers['Content-Type']);
+		self::assertStringStartsWith('inline;', $headers['Content-Disposition']);
+	}
+
+	public function supportedMediaProvider(): array {
+		return [
+			['image/png'],
+			['image/jpeg'],
+			['audio/mpeg'],
+			['application/pdf'],
+			['text/plain'],
+		];
+	}
 }

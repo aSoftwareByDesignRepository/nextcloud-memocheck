@@ -213,6 +213,18 @@ class IndexService {
 		return $qb->executeStatement();
 	}
 
+	/**
+	 * Bound agent-audit growth: the forensic trail keeps a fixed horizon.
+	 * The table belongs to the synced agent-auth pack; this is app-owned
+	 * operational retention, not a pack edit.
+	 */
+	public function purgeAgentAuditBefore(\DateTimeImmutable $cutoff): int {
+		$qb = $this->db->getQueryBuilder();
+		$qb->delete('mmc_agent_audit')
+			->where($qb->expr()->lt('created_at', $qb->createNamedParameter($cutoff->getTimestamp(), IQueryBuilder::PARAM_INT)));
+		return $qb->executeStatement();
+	}
+
 	/** Most recent resurface-digest send for the weekly gate, or null. */
 	public function lastDigestSentAt(string $uid): ?\DateTimeImmutable {
 		$qb = $this->db->getQueryBuilder();

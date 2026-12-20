@@ -325,7 +325,7 @@
 			if (it.hint) kids.push(el('span', { class: 'mmc-menu-pop__hint', text: it.hint }));
 			var b = el('button', {
 				type: 'button', role: 'menuitem',
-				class: 'mmc-menu-pop__item' + (it.danger ? ' mmc-menu-pop__item--danger' : '') + (disabled ? ' is-disabled' : '')
+				class: 'mmc-menu-pop__item' + (it.danger ? ' mmc-menu-pop__item--danger' : '') + (disabled ? ' is-disabled' : '') + (it.hint ? ' mmc-menu-pop__item--has-hint' : '')
 			}, kids);
 			if (it.checked) b.setAttribute('aria-checked', 'true');
 			if (disabled) {

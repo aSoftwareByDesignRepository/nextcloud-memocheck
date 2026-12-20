@@ -3,7 +3,7 @@
  * Uses the lab vendor-key override (MMC_ALLOW_VENDOR_KEY_OVERRIDE=1 in docker-compose)
  * so the shared Check-family test seed can mint real signed licenses.
  */
-import { chromium, BASE, login, reporter } from './helpers.mjs';
+import { chromium, BASE, login, reporter, ADMIN_USER, ADMIN_PASS } from './helpers.mjs';
 import { execSync } from 'node:child_process';
 
 const rep = reporter('license-smoke');
@@ -28,7 +28,7 @@ echo "MMC2.".\\OCA\\MemoCheck\\Config\\VendorPublicKey::base64urlEncode($bytes).
 }
 
 const browser = await chromium.launch();
-const admin = await login(browser, { user: 'admin', pass: 'mmc-admin-pass-2026', appPath: '/settings/user' });
+const admin = await login(browser, { user: ADMIN_USER, pass: ADMIN_PASS, appPath: '/settings/user' });
 const user = await login(browser, { user: 'mmc_e2e', pass: 'mmc-e2e-passphrase-2026' });
 
 try {

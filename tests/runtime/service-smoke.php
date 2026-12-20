@@ -49,6 +49,13 @@ function expectSuccess(array $result, string $label): array {
 
 $svc = \OCP\Server::get(NotebookService::class);
 $stamp = gmdate('YmdHis');
+/** UUIDv4 without external deps (API boundary requires UUID batch ids). */
+$uuid4 = static function (): string {
+	$d = random_bytes(16);
+	$d[6] = chr((ord($d[6]) & 0x0f) | 0x40);
+	$d[8] = chr((ord($d[8]) & 0x3f) | 0x80);
+	return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($d), 4));
+};
 $cleanupTitles = [];
 
 /* 1. Reindex is idempotent and does not throw. */
@@ -95,7 +102,7 @@ foreach ($doc['page']['objects'] as $o) {
 }
 check($textObj !== null, 'starter page has a text object');
 $blockId = $textObj['data']['blocks'][1]['blockId'];
-$batchUuid = 'smoke-meta-' . $stamp;
+$batchUuid = $uuid4();
 $ops = [
 	['opUuid' => 'smoke-op-1-' . $stamp, 'type' => 'page_meta_update', 'tags' => ['smoke', 'Alpha'], 'properties' => ['type' => 'verification', 'project' => 'memocheck']],
 	['opUuid' => 'smoke-op-2-' . $stamp, 'type' => 'text_blocks_upsert', 'objectUuid' => $textObj['uuid'], 'blocks' => [
@@ -123,7 +130,7 @@ check((int)$afterReplay['page']['revision'] === (int)$opResult['revision'], 'rep
 /* 6. Stale disjoint block merges; stale same-block edit becomes a conflict copy. */
 $headBlock = $textObj['data']['blocks'][0]['blockId'];
 $staleDisjoint = [
-	'batchUuid' => 'smoke-stale-a-' . $stamp,
+	'batchUuid' => $uuid4(),
 	'baseRevision' => $baseRevision,
 	'ops' => [['opUuid' => 'smoke-stale-a-op-' . $stamp, 'type' => 'text_blocks_upsert', 'objectUuid' => $textObj['uuid'], 'blocks' => [
 		['blockId' => $headBlock, 'kind' => 'heading1', 'indent' => 0, 'runs' => [['text' => 'Merged heading', 'marks' => ['bold' => true]]]],
@@ -138,7 +145,7 @@ check(str_contains(Mmd1::extractPlainText($mergedDoc), 'Merged heading'), 'stale
 check(str_contains(Mmd1::extractPlainText($mergedDoc), 'Runtime proof ' . $stamp), 'canonical edit survived merge');
 
 $staleOverlap = [
-	'batchUuid' => 'smoke-stale-b-' . $stamp,
+	'batchUuid' => $uuid4(),
 	'baseRevision' => $baseRevision,
 	'ops' => [['opUuid' => 'smoke-stale-b-op-' . $stamp, 'type' => 'text_blocks_upsert', 'objectUuid' => $textObj['uuid'], 'blocks' => [
 		['blockId' => $blockId, 'kind' => 'paragraph', 'indent' => 0, 'runs' => [['text' => 'Stale overlapping edit', 'marks' => []]]],
@@ -165,9 +172,11 @@ $opTail = $svc->listOperations($uid, $startPageUuid, $lastOpId, 200);
 check(($opTail['ops'] ?? null) === [], 'operation pull after cursor is empty');
 
 /* 7. Invalid batch rejects atomically (no partial application). */
-$revBefore = (int)$afterStale['page']['revision'];
+/* Read the live revision: the merge path's returned page revision can lag the
+ * canonical page, and a stale base would yield 409 conflict before validation. */
+$revBefore = (int)$svc->getPage($uid, $startPageUuid)['page']['revision'];
 $invalid = [
-	'batchUuid' => 'smoke-invalid-' . $stamp,
+	'batchUuid' => $uuid4(),
 	'baseRevision' => $revBefore,
 	'ops' => [
 		['opUuid' => 'smoke-inv-1-' . $stamp, 'type' => 'page_meta_update', 'tags' => ['should-not-stick']],
@@ -216,7 +225,7 @@ $ops3 = [[
 		'runs' => [['text' => 'Link to start', 'marks' => [], 'link' => ['href' => 'memocheck:page/' . $linkTarget]]],
 	]],
 ]];
-expectSuccess($svc->applyOperations($uid, $p3['page']['uuid'], ['batchUuid' => 'smoke-link-batch-' . $stamp, 'baseRevision' => (int)$svc->getPage($uid, $p3['page']['uuid'])['page']['revision'], 'ops' => $ops3]), 'link operation applied');
+expectSuccess($svc->applyOperations($uid, $p3['page']['uuid'], ['batchUuid' => $uuid4(), 'baseRevision' => (int)$svc->getPage($uid, $p3['page']['uuid'])['page']['revision'], 'ops' => $ops3]), 'link operation applied');
 $back = $svc->backlinks($uid, $linkTarget);
 check(in_array($p3['page']['uuid'], array_column($back, 'uuid'), true), 'backlinks returns source page', $back);
 

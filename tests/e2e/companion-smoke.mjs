@@ -11,7 +11,7 @@
  *  7. clientPageUuid + idempotencyKey → replay same page, ops apply to it
  *  8. Cookie session (no Authorization) → 401 (CSRF surface closed)
  */
-import { chromium, BASE, reporter, login } from './helpers.mjs';
+import { chromium, BASE, reporter, login, ADMIN_USER, ADMIN_PASS } from './helpers.mjs';
 import { execSync } from 'node:child_process';
 
 const r = reporter('companion-smoke');
@@ -36,7 +36,7 @@ echo "MMC2.".\\OCA\\MemoCheck\\Config\\VendorPublicKey::base64urlEncode($bytes).
 }
 
 const browser = await chromium.launch();
-const { api } = await login(browser, { user: 'admin', pass: 'mmc-admin-pass-2026', appPath: '/settings/user' });
+const { api } = await login(browser, { user: ADMIN_USER, pass: ADMIN_PASS, appPath: '/settings/user' });
 const json = async (resp) => resp.json().catch(() => ({}));
 
 // Mint an app password for the e2e user (occ requires the login password;
@@ -251,8 +251,8 @@ try {
 	// login admin via browser to plant the session cookie on adminCtx
 	const adminPage = await adminCtx.newPage();
 	await adminPage.goto(BASE + '/login', { waitUntil: 'domcontentloaded' });
-	await adminPage.fill('#user', 'admin');
-	await adminPage.fill('#password', 'mmc-admin-pass-2026');
+	await adminPage.fill('#user', ADMIN_USER);
+	await adminPage.fill('#password', ADMIN_PASS);
 	await adminPage.locator('form[name=login] button[type=submit]').click();
 	await adminPage.waitForURL((u) => !u.pathname.includes('/login'), { timeout: 30000 });
 	resp = await adminCtx.request.fetch(BASE + '/index.php/apps/memocheck/api/mobile/v1/notebooks');

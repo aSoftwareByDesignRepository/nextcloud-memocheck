@@ -1362,6 +1362,11 @@ class NotebookService {
 		$this->opLog->recordConflicts($pageUuid, $conflicts, $batchUuid);
 		$notebook = $file instanceof Node ? $this->notebookFolderFor($file) : null;
 		$this->activity?->pageEvent($userId, $pageUuid, 'conflict_created', ['title' => $pageUuid], $notebook);
+		// The stale submitter's own edit is the one preserved as a copy, and
+		// they are the one who must choose a resolution. Notifying only the
+		// actor keeps the notice precise and un-abusive: any user who creates
+		// conflicts can only notify themselves (DD-03's setter-only principle).
+		$this->activity?->conflictNotice($userId, $pageUuid);
 	}
 
 	/**

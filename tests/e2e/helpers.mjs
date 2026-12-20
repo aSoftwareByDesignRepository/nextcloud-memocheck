@@ -28,6 +28,11 @@ export const USER = process.env.NC_E2E_USER || 'mmc_e2e';
 export const PASS = process.env.NC_E2E_PASS || 'mmc-e2e-passphrase-2026';
 export const OTHER_USER = process.env.NC_E2E_OTHER_USER || 'mmc_e2e_b';
 export const OTHER_PASS = process.env.NC_E2E_OTHER_PASS || 'mmc-e2e-passphrase-2026-b';
+/* Dedicated lab admin (occ user:add --group admin mmc_admin). The pre-existing
+ * `admin` account is shared with other sessions and its password drifts, so
+ * the harness owns its own admin instead of depending on that one. */
+export const ADMIN_USER = process.env.NC_E2E_ADMIN || 'mmc_admin';
+export const ADMIN_PASS = process.env.NC_E2E_ADMIN_PASS || 'mmc-admin-pass-2026';
 
 export function reporter(label) {
 	const rows = [];
@@ -49,10 +54,16 @@ export async function login(browser, { user = USER, pass = PASS, appPath = '/ind
 	const page = await context.newPage();
 	await page.goto(BASE + '/login', { waitUntil: 'domcontentloaded' });
 	if (page.url().includes('/login')) {
+		await page.waitForSelector('#user', { timeout: 60000 });
 		await page.fill('#user', user);
 		await page.fill('#password', pass);
 		await page.locator('form[name=login] button[type=submit]').click();
-		await page.waitForURL((url) => !url.pathname.includes('/login'), { timeout: 30000 });
+		try {
+			await page.waitForURL((url) => !url.pathname.includes('/login'), { timeout: 60000 });
+		} catch (e) {
+			const body = await page.locator('body').innerText().catch(() => '');
+			throw new Error('login did not complete for ' + user + ' at ' + BASE + ' (url=' + page.url() + '): ' + body.slice(0, 300).replace(/\s+/g, ' '));
+		}
 	}
 	await page.goto(BASE + appPath, { waitUntil: 'domcontentloaded' });
 	const token = await page.evaluate(() => window.OC?.requestToken || '');

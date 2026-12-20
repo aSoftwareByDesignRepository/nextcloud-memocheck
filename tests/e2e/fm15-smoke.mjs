@@ -3,7 +3,7 @@
  * installed): master off → ai_disabled → ack → feature flag → seat →
  * provider_unavailable; job-table stays empty; schema is digest-only. */
 import { execSync } from 'node:child_process';
-import { chromium, BASE, login, reporter, stamp, APP } from './helpers.mjs';
+import { chromium, BASE, login, reporter, stamp, APP, ADMIN_USER, ADMIN_PASS } from './helpers.mjs';
 
 const { check, finish } = reporter('fm15-smoke');
 const composeDir = new URL('../../../../', import.meta.url).pathname;
@@ -27,7 +27,7 @@ echo "MMC2.".\\OCA\\MemoCheck\\Config\\VendorPublicKey::base64urlEncode($bytes).
 const jobRows = () => parseInt(occ(`php -r 'require "lib/base.php"; $db=\\OC::$server->get(\\OCP\\IDBConnection::class); $q=$db->getQueryBuilder(); $q->select($q->func()->count("id"))->from("mmc_ai_jobs"); echo $q->executeQuery()->fetchOne();'`).trim() || '0', 10);
 
 const browser = await chromium.launch();
-const { api, context } = await login(browser, { user: 'admin', pass: 'mmc-admin-pass-2026', appPath: '/settings/user' });
+const { api, context } = await login(browser, { user: ADMIN_USER, pass: ADMIN_PASS, appPath: '/settings/user' });
 const json = async (r) => r.json().catch(() => ({}));
 const FAKE_PAGE = crypto.randomUUID();
 const submit = () => api(`${APP}/api/v1/ai/jobs`, { method: 'POST', data: { feature: 'summary', pageUuid: FAKE_PAGE } });
@@ -67,7 +67,7 @@ try {
 	r = await api(`${APP}/api/v1/admin/license`, { method: 'POST', data: { key } });
 	j = await json(r);
 	check(j.ok === true || j.success === true, 'license applied', { status: r.status() });
-	r = await api(`${APP}/api/v1/admin/license/seats`, { method: 'POST', data: { userId: 'admin' } });
+	r = await api(`${APP}/api/v1/admin/license/seats`, { method: 'POST', data: { userId: ADMIN_USER } });
 	j = await json(r);
 	check(j.ok === true || j.success === true, 'admin seat assigned', { status: r.status(), j });
 

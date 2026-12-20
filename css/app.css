@@ -714,7 +714,16 @@
 /* Icon-less items (empty slot) keep the same label column as icon items. */
 .mmc-menu-pop__icon-slot { flex: 0 0 auto; width: var(--mmc-icon-sm); height: var(--mmc-icon-sm); }
 .mmc-menu-pop__label { flex: 1 1 auto; min-width: 0; text-align: left; }
-.mmc-menu-pop__hint { flex: 0 0 auto; color: var(--mmc-muted); font-size: var(--mmc-fs-xs); }
+.mmc-menu-pop__hint { flex: 0 1 auto; min-width: 0; color: var(--mmc-muted); font-size: var(--mmc-fs-xs); text-align: end; overflow-wrap: anywhere; }
+/* A hinted row wraps: the hint gets its own full-width second line aligned
+   with the label column instead of squeezing/overlapping the label in the
+   260px menu (owner visual finding, 2026-12-11 mobile sheet Arrow row). */
+.mmc-menu-pop__item--has-hint { flex-wrap: wrap; }
+.mmc-menu-pop__item--has-hint .mmc-menu-pop__hint {
+	flex: 1 0 100%;
+	padding-inline-start: calc(var(--mmc-icon-sm) + var(--mmc-space-2));
+	text-align: start;
+}
 .mmc-menu-pop__item[aria-disabled='true'] { opacity: .55; cursor: default; }
 .mmc-menu-pop__sep-rule { border: 0; border-top: 1px solid var(--mmc-border); margin: var(--mmc-space-1) 0; }
 .mmc-icon { width: var(--mmc-icon-md); height: var(--mmc-icon-md); vertical-align: middle; }
@@ -1119,6 +1128,14 @@
 }
 .mmc-chip__x:hover { color: inherit; }
 .mmc-chip__x:focus-visible { outline: 2px solid var(--mmc-focus); border-radius: var(--mmc-radius-sm); }
+
+/* NFR-A11y: ≥44×44 px targets on touch devices. Desktop keeps its compact
+   density; coarse pointers get the spec floor without a visual redesign.
+   The fmtbar selector matches the (0,2,1) core-button rival declared above. */
+@media (pointer: coarse) {
+	.mmc-fmtbar button.mmc-fmtbar__btn { min-width: 44px; min-height: 44px; }
+	.mmc-chips .mmc-chip__x { min-width: 44px; min-height: 44px; }
+}
 
 /* --- Upcoming lanes (DD-03) --- */
 .mmc-upcoming { padding-bottom: var(--mmc-space-7); }
