@@ -182,7 +182,12 @@ try {
 	/* ------------------- daily-driver surfaces (DD-01..06) ------------------- */
 	const apiJson = async (path, opts = {}) => {
 		const r = await api(APP + '/api/v1' + path, opts);
-		return { status: r.status(), body: await r.json() };
+		// A contended lab can answer with an HTML error page; parse
+		// defensively so postPage's 5xx retry still sees the status.
+		const text = await r.text();
+		let body;
+		try { body = JSON.parse(text); } catch { body = { error: 'non-json response', raw: text.slice(0, 200) }; }
+		return { status: r.status(), body };
 	};
 	const postPage = async (notebookUuid, title) => {
 		for (let attempt = 0; attempt < 4; attempt++) {

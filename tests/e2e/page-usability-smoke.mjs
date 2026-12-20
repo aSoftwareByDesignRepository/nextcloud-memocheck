@@ -238,7 +238,8 @@ try {
 		return t?.querySelector('.mmc-note-tile__meta')?.textContent || '';
 	}, 'PU ' + ts);
 	const fixtureApiCount = allPages.filter((p) => p.notebookUuid === nbUuid).length;
-	check(new RegExp('^' + fixtureApiCount + ' pages').test(fixtureTileMeta), 'PU-03: notebook tile shows API-true page count', { fixtureTileMeta, fixtureApiCount });
+	const expectedTileMeta = fixtureApiCount === 1 ? '1 Page' : fixtureApiCount + ' pages';
+	check(fixtureTileMeta.startsWith(expectedTileMeta), 'PU-03: notebook tile shows API-true page count', { fixtureTileMeta, fixtureApiCount });
 	/* Due-soon zone via intercepted /upcoming: present with a today item,
 	 * absent when empty, absent-without-red-box when the fetch fails
 	 * (PU-03 failure mode: Home never shows an error box for a secondary widget). */

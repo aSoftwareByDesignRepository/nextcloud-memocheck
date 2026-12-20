@@ -218,6 +218,14 @@ body[data-theme-dark],
 body[data-theme-dark-highcontrast],
 body[data-theme-dark] #content.app-memocheck,
 body[data-theme-dark-highcontrast] #content.app-memocheck {
+	/*
+	 * A scrim must always dim what is behind it. The base token mixes
+	 * main-text into the scrim, which is dark ink on light themes but
+	 * near-white on dark themes (measured: #767676 veil over #171717).
+	 * Dark themes therefore get a black-based scrim.
+	 */
+	--mmc-scrim: color-mix(in srgb, #000 55%, transparent);
+	--mmc-scrim-strong: color-mix(in srgb, #000 70%, transparent);
 	--mmc-danger-fill: color-mix(
 		in srgb,
 		var(--color-element-error, var(--color-error)) 40%,

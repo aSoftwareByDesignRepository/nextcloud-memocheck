@@ -320,6 +320,9 @@
 
     list-style: none;
 }
+/* An empty result list is not an input: hide the empty bordered box
+ * until there is something to show. */
+:is(#app-content.mmc-app, .mmc-dialog) .mmc-launcher__list:empty { display: none; }
 :is(#app-content.mmc-app, .mmc-dialog) .mmc-launcher__list .mmc-picker__result {
 	flex-direction: column;
 	align-items: flex-start;
@@ -1732,3 +1735,21 @@
 @media (forced-colors: active) { .mmc-canvasbar__btn.is-active { outline: 2px solid Highlight; } .mmc-menu-pop__item--danger { outline: 1px solid; } }
 
 .mmc-upcoming__skeleton { display: flex; flex-direction: column; gap: var(--mmc-space-2); }
+
+/* ── Page header: no one-letter column at intermediate widths ─────────
+ * The shared shell header is a 3-column grid (icon | text | actions) from
+ * 769px up. Between ~769 and ~1200px the action buttons are wider than the
+ * space left over, so the title track collapses to its min-content and the
+ * h1 wraps one character per line ("PU / page / 20261 / …"). Measured at
+ * 1024px in light and dark. Stack the actions under the text like the
+ * proven mobile layout until there is room for both.
+ * App-local on purpose: the shared pack's breakpoint is a family candidate. */
+@media (min-width: 769px) and (max-width: 1199.98px) {
+	#app-content.mmc-app .mmc-page-header__main {
+		grid-template-columns: 56px minmax(0, 1fr);
+	}
+	#app-content.mmc-app .mmc-page-header__actions {
+		grid-column: 1 / -1;
+		justify-content: flex-start;
+	}
+}

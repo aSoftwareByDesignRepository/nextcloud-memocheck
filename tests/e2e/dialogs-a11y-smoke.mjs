@@ -142,6 +142,12 @@ try {
 	await page.locator('.mmc-list-link').first().click();
 	await page.waitForSelector('.mmc-block__ed', { timeout: 30000 });
 	await scanDialog('Link a page', () => page.click('#mmc-wikilink-btn'), '#mmc-wikilink-btn');
+	/* Insert menu: table dialog (form with number fields + checkbox). */
+	await scanDialog('Insert table', async () => {
+		await page.click('#mmc-insert-btn');
+		await page.waitForSelector('.mmc-menu-pop', { timeout: 8000 });
+		await page.locator('.mmc-menu-pop__item', { hasText: 'Table' }).first().click();
+	});
 
 	/* Upcoming: due-date picker lives in the empty state (the page property
 	 * row is the primary entry). Route-mock an empty list so the dialog is
@@ -153,7 +159,7 @@ try {
 	await page.unroute('**/api/v1/upcoming*').catch(() => {});
 
 	/* Triage: file + tag dialogs (need at least one untriaged page). */
-	await page.goto(BASE + APP + '/triage', { waitUntil: 'domcontentloaded' });
+	await page.goto(BASE + APP + '/inbox', { waitUntil: 'domcontentloaded' });
 	await page.waitForTimeout(500);
 	if (await page.locator('#mmc-triage-file').count()) {
 		await scanDialog('File page', () => page.click('#mmc-triage-file'), '#mmc-triage-file');
@@ -169,6 +175,7 @@ try {
 		['agent', 'Settings: AI access (MCP)'],
 		['license', 'Settings: License'],
 		['diagnostics', 'Settings: Diagnostics'],
+		['nudges', 'Settings: Nudges'],
 	];
 	for (const [section, label] of settings) {
 		await page.goto(BASE + APP + '/settings/' + section, { waitUntil: 'domcontentloaded' });

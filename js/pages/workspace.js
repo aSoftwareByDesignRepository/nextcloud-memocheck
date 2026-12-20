@@ -225,6 +225,35 @@
 	var secQueue = [];
 	var secRunning = 0;
 	var secRequested = {};
+	// Sections are only fetched for rows the user can actually see. With a
+	// large library every notebook used to be expanded and fetched at once
+	// (measured: 344 notebooks → 80 s of "Loading…" rows). The observer
+	// keeps the same UI but loads on demand as rows scroll into view.
+	var treeLoadObserver = null;
+	function requestSections(nbUuid) {
+		if (store.sectionsByNb[nbUuid] !== undefined || secRequested[nbUuid]) return;
+		secRequested[nbUuid] = true;
+		loadSections(nbUuid).then(scheduleRenderTree).catch(function () {
+			secFailed[nbUuid] = true;
+			delete secRequested[nbUuid];
+			scheduleRenderTree();
+		});
+	}
+	function loadSectionsWhenVisible(li, nbUuid) {
+		if (typeof IntersectionObserver === 'undefined') { requestSections(nbUuid); return; }
+		if (!treeLoadObserver) {
+			treeLoadObserver = new IntersectionObserver(function (entries) {
+				entries.forEach(function (entry) {
+					if (!entry.isIntersecting) return;
+					treeLoadObserver.unobserve(entry.target);
+					var uuid = entry.target.getAttribute('data-tree-nb');
+					if (uuid) requestSections(uuid);
+				});
+			}, { rootMargin: '240px 0px' });
+		}
+		li.setAttribute('data-tree-nb', nbUuid);
+		treeLoadObserver.observe(li);
+	}
 	// DS §12.8: a failed section load must surface a visible Try again,
 	// never a forever "Loading…" (the old catch(()=>{}) swallowed it).
 	var secFailed = {};
@@ -549,6 +578,7 @@
 
 	function renderTree() {
 		if (!navBody) return;
+		if (treeLoadObserver) treeLoadObserver.disconnect();
 		if (!treeSection) {
 			treeSection = el('section', { class: 'mmc-nav__group mmc-tree', 'aria-labelledby': 'mmc-tree-h' });
 			var groups = navBody.querySelectorAll('.mmc-nav__group');
@@ -597,12 +627,13 @@
 		store.notebooks.forEach(function (nb) {
 			var expanded = q !== '' ? true : !isCollapsed(nb.uuid);
 			var nbPages = notebookPages(nb.uuid);
+			var nbActive = activeFor('notebook', nb.uuid) || nbPages.some(function (p) { return activeFor('page', p.uuid); });
 			var li = el('li', { role: 'none', class: 'mmc-tree__node' });
 			var row = treeRow({
 				title: nb.title || t('Notebook'),
 				href: notebookHref(nb.uuid),
 				uuid: nb.uuid,
-				active: activeFor('notebook', nb.uuid) || nbPages.some(function (p) { return activeFor('page', p.uuid); }),
+				active: nbActive,
 				expandable: true, expanded: expanded,
 				onToggle: function () { toggleCollapsed(nb.uuid); renderTree(); },
 				onRename: function (name) { applyRenameNotebook(nb, name); },
@@ -630,11 +661,7 @@
 							retryBtn.addEventListener('click', function () {
 								delete secFailed[uuid];
 								delete secRequested[uuid];
-								loadSections(uuid).then(scheduleRenderTree).catch(function () {
-									secFailed[uuid] = true;
-									delete secRequested[uuid];
-									scheduleRenderTree();
-								});
+								requestSections(uuid);
 								renderTree();
 							});
 						})(nb.uuid);
@@ -646,15 +673,11 @@
 							el('span', { class: 'mmc-muted', text: t('Couldn\'t load sections.') }), retryBtn
 						]));
 					} else {
-						if (!secRequested[nb.uuid]) {
-							secRequested[nb.uuid] = true;
-							loadSections(nb.uuid).then(scheduleRenderTree).catch(function () {
-								secFailed[nb.uuid] = true;
-								delete secRequested[nb.uuid];
-								scheduleRenderTree();
-							});
-						}
 						li.appendChild(el('div', { class: 'mmc-muted mmc-tree__msg', text: t('Loading…') }));
+						// The open notebook loads immediately (deep links must
+						// show their page); everything else loads when seen.
+						if (nbActive) requestSections(nb.uuid);
+						else loadSectionsWhenVisible(li, nb.uuid);
 					}
 				} else {
 					var bySec = {};
@@ -1263,7 +1286,7 @@
 				}, [
 					notebookBadge(nb),
 					el('span', { class: 'mmc-note-tile__title', text: nb.title || t('Notebook') }),
-					el('span', { class: 'mmc-note-tile__meta', text: nbPageCount + ' ' + t('pages') + (nb.updatedAt ? ' · ' + fmtDate(nb.updatedAt) : '') })
+					el('span', { class: 'mmc-note-tile__meta', text: countNoun(nbPageCount, 'Page', 'pages') + (nb.updatedAt ? ' · ' + fmtDate(nb.updatedAt) : '') })
 				])]));
 			});
 			frag.appendChild(card);
@@ -1277,6 +1300,13 @@
 	}
 
 	/* ----------------------------- notebook ----------------------------- */
+
+	// Count + noun using the catalog's existing singular/plural entries, so a
+	// one-item notebook never reads "1 pages". Zero sections are not worth a
+	// vanity counter and are only shown when they exist.
+	function countNoun(count, one, many) {
+		return String(count) + ' ' + t(count === 1 ? one : many);
+	}
 
 	async function renderNotebook(uuid, signal) {
 		var nb = store.notebooks.filter(function (n) { return n.uuid === uuid; })[0];
@@ -1294,7 +1324,7 @@
 				el('div', { class: 'mmc-card__header-text' }, [
 					el('h2', { class: 'mmc-card__title' }, [notebookBadge(nb), el('span', { text: nb.title })]),
 					el('p', { class: 'mmc-card__lead mmc-notebook-meta',
-						text: String(pages.length) + ' ' + t('pages') + ' · ' + String(sections.length) + ' ' + t('sections') })
+						text: countNoun(pages.length, 'Page', 'pages') + (sections.length ? ' · ' + countNoun(sections.length, 'Section', 'sections') : '') })
 				])
 			])
 		]));
@@ -1369,7 +1399,7 @@
 			{ id: 'mmc-delete-notebook', label: t('Delete'), danger: true, onClick: function () { deleteNotebook(nb); } }
 		]);
 		mount(frag);
-		announce(nb.title + ' — ' + String(pages.length) + ' ' + t('pages'));
+		announce(nb.title + ' — ' + countNoun(pages.length, 'Page', 'pages'));
 	}
 
 	/* --------------------------- inbox triage (DD-02) --------------------------- */
