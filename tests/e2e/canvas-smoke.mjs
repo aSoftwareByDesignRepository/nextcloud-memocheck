@@ -619,6 +619,10 @@ try {
 		item.click();
 	});
 	await page.waitForTimeout(400);
+	// Toasts overlay the canvas bottom-right exactly where the empty-spot
+	// scan starts; racing their lifetime made this leg flaky (diagnosed
+	// 2026-12-21: grid showed .mmc-toast--success over every sample).
+	await page.waitForFunction(() => !document.querySelector('.mmc-toast'), null, { timeout: 15000 }).catch(() => {});
 	const shapesBeforeClick = await page.locator('.mmc-obj--shape').count();
 	const shapeClickPt = await page.evaluate(() => {
 		// Find a genuinely EMPTY canvas point (elementFromPoint === host)
@@ -635,6 +639,17 @@ try {
 				if (document.elementFromPoint(x, y) === host) return { x, y };
 			}
 		}
+		// No empty point found: report what actually covers the surface so a
+		// failure is diagnosable instead of a blind fallback.
+		const samples = {};
+		for (let y = maxY; y > r.top + 120; y -= 80) {
+			for (let x = maxX; x > r.left + 120; x -= 80) {
+				const el = document.elementFromPoint(x, y);
+				const k = el ? el.tagName + '.' + (typeof el.className === 'string' ? el.className.split(' ').slice(0, 2).join('.') : el.className?.baseVal || '') : 'null';
+				samples[k] = (samples[k] || 0) + 1;
+			}
+		}
+		window.__shapeClickDiag = samples;
 		return { x: Math.max(r.left + 120, Math.min(r.right - 340, window.innerWidth - 240)), y: Math.min(r.bottom - 220, window.innerHeight - 140) };
 	});
 	await page.mouse.move(shapeClickPt.x, shapeClickPt.y);
@@ -656,6 +671,7 @@ try {
 			selected: document.querySelector('.mmc-obj.is-selected')?.className || null,
 			barVisible: [...document.querySelectorAll('.mmc-obj__actions')].some((b) => getComputedStyle(b).display !== 'none'),
 			pt,
+			grid: window.__shapeClickDiag || null,
 		};
 	}, shapeClickPt).catch(() => null);
 	check(shapesAfterClick === shapesBeforeClick + 1 && !!clickShape,
