@@ -21,7 +21,7 @@
  * invalidOrigin — see IMPLEMENTATION-MATRIX notes.)
  */
 import { execSync } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { APP, BASE, chromium, login, reporter, stamp } from './helpers.mjs';
 
 const { check, finish } = reporter('page-usability-smoke');
@@ -938,6 +938,14 @@ try {
 	 * Dark is via emulateMedia (verified to flip NC theme vars). These are
 	 * agent captures for the owner/delegate visual sign-off (BLOCKED Q1 in
 	 * IMPLEMENTATION-MATRIX.md) — they never close PU-11 by themselves. */
+	/* A capture set is evidence: never mix runs. Rotate the previous dir to
+	 * `.prev` and start empty, so an aborted/contaminated run leaves an
+	 * obviously partial set instead of stale cells masquerading as fresh. */
+	try {
+		rmSync(SHOTS + '.prev', { recursive: true, force: true });
+		renameSync(SHOTS, SHOTS + '.prev');
+	} catch (e) { /* nothing to rotate */ }
+	mkdirSync(SHOTS, { recursive: true });
 	const PU11_SURFACES = [
 		['home', '/'],
 		['upcoming', '/upcoming'],
@@ -953,49 +961,72 @@ try {
 	let shotCount = 0;
 	for (const scheme of ['light', 'dark']) {
 		await page.emulateMedia({ colorScheme: scheme });
+		let schemeShots = 0;
 		for (const w of [320, 375, 768, 1024, 1440, 1920, 2560]) {
 			await page.setViewportSize({ width: w, height: 900 });
 			for (const [name, path] of PU11_SURFACES) {
-				await goto(path);
-				/* Settled-capture guard (2026-12-11): the previous fixed
-				 * sleeps shot Loading… states under lab contention
-				 * (home-dark-1440). Wait for the surface itself and for
-				 * no Loading… text inside #app-content before shooting. */
-				await page.waitForSelector(PU11_WAIT[name], { timeout: 20000 }).catch(() => {});
-				await page.waitForFunction(() => {
-					const el = document.querySelector('#app-content');
-					return !el || !/Loading…|Loading\.\.\./.test(el.textContent || '');
-				}, null, { timeout: 20000 }).catch(() => {});
+				/* Settled-capture guard: wait for the surface itself, never a
+				 * Loading… state, and never a maintenance/login page. Spec
+				 * PU-11 failure modes: "one retry, then loud failure — never
+				 * silent skip". A captured maintenance page (2026-12-22: the
+				 * whole matrix was a Maintenance-mode screen) is worse than a
+				 * red run because it can be signed off as if it were real. */
+				let ready = false;
+				for (let attempt = 0; attempt < 2 && !ready; attempt++) {
+					await goto(path);
+					ready = await page.waitForSelector(PU11_WAIT[name], { timeout: 20000 })
+						.then(() => true).catch(() => false);
+					if (!ready) continue;
+					ready = await page.evaluate(() => {
+						if (document.querySelector('#body-login')) return false;
+						if (/Maintenance mode/i.test(document.body.textContent || '')) return false;
+						const el = document.querySelector('#app-content');
+						return !!el && !/Loading…|Loading\.\.\./.test(el.textContent || '');
+					}).catch(() => false);
+				}
+				if (!ready) {
+					throw new Error(`PU-11 capture: ${name} did not render at ${w}px ${scheme} (maintenance/error page or stuck loading)`);
+				}
 				await page.waitForTimeout(800);
-				try {
-					await page.screenshot({ path: `${SHOTS}/${name}-${scheme}-${w}.png` });
-					shotCount++;
-				} catch (e) { /* counted below via shotCount vs expected */ }
+				await page.screenshot({ path: `${SHOTS}/${name}-${scheme}-${w}.png` });
+				shotCount++;
+				schemeShots++;
 			}
 		}
-		check(true, `PU-11 captures: 4 surfaces x 7 widths ${scheme} captured`, { scheme, shotCount });
+		check(schemeShots === 14, `PU-11 captures: 4 surfaces x 7 widths ${scheme} captured`, { scheme, schemeShots });
 	}
 	/* Editor states (light, 1440 unless noted): pen-selected, menu-open,
-	 * mobile sheet-open. */
+	 * mobile sheet-open. Each state is asserted before its capture for the
+	 * same reason as the matrix guard above. */
+	const editorReady = () => page.waitForSelector('#mmc-tool-pen', { timeout: 20000 }).then(() => true).catch(() => false);
 	await page.emulateMedia({ colorScheme: 'light' });
 	await page.setViewportSize({ width: 1440, height: 950 });
 	await goto('/page/' + pageUuid);
-	await page.waitForSelector('#mmc-tool-pen', { timeout: 20000 }).catch(() => {});
-	await page.click('#mmc-tool-pen').catch(() => {});
+	if (!await editorReady()) throw new Error('PU-11 state capture: editor did not render (pen/menu)');
+	let penArmed = false;
+	for (let attempt = 0; attempt < 5 && !penArmed; attempt++) {
+		await page.click('#mmc-tool-pen').catch(() => {});
+		penArmed = await page.evaluate(() => document.querySelector('#mmc-tool-pen')?.getAttribute('aria-pressed') === 'true');
+		if (!penArmed) await page.waitForTimeout(300);
+	}
+	if (!penArmed) throw new Error('PU-11 state capture: pen tool did not arm');
 	await page.waitForTimeout(500);
-	await page.screenshot({ path: `${SHOTS}/editor-light-1440-pen.png` }).catch(() => {});
-	await page.click('#mmc-insert-btn').catch(() => {});
+	await page.screenshot({ path: `${SHOTS}/editor-light-1440-pen.png` });
+	await page.click('#mmc-insert-btn');
+	await page.waitForSelector('.mmc-menu-pop', { timeout: 10000 });
 	await page.waitForTimeout(500);
-	await page.screenshot({ path: `${SHOTS}/editor-light-1440-menu.png` }).catch(() => {});
-	await page.keyboard.press('Escape').catch(() => {});
+	await page.screenshot({ path: `${SHOTS}/editor-light-1440-menu.png` });
+	await page.keyboard.press('Escape');
 	await page.setViewportSize({ width: 375, height: 760 });
 	await goto('/page/' + pageUuid);
-	await page.waitForTimeout(900);
-	await page.click('#mmc-canvas-more-btn').catch(() => {});
+	if (!await editorReady()) throw new Error('PU-11 state capture: editor did not render (sheet)');
+	await page.click('#mmc-canvas-more-btn');
+	await page.waitForSelector('dialog.mmc-sheet[open]', { timeout: 10000 });
 	await page.waitForTimeout(600);
-	await page.screenshot({ path: `${SHOTS}/editor-light-375-sheet.png` }).catch(() => {});
+	await page.screenshot({ path: `${SHOTS}/editor-light-375-sheet.png` });
 	await page.setViewportSize({ width: 1440, height: 950 });
 	await page.evaluate(() => document.querySelector('.mmc-ingest-tray')?.remove()).catch(() => {});
+	writeFileSync(`${SHOTS}/MANIFEST.txt`, `captures=${shotCount} (4 surfaces x 7 widths x 2 themes) + 3 editor states\ntheme=light+dark via emulateMedia\nurl=${BASE}\ngenerated=${new Date().toISOString()}\n`);
 	check(shotCount === 56, 'PU-11 capture: full 4x7x2 matrix files written (56)', { shotCount });
 
 	/* ---------- NFR-E1 triage forced-failure retry (conditional on queue) ---------- */

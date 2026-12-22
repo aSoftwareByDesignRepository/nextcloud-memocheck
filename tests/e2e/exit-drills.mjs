@@ -145,7 +145,9 @@ try {
 	sql('truncate oc_mmc_file_index');
 	sql('truncate oc_mmc_ref_idx');
 	sql('truncate oc_mmc_remind_idx');
-	r = await api(`${APP}/api/v1/reindex`, { method: 'POST' });
+	// Reindexing a populated shared lab exceeds Playwright's 30 s default;
+	// same explicit budget as the account export above. Not an assertion change.
+	r = await api(`${APP}/api/v1/reindex`, { method: 'POST', timeout: 180000 });
 	j = await json(r);
 	rep.check(j.success === true && (j.stats?.pages || 0) > 0, 'D2 reindex rebuilds index from canonical files', j.stats);
 
