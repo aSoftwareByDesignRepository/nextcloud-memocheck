@@ -84,7 +84,7 @@ try {
 	/* Seat first, then license: deleting the license does NOT purge seat
 	 * rows (reproduced 2026-12-11 — fm15's admin seat survived and ate
 	 * license-smoke's single-seat inventory on the next run). */
-	await api(`${APP}/api/v1/admin/license/seats/admin`, { method: 'DELETE' }).catch(() => {});
+	await api(`${APP}/api/v1/admin/license/seats/${ADMIN_USER}`, { method: 'DELETE' }).catch(() => {});
 	await api(`${APP}/api/v1/admin/license`, { method: 'DELETE' }).catch(() => {});
 	await setAi({ masterEnabled: false, features: { summary: false, transcribe: false } });
 	try { occ(`php occ config:app:delete memocheck ai_ack`); } catch {}

@@ -17,6 +17,7 @@
 	<summary lang="ru">Организуйте заметки файловым способом в Nextcloud с холстом, рукописным вводом, связями и ИИ</summary>
 	<summary lang="zh-hans">捕捉并链接您 Nextcloud 中的笔记，在文件原生笔记本中使用画布、墨迹、链接和 AI 工具</summary>
 	<summary lang="zh-hant">在您的 Nextcloud 以檔案原生筆記本擷取筆記，包含畫布、書寫墨跡、連結與 AI 工具。</summary>
+	<summary lang="pt-br">Cadernos de notas em arquivos comuns do Nextcloud, com tinta livre, links e IA; sincronizam e sobrevivem à desinstalação</summary>
 	<description><![CDATA[
 # Capture and link notes in file-native notebooks in your Nextcloud
 
@@ -182,6 +183,7 @@ MemoCheck 是 Nextcloud 里的文件原生笔记本：笔记本、章节、页�
 
 網頁應用程式免費使用，沒有授權費（AGPL-3.0-or-later）。本套件目前不含行動應用程式。
 ]]></description>
+	<description lang="pt-br"><![CDATA[O MemoCheck é um caderno que fica nos seus Arquivos do Nextcloud. Cada página é uma tela livre com texto formatado, checklists, tabelas, tinta, imagens e áudio, e cada caderno continua sendo um arquivo comum: sincroniza, entra no backup e não desaparece quando o aplicativo é desinstalado. Wikilinks, links de retorno, tags e busca conectam as notas em uma base de conhecimento. O aplicativo web é gratuito, sob AGPL-3.0-or-later; o companheiro Android exige uma licença.]]></description>
 	<version>0.1.6</version>
 	<licence>agpl</licence>
 	<author>Software by Design</author>
@@ -189,44 +191,44 @@ MemoCheck 是 Nextcloud 里的文件原生笔记本：笔记本、章节、页�
 	<category>office</category>
 	<category>organization</category>
 	<bugs>https://github.com/aSoftwareByDesignRepository/nextcloud-memocheck/issues</bugs>
-	<background-jobs>
+	<dependencies>
+		<php min-version="8.2" max-version="8.5"/>
+		<database>mysql</database>
+		<!-- Must live under <dependencies>: MigrationService only reads these for migration naming checks -->
+		<database>pgsql</database>
+	<nextcloud min-version="32" max-version="35"/>
+		</dependencies>	<background-jobs>
 		<job>OCA\MemoCheck\BackgroundJob\SnapshotJob</job>
 		<job>OCA\MemoCheck\BackgroundJob\RetentionJob</job>
 		<job>OCA\MemoCheck\BackgroundJob\IndexerJob</job>
 		<job>OCA\MemoCheck\BackgroundJob\ReminderJob</job>
 	</background-jobs>
-	<activity>
-		<providers>
-			<provider>OCA\MemoCheck\Activity\Provider</provider>
-		</providers>
-	</activity>
-	<dependencies>
-		<php min-version="8.2" max-version="8.5"/>
-		<nextcloud min-version="32" max-version="35"/>
-		<!-- Must live under <dependencies>: MigrationService only reads these for migration naming checks -->
-		<database>mysql</database>
-		<database>pgsql</database>
-	</dependencies>	<commands>
-		<command>OCA\MemoCheck\Command\UpgradeBackupCommand</command>
-	</commands>
-
 	<repair-steps>
+		<pre-migration>
+			<step>OCA\MemoCheck\Repair\BackupBeforeUpdate</step>
+		</pre-migration>
+<post-migration>
+			<step>OCA\MemoCheck\Repair\EnsureAgentTables</step>
+			<step>OCA\MemoCheck\Repair\EnsureAiTables</step>
+			<step>OCA\MemoCheck\Repair\EnsureImportTables</step>
+		</post-migration>
 		<install>
 			<step>OCA\MemoCheck\Repair\EnsureAgentTables</step>
 			<step>OCA\MemoCheck\Repair\EnsureAiTables</step>
 			<step>OCA\MemoCheck\Repair\EnsureImportTables</step>
 		</install>
-		<post-migration>
-			<step>OCA\MemoCheck\Repair\EnsureAgentTables</step>
-			<step>OCA\MemoCheck\Repair\EnsureAiTables</step>
-			<step>OCA\MemoCheck\Repair\EnsureImportTables</step>
-		</post-migration>
 		<uninstall>
 			<step>OCA\MemoCheck\Repair\UninstallDropTables</step>
 			<step>OCA\MemoCheck\Repair\UninstallAgentTables</step>
 		</uninstall>
-		<pre-migration>
-			<step>OCA\MemoCheck\Repair\BackupBeforeUpdate</step>
-		</pre-migration>
-</repair-steps>
-</info>
+		</repair-steps>
+<commands>
+		<command>OCA\MemoCheck\Command\UpgradeBackupCommand</command>
+	</commands>
+
+	<activity>
+		<providers>
+			<provider>OCA\MemoCheck\Activity\Provider</provider>
+		</providers>
+	</activity>
+	</info>
