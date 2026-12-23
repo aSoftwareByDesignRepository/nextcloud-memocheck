@@ -205,6 +205,7 @@ MemoCheck 是 Nextcloud 里的文件原生笔记本：笔记本、章节、页�
 	</background-jobs>
 	<repair-steps>
 		<pre-migration>
+			<step>OCA\MemoCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\MemoCheck\Repair\BackupBeforeUpdate</step>
 		</pre-migration>
 <post-migration>

@@ -24,6 +24,7 @@ use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
+use OCA\MemoCheck\Repair\VerifyDeployedTree;
 
 class Application extends App implements IBootstrap {
 	public const APP_ID = 'memocheck';
@@ -33,6 +34,9 @@ class Application extends App implements IBootstrap {
 	}
 
 	public function register(IRegistrationContext $context): void {
+		$context->registerService(VerifyDeployedTree::class, function ($c): VerifyDeployedTree {
+			return new VerifyDeployedTree();
+		});
 		$context->registerNotifierService(Notifier::class);
 		$context->registerDashboardWidget(RecentPagesWidget::class);
 		$context->registerSearchProvider(PageSearchProvider::class);
