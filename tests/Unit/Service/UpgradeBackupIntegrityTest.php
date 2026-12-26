@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OCA\MemoCheck\Tests\Unit\Service;
 
 use OCA\MemoCheck\Exception\UpgradeBackupException;
-use OCA\MemoCheck\Migration\MemoCheckTableCatalog;
 use OCA\MemoCheck\Service\UpgradeBackupCatalog;
 use OCA\MemoCheck\Service\UpgradeBackupIntegrity;
 use PHPUnit\Framework\TestCase;
