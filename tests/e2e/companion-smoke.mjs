@@ -14,6 +14,12 @@
 import { chromium, BASE, reporter, login, ADMIN_USER, ADMIN_PASS } from './helpers.mjs';
 import { execSync } from 'node:child_process';
 
+// argus SF-01: revoke app-passwords minted by this run (admin uid)
+const __apxIds = () => ([...(__apx_exec('docker compose -f /home/alex/Development/nextcloud-dev/nextcloud/docker-compose.yml exec -T -u www-data nextcloud php occ user:auth-tokens:list admin', {encoding:'utf8'}).matchAll(/\|\s*(\d+)\s*\|/g))].map(m => +m[1]));
+const __apxPre = new Set(__apxIds());
+process.on('exit', () => { try { for (const i of __apxIds()) if (!__apxPre.has(i)) __apx_exec('docker compose -f /home/alex/Development/nextcloud-dev/nextcloud/docker-compose.yml exec -T -u www-data nextcloud php occ user:auth-tokens:delete admin ' + i); } catch {} });
+
+
 const r = reporter('companion-smoke');
 const composeDir = new URL('../../../../', import.meta.url).pathname;
 const oc = (cmd, extraEnv = '') => execSync(
