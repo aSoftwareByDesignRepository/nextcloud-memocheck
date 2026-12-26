@@ -36,8 +36,13 @@ final class UpgradeBackupCatalog
 
 	/** @var list<string> */
 	public const BACKUP_TABLES = [
+		'mmc_agent_audit',
+		'mmc_agent_tokens',
+		'mmc_agent_webhooks',
+		'mmc_ai_jobs',
 		'mmc_conflicts',
 		'mmc_file_index',
+		'mmc_import_batch',
 		'mmc_mobile_seats',
 		'mmc_op_claim',
 		'mmc_ops',
@@ -52,8 +57,13 @@ final class UpgradeBackupCatalog
 
 	/** @var list<string> */
 	public const RESTORE_TABLE_ORDER = [
+		'mmc_agent_audit',
+		'mmc_agent_tokens',
+		'mmc_agent_webhooks',
+		'mmc_ai_jobs',
 		'mmc_conflicts',
 		'mmc_file_index',
+		'mmc_import_batch',
 		'mmc_mobile_seats',
 		'mmc_op_claim',
 		'mmc_ops',

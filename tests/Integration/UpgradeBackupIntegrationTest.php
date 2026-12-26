@@ -36,11 +36,11 @@ final class UpgradeBackupIntegrationTest extends TestCase
 
 	public function testCreateListAndRestoreRoundTrip(): void
 	{
-		if (!$this->db->tableExists('mmc_conflicts')) {
+		if (!$this->db->tableExists('mmc_agent_audit')) {
 			self::markTestSkipped('MemoCheck tables not present in this instance.');
 		}
 
-		$before = $this->countRows('mmc_conflicts');
+		$before = $this->countRows('mmc_agent_audit');
 
 		$result = $this->backupService->createSnapshot('integration-test');
 		$snapshotId = $result['id'];
@@ -53,12 +53,12 @@ final class UpgradeBackupIntegrationTest extends TestCase
 		self::assertContains($snapshotId, $ids, 'listSnapshots must find the snapshot just created');
 
 		$this->db->getQueryBuilder()
-			->delete('mmc_conflicts')
+			->delete('mmc_agent_audit')
 			->executeStatement();
-		self::assertSame(0, $this->countRows('mmc_conflicts'));
+		self::assertSame(0, $this->countRows('mmc_agent_audit'));
 
 		$this->backupService->restoreSnapshot($snapshotId, false);
-		self::assertSame($before, $this->countRows('mmc_conflicts'));
+		self::assertSame($before, $this->countRows('mmc_agent_audit'));
 	}
 
 	public function testRestoreRejectsInvalidSnapshotId(): void
