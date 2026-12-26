@@ -37,3 +37,4 @@ Thumbs.db
 *.cer
 *.csr
 .nextcloud/
+/vendor/

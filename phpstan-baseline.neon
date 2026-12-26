@@ -1,0 +1,1195 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method OCA\\MemoCheck\\Agent\\AgentException\:\:__construct\(\) has parameter \$details with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentException.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Agent\\AgentManifest\:\:isBatchForbidden\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Agent\\AgentManifest\:\:isMutating\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Agent\\AgentManifest\:\:requiresConfirm\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Agent\\AgentManifest\:\:supportsDryRun\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Right side of \|\| is always false\.$#'
+			identifier: booleanOr.rightAlwaysFalse
+			count: 1
+			path: lib/Agent/AgentSettingsPayload.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MemoCheck\\Agent\\AgentToken\:\:getReadWindowStart\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Agent/AgentTokenService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\AppInfo\\Application\:\:__construct\(\) has parameter \$urlParams with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Parameter \#1 \$container of static method OCA\\MemoCheck\\Support\\NavGate\:\:register\(\) expects OCP\\AppFramework\\IAppContainer, Psr\\Container\\ContainerInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Cannot access offset ''host'' on array\{scheme\?\: string, host\?\: string, port\?\: int\<0, 65535\>, user\?\: string, pass\?\: string, path\?\: string, query\?\: string, fragment\?\: string\}\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Comparison operation "\>" between 9 and 5 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\BackgroundJob\\AgentWebhookDeliverJob\:\:deliver\(\) has parameter \$argument with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method OCP\\IUserManager\:\:callForSeenUsers\(\) expects Closure\(OCP\\IUser\)\: \(bool\|null\), Closure\(mixed\)\: void given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/BackgroundJob/IndexerJob.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method OCP\\IUserManager\:\:callForSeenUsers\(\) expects Closure\(OCP\\IUser\)\: \(bool\|null\), Closure\(mixed\)\: void given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/BackgroundJob/ReminderJob.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method OCP\\IUserManager\:\:callForSeenUsers\(\) expects Closure\(OCP\\IUser\)\: \(bool\|null\), Closure\(mixed\)\: void given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/BackgroundJob/RetentionJob.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method OCP\\IUserManager\:\:callForSeenUsers\(\) expects Closure\(OCP\\IUser\)\: \(bool\|null\), Closure\(mixed\)\: void given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/BackgroundJob/SnapshotJob.php
+
+		-
+			message: '#^Parameter \#1 \$requested of static method OCA\\MemoCheck\\Agent\\AgentScopeChecker\:\:validateGrantRequest\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentTokenController.php
+
+		-
+			message: '#^Argument of an invalid type list\<string\>\|false supplied for foreach, only iterables are supported\.$#'
+			identifier: foreach.nonIterable
+			count: 2
+			path: lib/Controller/AgentToolsController.php
+
+		-
+			message: '#^Parameter \#2 \$statusCode of class OCP\\AppFramework\\Http\\DataResponse constructor expects S of 100\|101\|102\|200\|201\|202\|203\|204\|205\|206\|207\|208\|226\|300\|301\|302\|303\|304\|305\|306\|307\|400\|401\|402\|403\|404\|405\|406\|407\|408\|409\|410\|411\|412\|413\|414\|415\|416\|417\|418\|422\|423\|424\|426\|428\|429\|431\|500\|501\|502\|503\|504\|505\|506\|507\|508\|509\|510\|511, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentToolsController.php
+
+		-
+			message: '#^Parameter \#1 \$requested of method OCA\\MemoCheck\\Controller\\AgentWebhookController\:\:validateEvents\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Controller\\ApiController\:\:created\(\) has parameter \$result with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$result of method OCA\\MemoCheck\\Controller\\ApiController\:\:respond\(\) expects array\<string, mixed\>, array\<int\<0, max\>\|string, array\<string, string\>\|string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#2 \$statusCode of class OCP\\AppFramework\\Http\\DataResponse constructor expects S of 100\|101\|102\|200\|201\|202\|203\|204\|205\|206\|207\|208\|226\|300\|301\|302\|303\|304\|305\|306\|307\|400\|401\|402\|403\|404\|405\|406\|407\|408\|409\|410\|411\|412\|413\|414\|415\|416\|417\|418\|422\|423\|424\|426\|428\|429\|431\|500\|501\|502\|503\|504\|505\|506\|507\|508\|509\|510\|511, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#2 \$userIds of method OCA\\MemoCheck\\Service\\SettingsService\:\:saveAccessDoor\(\) expects list\<string\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#3 \$upload of method OCA\\MemoCheck\\Service\\NotebookService\:\:uploadAttachment\(\) expects array\{name\: string, type\: string, tmp_name\: string, error\: int, size\: int\}, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Controller\\ImportApiController\:\:respond\(\) has parameter \$r with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/ImportApiController.php
+
+		-
+			message: '#^Parameter \#2 \$statusCode of class OCP\\AppFramework\\Http\\DataResponse constructor expects S of 100\|101\|102\|200\|201\|202\|203\|204\|205\|206\|207\|208\|226\|300\|301\|302\|303\|304\|305\|306\|307\|400\|401\|402\|403\|404\|405\|406\|407\|408\|409\|410\|411\|412\|413\|414\|415\|416\|417\|418\|422\|423\|424\|426\|428\|429\|431\|500\|501\|502\|503\|504\|505\|506\|507\|508\|509\|510\|511, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Parameter \#3 \$upload of method OCA\\MemoCheck\\Service\\NotebookService\:\:uploadAttachment\(\) expects array\{name\: string, type\: string, tmp_name\: string, error\: int, size\: int\}, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Cannot access offset 0 on non\-empty\-list\<string\>\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Controller\\PageController\:\:page\(\) has parameter \$boot with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Controller\\PageController\:\:page\(\) has parameter \$templateParams with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Dashboard\\RecentPagesWidget\:\:inboxCount\(\) has parameter \$pages with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Dashboard/RecentPagesWidget.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\HtmlToBlocks\:\:block\(\) has parameter \$runs with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/HtmlToBlocks.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\HtmlToBlocks\:\:blockHasText\(\) has parameter \$b with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/HtmlToBlocks.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\HtmlToBlocks\:\:convert\(\) should return array\{ok\: bool, blocks\?\: list\<array\>, checklistItems\?\: list\<array\>, droppedImages\?\: int, errors\?\: list\<string\>\} but returns array\{ok\: true, blocks\: list\<array\>, checklistItems\: array, droppedImages\: int\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Document/HtmlToBlocks.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\HtmlToBlocks\:\:runs\(\) has parameter \$marks with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/HtmlToBlocks.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\HtmlToBlocks\:\:runs\(\) should return list\<array\{text\: string, marks\: array, link\?\: array\}\> but returns list\<array\{text\: string, marks\: array, link\?\: array\}\|array\{text\?\: string, marks\?\: non\-empty\-array\}\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Document/HtmlToBlocks.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\HtmlToBlocks\:\:walk\(\) has parameter \$items with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/HtmlToBlocks.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\HtmlToBlocks\:\:walkChildren\(\) has parameter \$items with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/HtmlToBlocks.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:applyBatch\(\) has parameter \$doc with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:applyBatch\(\) has parameter \$ops with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:applyOperation\(\) has parameter \$doc with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:applyOperation\(\) has parameter \$op with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:canonicalizeDocument\(\) has parameter \$doc with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:createObject\(\) has parameter \$opts with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:extractPlainText\(\) has parameter \$doc with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:extractReferences\(\) has parameter \$doc with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:mergeDocument\(\) has parameter \$base with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:mergeDocument\(\) has parameter \$current with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:mergeDocument\(\) has parameter \$stale with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:mergeTags\(\) has parameter \$current with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:mergeTags\(\) has parameter \$stale with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:newPage\(\) has parameter \$opts with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:normalizeDocument\(\) has parameter \$doc with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:strictKeys\(\) has parameter \$allowed with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:strictKeys\(\) has parameter \$v with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:validateAttachmentChoice\(\) has parameter \$v with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:validateConnector\(\) has parameter \$errors with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:validateFrame\(\) has parameter \$errors with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Document\\Mmd1\:\:validateRefCard\(\) has parameter \$errors with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Parameter \#1 \$base of static method OCA\\MemoCheck\\Document\\Mmd1\:\:mergeKeyedList\(\) expects list\<array\<string, mixed\>\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Parameter \#2 \$current of static method OCA\\MemoCheck\\Document\\Mmd1\:\:mergeKeyedList\(\) expects list\<array\<string, mixed\>\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Parameter \#3 \$stale of static method OCA\\MemoCheck\\Document\\Mmd1\:\:mergeKeyedList\(\) expects list\<array\<string, mixed\>\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Parameter \#4 \$errors of static method OCA\\MemoCheck\\Document\\Mmd1\:\:strictKeys\(\) expects list\<string\>, array given\.$#'
+			identifier: argument.type
+			count: 3
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Parameter &\$counter by\-ref type of method OCA\\MemoCheck\\Document\\Mmd1\:\:validateChecklist\(\) expects int, int\|null given\.$#'
+			identifier: parameterByRef.type
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Parameter &\$counter by\-ref type of method OCA\\MemoCheck\\Document\\Mmd1\:\:validateTextBlocks\(\) expects int, int\|null given\.$#'
+			identifier: parameterByRef.type
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Parameter &\$errors by\-ref type of method OCA\\MemoCheck\\Document\\Mmd1\:\:validateObject\(\) expects list\<string\>, array given\.$#'
+			identifier: parameterByRef.type
+			count: 3
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Parameter &\$errors by\-ref type of method OCA\\MemoCheck\\Document\\Mmd1\:\:validateObject\(\) expects list\<string\>, non\-empty\-array given\.$#'
+			identifier: parameterByRef.type
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Variable \$serverNow on left side of \?\? is never defined\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: lib/Document/Mmd1.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Import\\DocBundle\:\:extractText\(\) should return array\{text\: string, truncated\: bool, reason\: string\} but returns array\.$#'
+			identifier: return.type
+			count: 2
+			path: lib/Import/DocBundle.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Import\\NotionExport\:\:htmlToBlocks\(\) should return array\{blocks\: list\<array\>, checklistItems\: list\<array\>, droppedImages\: int\} but returns array\{ok\: bool, blocks\: list\<array\>, checklistItems\?\: list\<array\>, droppedImages\?\: int, errors\?\: list\<string\>\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Import/NotionExport.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Import\\NotionExport\:\:markdownToBlocks\(\) has parameter \$report with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Import/NotionExport.php
+
+		-
+			message: '#^Parameter \#3 \$public_key of function sodium_crypto_sign_verify_detached expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/License/Mmc2Codec.php
+
+		-
+			message: '#^Constant OCA\\MemoCheck\\Middleware\\AgentAuthMiddleware\:\:AGENT_PREFIX is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Middleware\\AgentAuthMiddleware\:\:assertNoUnknownParams\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Middleware\\AgentAuthMiddleware\:\:writeAudit\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Call to method getInner\(\) on an unknown class OC\\DB\\ConnectionAdapter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Call to method getWrappedSchema\(\) on an unknown class OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Class OC\\DB\\ConnectionAdapter not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Instantiated class OC\\DB\\SchemaWrapper not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Repair\\EnsureAgentTables\:\:createSchemaWrapper\(\) has invalid return type OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Parameter \#1 \$schema of static method OCA\\MemoCheck\\Migration\\AgentTablesSchema\:\:apply\(\) expects OCP\\DB\\ISchemaWrapper, OC\\DB\\SchemaWrapper given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Call to method getInner\(\) on an unknown class OC\\DB\\ConnectionAdapter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAiTables.php
+
+		-
+			message: '#^Call to method getWrappedSchema\(\) on an unknown class OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAiTables.php
+
+		-
+			message: '#^Class OC\\DB\\ConnectionAdapter not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAiTables.php
+
+		-
+			message: '#^Instantiated class OC\\DB\\SchemaWrapper not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAiTables.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Repair\\EnsureAiTables\:\:createSchemaWrapper\(\) has invalid return type OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAiTables.php
+
+		-
+			message: '#^Parameter \#1 \$schema of static method OCA\\MemoCheck\\Migration\\AiTablesSchema\:\:apply\(\) expects OCP\\DB\\ISchemaWrapper, OC\\DB\\SchemaWrapper given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Repair/EnsureAiTables.php
+
+		-
+			message: '#^Call to method getInner\(\) on an unknown class OC\\DB\\ConnectionAdapter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureImportTables.php
+
+		-
+			message: '#^Call to method getWrappedSchema\(\) on an unknown class OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureImportTables.php
+
+		-
+			message: '#^Class OC\\DB\\ConnectionAdapter not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureImportTables.php
+
+		-
+			message: '#^Instantiated class OC\\DB\\SchemaWrapper not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureImportTables.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Repair\\EnsureImportTables\:\:createSchemaWrapper\(\) has invalid return type OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureImportTables.php
+
+		-
+			message: '#^Parameter \#1 \$schema of static method OCA\\MemoCheck\\Migration\\ImportTablesSchema\:\:apply\(\) expects OCP\\DB\\ISchemaWrapper, OC\\DB\\SchemaWrapper given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Repair/EnsureImportTables.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Search\\PageSearchProvider\:\:getOrder\(\) has parameter \$routeParameters with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Search/PageSearchProvider.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ActivityEventService\:\:emit\(\) has parameter \$params with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ActivityEventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MemoCheck\\Db\\AiJob\:\:setCompletedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/AiService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MemoCheck\\Db\\AiJob\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AiService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MemoCheck\\Db\\AiJob\:\:setErrorCode\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/AiService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MemoCheck\\Db\\AiJob\:\:setFeature\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AiService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MemoCheck\\Db\\AiJob\:\:setIdemKey\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AiService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MemoCheck\\Db\\AiJob\:\:setInputBytes\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AiService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MemoCheck\\Db\\AiJob\:\:setInputDigest\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AiService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MemoCheck\\Db\\AiJob\:\:setObjectUuid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AiService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MemoCheck\\Db\\AiJob\:\:setPageUuid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AiService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MemoCheck\\Db\\AiJob\:\:setProviderTaskId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AiService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MemoCheck\\Db\\AiJob\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/AiService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\MemoCheck\\Db\\AiJob\:\:setUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AiService.php
+
+		-
+			message: '#^Cannot cast float\|int\|list\<float\|int\|string\>\|string to string\.$#'
+			identifier: cast.string
+			count: 1
+			path: lib/Service/AiService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\AiService\:\:queue\(\) has parameter \$input with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AiService.php
+
+		-
+			message: '#^Anonymous function has an unused use \$warnings\.$#'
+			identifier: closure.unusedUse
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Cannot access offset ''name'' on array\{name\: string, index\: int, crc\: int, size\: int, mtime\: int, comp_size\: int, comp_method\: int, encryption_method\: int\}\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Cannot access offset ''size'' on array\{name\: string, index\: int, crc\: int, size\: int, mtime\: int, comp_size\: int, comp_method\: int, encryption_method\: int\}\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Comparison operation "\>\=" between 1 and 500 is always false\.$#'
+			identifier: greaterOrEqual.alwaysFalse
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Left side of && is always false\.$#'
+			identifier: booleanAnd.leftAlwaysFalse
+			count: 2
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:bundleCommitFile\(\) has parameter \$created with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:bundleCommitFile\(\) has parameter \$f with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:dryRunMarkdown\(\) has parameter \$files with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:flattenDeepDir\(\) has parameter \$node with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:flattenDeepDir\(\) has parameter \$report with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:newBatch\(\) has parameter \$summary with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:notionCommitDatabase\(\) has parameter \$created with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:notionCommitDatabase\(\) has parameter \$db with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:notionCommitNode\(\) has parameter \$created with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:notionCommitNode\(\) has parameter \$node with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:notionCommitPage\(\) has parameter \$created with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:notionCommitPage\(\) has parameter \$p with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:notionCommitPage\(\) has parameter \$props with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:notionDatabase\(\) has parameter \$report with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:notionNode\(\) has parameter \$report with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:notionPage\(\) has parameter \$report with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:notionPlanStats\(\) has parameter \$node with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:setBatch\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ImportService\:\:stageDir\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Offset ''ok'' on array\{blocks\: list\<array\>, checklistItems\: list\<array\>, droppedImages\: int\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Offset ''sections'' on list\<array\<string, mixed\>\> on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 4
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Offset 0 on array\{\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 4
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(array\{0\?\: non\-falsy\-string\}\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(array\{\}\|array\{non\-falsy\-string\}\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Parameter \#3 \$upload of method OCA\\MemoCheck\\Service\\NotebookService\:\:uploadAttachment\(\) expects array\{name\: string, type\: string, tmp_name\: string, error\: int, size\: int\}, array\{error\: 0, name\: string, tmp_name\: non\-falsy\-string\} given\.$#'
+			identifier: argument.type
+			count: 3
+			path: lib/Service/ImportService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\IndexService\:\:allPageRefs\(\) should return list\<array\{source_page_uuid\: string, target_uuid\: string\}\> but returns list\<array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/IndexService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\IndexService\:\:backlinksForTarget\(\) should return list\<array\{source_page_uuid\: string, target_type\: string, target_uuid\: string, block_id\: string\|null, snippet\: string\|null\}\> but returns list\<array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/IndexService.php
+
+		-
+			message: '#^Parameter \#2 \$data of function hash expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/IndexService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\LicenseService\:\:apply\(\) should return array\{ok\: false, error\: string, message\: string\}\|array\{ok\: true, state\: array\} but returns array\{ok\: true, state\: array\{payload\: array\<string, mixed\>, valid\: bool, validUntil\: string, mobileSeats\: int, customerId\: string, fingerprint\: string\}\|null\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Anonymous function has an unused use \$userId\.$#'
+			identifier: closure.unusedUse
+			count: 2
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Class OCA\\MemoCheck\\Service\\ConflictException constructor invoked with 3 parameters, 0\-1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Comparison operation "\>\=" between 1 and 30 is always false\.$#'
+			identifier: greaterOrEqual.alwaysFalse
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Dead catch \- OCP\\Lock\\LockedException is never thrown in the try block\.$#'
+			identifier: catch.neverThrown
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:collectNestedSections\(\) has parameter \$marker with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:exportMarkdown\(\) has parameter \$doc with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:indexConflictResolutions\(\) has parameter \$ops with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:listUpcoming\(\) should return list\<array\{uuid\: string, title\: string, due\: string, lane\: string, notebookUuid\: string, updatedAt\: string\}\> but returns list\<array\<string, string\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:loadPageByIndexRow\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:mergeStaleBatch\(\) has parameter \$current with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:mergeStaleBatch\(\) has parameter \$found with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:quarantineStaleBatch\(\) has parameter \$current with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:quarantineStaleBatch\(\) has parameter \$found with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:reindexSectionTree\(\) has parameter \$marker with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:reindexSectionTree\(\) has parameter \$seenUuids with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:renderPageHtml\(\) has parameter \$doc with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:renderPageHtml\(\) has parameter \$media with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:scaffoldBlueprint\(\) has parameter \$marker with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:sectionRow\(\) has parameter \$marker with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:substituteTemplateVars\(\) has parameter \$vars with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:unlinkedMentions\(\) should return array\<''error''\|int\<0, max\>, array\{uuid\: string, title\: string\}\|string\> but returns array\<string, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:unlinkedMentions\(\) should return array\<''error''\|int\<0, max\>, array\{uuid\: string, title\: string\}\|string\> but returns array\{success\: true, mentions\: array\{\}\}\.$#'
+			identifier: return.type
+			count: 2
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\NotebookService\:\:unlinkedMentions\(\) should return array\<''error''\|int\<0, max\>, array\{uuid\: string, title\: string\}\|string\> but returns array\{success\: true, mentions\: list\<array\{uuid\: non\-empty\-string, title\: non\-falsy\-string\}\>\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Offset ''sectionUuid'' on array\{document\: array\<string, mixed\>, path\: string, readOnly\: bool\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Offset ''size'' on array\{0\: int, 1\: int, 2\: int, 3\: int, 4\: int, 5\: int, 6\: int, 7\: int, \.\.\.\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^PHPDoc tag @return with type array\<string, mixed\>\|null is not subtype of native type OCP\\Files\\Folder\|null\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Parameter \#1 \$s of closure expects string, int\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Parameter \#3 \$fields of method OCA\\MemoCheck\\Service\\NotebookService\:\:fail\(\) expects array\<string, string\>, array\<string, list\<string\>\> given\.$#'
+			identifier: argument.type
+			count: 7
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Parameter \#3 \$fileId of method OCA\\MemoCheck\\Service\\IndexService\:\:setDuplicateState\(\) expects int, int\|string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Undefined variable\: \$templateUuid$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Service/NotebookService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\OpLogService\:\:listOps\(\) should return list\<array\<string, mixed\>\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/OpLogService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\OpLogService\:\:opsAfterRevision\(\) should return list\<array\<string, mixed\>\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/OpLogService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\OpLogService\:\:opsForPages\(\) should return list\<array\<string, mixed\>\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/OpLogService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\OpLogService\:\:snapshotMetadata\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/OpLogService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\OpLogService\:\:updateClaim\(\) has parameter \$response with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/OpLogService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ReferenceCardService\:\:resolveState\(\) has parameter \$cardData with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ReferenceCardService.php
+
+		-
+			message: '#^If condition is always false\.$#'
+			identifier: if.alwaysFalse
+			count: 1
+			path: lib/Service/ReminderService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\SettingsService\:\:saveAccessDoor\(\) has parameter \$adminIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SettingsService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\SettingsService\:\:saveAccessDoor\(\) has parameter \$groupIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SettingsService.php
+
+		-
+			message: '#^Parameter \#1 \$ids of method OCA\\MemoCheck\\Service\\SettingsService\:\:cleanIds\(\) expects list\<string\>, array given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/SettingsService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ShareService\:\:fail\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ShareService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\ShareService\:\:safeSharesBy\(\) should return list\<OCP\\Share\\IShare\> but returns array\<OCP\\Share\\IShare\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/ShareService.php
+
+		-
+			message: '#^Parameter \#1 \$shareType of method OCP\\Share\\IShare\:\:setShareType\(\) expects 0\|1\|2\|3\|4\|6\|7\|8\|9\|10\|12\|13\|15, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ShareService.php
+
+		-
+			message: '#^Parameter \#2 \$shareType of method OCP\\Share\\IManager\:\:getSharesBy\(\) expects 0\|1\|2\|3\|4\|6\|7\|8\|9\|10\|12\|13\|15, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ShareService.php
+
+		-
+			message: '#^Call to an undefined method OCP\\Files\\IAppData\|OCP\\Files\\SimpleFS\\ISimpleFolder\:\:getFile\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/SnapshotService.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments string, array\{\} and true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\UpgradeBackupService\:\:copyFolderTree\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\MemoCheck\\Service\\UpgradeBackupService\:\:restoreAppDataFolders\(\) returns void but does not have any side effects\.$#'
+			identifier: void.pure
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
